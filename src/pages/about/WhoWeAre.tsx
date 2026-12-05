@@ -68,7 +68,9 @@ const WhoWeAre = () => {
   const { pathname } = useLocation();
   const { content } = useWebsiteContent();
 
-  const whoWeAre = content.about?.whoWeAre || defaultWhoWeAre;
+  // The CMS copy has no image fields, so layer it over the code defaults
+  // instead of replacing them (replacing left the photo frame empty).
+  const whoWeAre = { ...defaultWhoWeAre, ...(content.about?.whoWeAre ?? {}) };
   // The CMS stores this message in a different shape (quote, lead, signoff),
   // so layer only the overlapping text fields onto the code defaults. Using the
   // CMS object directly crashed the page on `perspectiveQuote.quote`.

@@ -903,7 +903,11 @@ export const Governance = () => {
                 <div key={member.name} className="roster__row">
                   <span className="roster__name">
                     {member.name}
-                    {member.role && <span className="roster__office">{member.role}</span>}
+                    {member.role &&
+                      member.role.length <= 24 &&
+                      member.role.toLowerCase() !== "member" && (
+                        <span className="roster__office">{member.role}</span>
+                      )}
                   </span>
                   <span className="roster__role">
                     {"bio" in member && member.bio

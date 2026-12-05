@@ -457,7 +457,7 @@ export const ProgrammeDetail = ({ programme }: ProgrammeDetailProps) => {
                                 }
                                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-purple hover:text-brand-purple/80 transition-colors font-sans"
                               >
-                                View Dedicated Page
+                                Explore Division
                                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                               </Link>
                             </div>

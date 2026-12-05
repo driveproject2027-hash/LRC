@@ -63,8 +63,9 @@ const MAP_STYLES: Record<MapStyleKey, TileConfig> = {
   },
 };
 
+// West edge leaves room for the Rampachodavaram label, which sits left of its pin.
 const REGIONAL_BOUNDS: L.LatLngBoundsLiteral = [
-  [17.15, 81.35],
+  [17.15, 80.75],
   [18.95, 84.25],
 ];
 
@@ -161,8 +162,25 @@ export const WhereWeWorkMap = () => {
     if (markersGroupRef.current) {
       markersGroupRef.current.clearLayers();
 
+      // Pins that sit close together (e.g. Addateegala and Rampachodavaram)
+      // would draw their labels on top of each other. The western pin of a
+      // close pair puts its label to the left, the eastern one to the right.
+      const labelSide = (loc: (typeof filteredLocations)[number]) => {
+        const near = filteredLocations.filter(
+          (o) =>
+            o.id !== loc.id &&
+            Math.abs(o.coordinates.lat - loc.coordinates.lat) < 0.35 &&
+            Math.abs(o.coordinates.lng - loc.coordinates.lng) < 0.8,
+        );
+        if (!near.length) return "center";
+        return near.some((o) => o.coordinates.lng > loc.coordinates.lng)
+          ? "left"
+          : "right";
+      };
+
       filteredLocations.forEach((loc) => {
         const isSelected = loc.id === selectedLocationId;
+        const side = labelSide(loc);
         const typeClass =
           loc.type === "Headquarters"
             ? "laya-pin-badge--hq"
@@ -178,18 +196,22 @@ export const WhereWeWorkMap = () => {
             : `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>`;
 
         const html = `
-          <div class="laya-pin-badge ${typeClass} ${isSelected ? "laya-pin-badge--selected" : ""}">
-            ${isSelected ? '<span class="laya-pin-pulse"></span>' : ""}
-            <span class="laya-pin-badge__icon-wrap">${iconSvg}</span>
-            <span class="laya-pin-badge__title">${loc.shortName}</span>
+          <div class="laya-pin-anchor laya-pin-anchor--${side}">
+            <div class="laya-pin-badge ${typeClass} ${isSelected ? "laya-pin-badge--selected" : ""}">
+              ${isSelected ? '<span class="laya-pin-pulse"></span>' : ""}
+              <span class="laya-pin-badge__icon-wrap">${iconSvg}</span>
+              <span class="laya-pin-badge__title">${loc.shortName}</span>
+            </div>
           </div>
         `;
 
+        // Zero-size icon anchored on the point; the label is positioned
+        // from it in CSS so its width can follow the text.
         const customIcon = L.divIcon({
           html,
           className: "laya-leaflet-marker",
-          iconSize: [140, 36],
-          iconAnchor: [70, 36],
+          iconSize: [0, 0],
+          iconAnchor: [0, 0],
         });
 
         const marker = L.marker([loc.coordinates.lat, loc.coordinates.lng], {

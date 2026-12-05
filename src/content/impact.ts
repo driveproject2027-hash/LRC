@@ -349,7 +349,7 @@ export const FEATURED_IMPACT_STORIES: FeaturedStoryReference[] = [
     title: mockStories[0].title,
     excerpt: mockStories[0].excerpt,
     programmeTitle: "Rights, Law & Accompaniment",
-    route: `/stories/${mockStories[0].id}`,
+    route: `/stories/note-${mockStories[0].id}`,
     image: mockStories[0].image,
   },
   {
@@ -357,7 +357,7 @@ export const FEATURED_IMPACT_STORIES: FeaturedStoryReference[] = [
     title: mockStories[1].title,
     excerpt: mockStories[1].excerpt,
     programmeTitle: "Sustainable Resource Management",
-    route: `/stories/${mockStories[1].id}`,
+    route: `/stories/note-${mockStories[1].id}`,
     image: mockStories[1].image,
   },
   {
@@ -365,7 +365,7 @@ export const FEATURED_IMPACT_STORIES: FeaturedStoryReference[] = [
     title: mockStories[2].title,
     excerpt: mockStories[2].excerpt,
     programmeTitle: "Lifelong Learning",
-    route: `/stories/${mockStories[2].id}`,
+    route: `/stories/note-${mockStories[2].id}`,
     image: mockStories[2].image,
   },
 ];

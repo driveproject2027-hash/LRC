@@ -390,7 +390,7 @@ export const MobileNav = ({ open, onClose }: MobileNavProps) => {
             </span>
             <div className="flex items-center gap-3 text-neutral-600">
               <a
-                href="https://www.youtube.com/@layaresourcecenter"
+                href="https://www.youtube.com/@layarc"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube"
