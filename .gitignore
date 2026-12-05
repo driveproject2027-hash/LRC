@@ -46,6 +46,8 @@ build-log.txt
 *.docx
 *.doc
 *.pdf
+# Audited financial statements published on /about/financial-reports
+!public/financials/*.pdf
 *.csv
 crawl_*.ts
 build_*.ts

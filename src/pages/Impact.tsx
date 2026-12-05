@@ -535,7 +535,7 @@ const Impact = () => {
                 FCRA Registration &amp; Details
               </EditorialLink>
               <EditorialLink to={ROUTES.aboutSupportPartners}>
-                Support Partners (2023–2024)
+                Support Partners (2023–24 to 2025–26)
               </EditorialLink>
             </div>
           </div>

@@ -422,7 +422,8 @@ export const financialReports = {
   intro:
     "LAYA publishes annual foreign contribution reports in compliance with FCRA requirements, ensuring transparency and public accountability in all financial operations.",
   reports: [
-    { year: "2024-2025", label: "LAYA's Foreign Contribution", url: "https://laya.org.in/Finance/Laya-FC-2024-2025.pdf" },
+    { year: "2025-2026", label: "LAYA's Foreign Contribution", url: "/financials/LAYA-FC-Financials-2025-2026.pdf" },
+    { year: "2024-2025", label: "LAYA's Foreign Contribution", url: "/financials/LAYA-FC-Financials-2024-2025.pdf" },
     { year: "2023-2024", label: "LAYA's Foreign Contribution", url: "https://laya.org.in/Finance/Laya-FC-2023-24.pdf" },
     { year: "2022-2023", label: "LAYA's Foreign Contribution", url: "https://laya.org.in/Finance/Laya-FC-2022-2023.pdf" },
     { year: "2021-2022", label: "LAYA's Foreign Contribution", url: "https://laya.org.in/Finance/Laya-FC-2021-2022.pdf" },
@@ -462,42 +463,136 @@ export const fcraInformation = {
     dateOfRegistration: "28 February 1995",
     renewalDate: "01 October 2022",
   },
+  /** From LAYA's "LAYA FCRA bank details" document (Dec 2026). */
   fcraBank: {
-    name: "State Bank of India",
-    address: "New Delhi Main Branch, FCRA Division, 11, Parliament Street, New Delhi - 110001",
+    name: "State Bank of India, New Delhi Main Branch",
+    address: "FCRA Cell, 4th Floor, State Bank of India, New Delhi Main Branch, 11, Sansad Marg, New Delhi - 110001",
     branchCode: "00691",
+    accountNumber: "40072947947",
+    ifscCode: "SBIN0000691",
+    swiftCode: "SBININBB104",
   },
+  /**
+   * Statutory registration particulars, from LAYA's "Registration Particulars"
+   * document (Dec 2026). Only the particulars are published; the review notes
+   * in that document are not page copy.
+   */
+  registrationParticulars: [
+    { label: "Society Registration Number", value: "667/1989" },
+    { label: "PAN", value: "AAATL1032D" },
+    { label: "12A Registration Number", value: "AAATL1032D25HY01" },
+    { label: "80G Registration Number", value: "AAATL1032D25HY02" },
+    { label: "NGO Darpan ID", value: "AP/2010/0029000" },
+  ],
   financialStatementsLink: "/about/financial-reports",
   /**
-   * Every donor row verbatim — names, amounts and dates exactly as published.
+   * Every donor row verbatim — names, amounts and dates exactly as published
+   * in LAYA's "Receipts 2023-24 / 2024-25 / 2025-26" documents (Dec 2026),
+   * generated from the .docx tables rather than retyped.
    * These are FCRA Rule 13(b) disclosures; do not round or reformat amounts.
    */
   quarterlyReceipts: [
     {
+      year: "F.Y 2025 - 2026",
+      quarters: [
+        {
+          name: "Quarter - I (April - June 2025)",
+          receipts: [
+            { donor: "Green Energy Against Poverty e.V, Kenigsberg 15, 53229 Bonn, Germany", amount: "5,67,040", date: "24.04.2025" },
+            { donor: "Katholische Zentralstelle fur Entwicklungshilfe e.V, Postfach 10 15 45, 52015, Aachen, Deutschland, Germany", amount: "77,15,175", date: "07.04.2025" },
+            { donor: "Ashakiran Forderverein Cap, Sonnebuhlweg 15, 79856 Hinterzarten, Germany", amount: "7,57,906", date: "25.04.2025" },
+            { donor: "Bread for the World (BFW)- Protestant Development Service Protestant Agency for Diakonia and Development, P.O. Box 40164 D-10061 Berlin, Germany.", amount: "39,83,239", date: "16.05.2025" },
+            { donor: "Human Capability Foundation, UK for “Gravity Flow and Solar water pumping system.", amount: "19,89,780", date: "06.05.2025" },
+            { donor: "Ashakiran Forderverein Cap, Sonnebuhlweg 15, 79856 Hinterzarten, Germany", amount: "18,94,212", date: "26.05.2025" },
+            { donor: "Bread for the World (BFW)- Protestant Development Service Protestant Agency for Diakonia and Development, P.O. Box 40164 D-10061 Berlin, Germany. (Project Partner: Christian Commission for Development in Bangladesh – CCDB)", amount: "9,51,838", date: "29.05-2025" },
+            { donor: "Ashakiran Forderverein Cap, Sonnebuhlweg 15, 79856 Hinterzarten, Germany", amount: "88,100", date: "06.06.2025" },
+            { donor: "Bank Interest", amount: "6,125", date: "07.04.2025" },
+            { donor: "Bank Interest", amount: "31,814", date: "25.06.2025" },
+          ],
+        },
+        {
+          name: "Quarter - II (July - September 2025)",
+          receipts: [
+            { donor: "Green Energy Against Poverty e.V, Kenigsberg 15, 53229 Bonn, Germany", amount: "6,25,897", date: "15.07.2025" },
+            { donor: "Katholische Zentralstelle fur Entwicklungshilfe e.V, Postfach 10 15 45, 52015, Aachen, Deutschland, Germany", amount: "29,88,300", date: "14.07.2025" },
+            { donor: "Asia South Pacific Association For Basic & Adult Education , 116 Maginhawa Street Quezon City, Foreign Philippines-1101", amount: "1,71,341", date: "01.08.2025" },
+            { donor: "Association for Indias Development Inc , 5011 Tecumseh St Col, 20741 US", amount: "6,92,105", date: "11.08.2025" },
+            { donor: "Asha For Education , 440N Barranea Covina, CA 91723", amount: "9,27,000", date: "22.08.2025" },
+            { donor: "Ashakiran Forderverein Cap, Sonnebuhlweg 15, 79856 Hinterzarten, Germany", amount: "7,97,243", date: "28.08.2025" },
+            { donor: "Bank Interest", amount: "8,464", date: "25.09.2025" },
+          ],
+        },
+        {
+          name: "Quarter - III (October- December 2025)",
+          receipts: [
+            { donor: "Katholische Zentralstelle fur Entwicklungshilfe e.V, Postfach 10 15 45, 52015, Aachen, Deutschland, Germany", amount: "58,20,500", date: "03.10.2025" },
+            { donor: "Bread for the World (BFW)- Protestant Development Service Protestant Agency for Diakonia and Development, P.O. Box 40164 D-10061 Berlin, Germany.", amount: "22,59,313", date: "07.10.2025" },
+            { donor: "Ashakiran Forderverein Cap, Sonnebuhlweg 15, 79856 Hinterzarten, Germany", amount: "9,03,257", date: "12.11.2025" },
+            { donor: "Bread for the World (BFW)- Protestant Development Service Protestant Agency for Diakonia and Development, P.O. Box 40164 D-10061 Berlin, Germany. (Project Partner: Christian Commission for Development in Bangladesh – CCDB)", amount: "6,04,304", date: "24.11.2025" },
+            { donor: "Bread for the World (BFW)- Protestant Development Service Protestant Agency for Diakonia and Development, P.O. Box 40164 D-10061 Berlin, Germany.", amount: "89,21,616", date: "24.12.2025" },
+            { donor: "Bank Interest", amount: "7,392", date: "25.12.2025" },
+          ],
+        },
+        {
+          name: "Quarter - IV (January-March 2026)",
+          receipts: [
+            { donor: "Ashakiran Forderverein Cap, Sonnebuhlweg 15, 79856 Hinterzarten, Germany", amount: "1,60,442", date: "02.01.2026" },
+            { donor: "Ashakiran Forderverein Cap, Sonnebuhlweg 15, 79856 Hinterzarten, Germany", amount: "3,56,900", date: "02.01.2026" },
+            { donor: "Association for Indias Development Inc , 5011 Tecumseh St Col, 20741 US", amount: "8,61,028", date: "28.01.2026" },
+            { donor: "Katholische Zentralstelle fur Entwicklungshilfe e.V, Postfach 10 15 45, 52015, Aachen, Deutschland, Germany", amount: "55,47,270", date: "03.02.2026" },
+            { donor: "Germanwatch e.V , DE", amount: "6,43,547", date: "21.02.2026" },
+            { donor: "Bank Interest", amount: "9,169", date: "25.03.2026" },
+          ],
+        },
+      ],
+    },
+    {
       year: "F.Y 2024 - 2025",
       quarters: [
+        {
+          name: "Quarter - I (April - June 2024)",
+          receipts: [
+            { donor: "Asha for Education, 340 S Lemon Ave, Ste 2742, Walnut, CA 91789", amount: "4,70,391", date: "04-Apr-2024" },
+            { donor: "Katholische Zentralstelle fur Entwicklungshilfe e.V, Postfach 10 15 45, 52015, Aachen, Deutschland, Germany", amount: "39,85,650", date: "25-Apr-2024" },
+            { donor: "Bread for the World (BFW)- Protestant Development Service Protestant Agency for Diakonia and Development, P.O. Box 40164 D-10061 Berlin, Germany.", amount: "45,38,687", date: "29-Apr-2024" },
+            { donor: "Katholische Zentralstelle fur Entwicklungshilfe e.V, Postfach 10 15 45, 52015, Aachen, Deutschland, Germany", amount: "22,21,188", date: "02-May-2024" },
+            { donor: "Global Green Grant Fund, 2840 Wilderness Place, Suite E, Boulder, CO 80301 USA", amount: "8,27,300", date: "07-May-2024" },
+            { donor: "Bank Interest", amount: "48,667", date: "30-Jun-2024" },
+          ],
+        },
         {
           name: "Quarter - II (July - September 2024)",
           receipts: [
             { donor: "Ashakiran Forderverein Cap, Sonnebuhlweg 15, 79856 Hinterzarten, Germany", amount: "5,90,940", date: "02-Jul-2024" },
-            { donor: "Katholische Zentralstelle fur Entwicklungshilfe e.V., Postfach 10 15 45, 52015, Aachen, Deutschland, Germany", amount: "51,75,743", date: "19-Jul-2024" },
+            { donor: "Katholische Zentralstelle fur Entwicklungshilfe e.V, Postfach 10 15 45, 52015, Aachen, Deutschland, Germany", amount: "51,75,743", date: "19-Jul-2024" },
             { donor: "Ashakiran Forderverein Cap, Sonnebuhlweg 15, 79856 Hinterzarten, Germany", amount: "7,28,697", date: "20-Aug-2024" },
-            { donor: "Green Energy Against Poverty e.V., Kaninsberg 15, 53229 Bonn, Germany", amount: "5,62,531", date: "04-Sep-2024" },
-            { donor: "Katholische Zentralstelle fur Entwicklungshilfe e.V., Postfach 10 15 45, 52015, Aachen, Deutschland, Germany", amount: "20,74,669", date: "06-Sep-2024" },
+            { donor: "Green Energy Against Poverty e.V, Kenigsberg 15, 53229 Bonn, Germany", amount: "5,62,531", date: "04-Sep-2024" },
+            { donor: "Katholische Zentralstelle fur Entwicklungshilfe e.V, Postfach 10 15 45, 52015, Aachen, Deutschland, Germany", amount: "20,74,669", date: "06-Sep-2024" },
             { donor: "SAWEC - USA (Safe Water Educaton Centre), 319 Prestwick Way Edision, NJ, 08820 US", amount: "5,46,755", date: "06-Sep-2024" },
-            { donor: "Bread for the World (BFW)- Protestant Development Service Protestant Agency for Diakonia and Development, P.O.Box 40164 D-10061 Berlin, Germany.", amount: "68,00,707", date: "12-Sep-2024" },
+            { donor: "Bread for the World (BFW)- Protestant Development Service Protestant Agency for Diakonia and Development, P.O. Box 40164 D-10061 Berlin, Germany.", amount: "68,00,707", date: "12-Sep-2024" },
             { donor: "Association for India's Development (AID), 5011 Tecumseh St, College Park, MD 20740, USA", amount: "7,44,750", date: "20-Sep-2024" },
             { donor: "Bank Interest", amount: "26,428", date: "30-Sep-2024" },
           ],
         },
         {
-          name: "Quarter - I (April - June 2024)",
+          name: "Quarter - III (October- December 2024)",
           receipts: [
-            { donor: "Asha for Education, 340 S Lemon Ave, Ste 2742, Walnut, CA 91789.", amount: "4,70,391", date: "04-Apr-2024" },
-            { donor: "Katholische Zentralstelle fur Entwicklungshilfe e.V., Postfach 10 15 45, 52015, Aachen, Deutschland, Germany", amount: "39,85,650", date: "25-Apr-2024" },
-            { donor: "Bread for the World(BFW)- Protestant Development Service Protestant Agency for Diakonia and Development,P.O.Box 40164 D-10061 Berlin, Germany.", amount: "45,38,687", date: "29-Apr-2024" },
-            { donor: "Katholische Zentralstelle fur Entwicklungshilfe e.V., Postfach 10 15 45, 52015, Aachen, Deutschland, Germany", amount: "22,21,187.50", date: "02-May-2024" },
-            { donor: "Global Green Grant Fund", amount: "8,27,300", date: "07-May-2024" },
+            { donor: "Asha for Education, 340 S Lemon Ave, Ste 2742, Walnut, CA 91789", amount: "10,78,000", date: "07-Oct-2024" },
+            { donor: "Katholische Zentralstelle fur Entwicklungshilfe e.V, Postfach 10 15 45, 52015, Aachen, Deutschland, Germany", amount: "24,83,880", date: "25-Nov-2024" },
+            { donor: "Germany Watch – G PN 22197", amount: "6,20,259", date: "06-Dec-2024" },
+            { donor: "ASPBAE", amount: "2,34,891", date: "29-Nov-2024" },
+            { donor: "Bank Interest", amount: "18,681", date: "31-Dec-24" },
+          ],
+        },
+        {
+          name: "Quarter - IV (January-March 2025)",
+          receipts: [
+            { donor: "Bread for the World (BFW)- Protestant Development Service Protestant Agency for Diakonia and Development, P.O. Box 40164 D-10061 Berlin, Germany.", amount: "16,64,867", date: "14-Jan-2025" },
+            { donor: "Association for India's Development (AID), 5011 Tecumseh St, College Park, MD 20740, USA", amount: "6,91,200", date: "13-Mar-2025" },
+            { donor: "Katholische Zentralstelle fur Entwicklungshilfe e.V, Postfach 10 15 45, 52015, Aachen, Deutschland, Germany", amount: "14,20,039", date: "28-Jan-2025" },
+            { donor: "Katholische Zentralstelle fur Entwicklungshilfe e.V, Postfach 10 15 45, 52015, Aachen, Deutschland, Germany", amount: "16,14,364", date: "23-Jan-2025" },
+            { donor: "ASPBAE", amount: "42,728", date: "30-Jan-2025" },
+            { donor: "Bank Interest", amount: "89,189", date: "31-Mar-25" },
           ],
         },
       ],
@@ -654,28 +749,99 @@ export const governance = {
 } as const;
 
 /* =========================================================================
-   SUPPORT PARTNERS — 2023-2024, verbatim amounts
+   SUPPORT PARTNERS — 2023-24 to 2025-26, verbatim amounts
    ========================================================================= */
+
+export interface SupportPartnerRecord {
+  name: string;
+  location: string;
+  amount: string;
+}
+export interface SupportPartnerYear {
+  /** Financial year key, e.g. "2025-2026". */
+  year: string;
+  /** Label used in the UI, e.g. "2025–26". */
+  label: string;
+  partners: SupportPartnerRecord[];
+}
+
+/**
+ * From LAYA's "Our Support Partners" documents for 2023-24, 2024-25 and
+ * 2025-26 (December 2026), in the order each document lists them.
+ *
+ * Normalised from the source, nothing else changed:
+ *  - "green energy against poverty e.V." (lower case, duplicated line in the
+ *    source) is shown once as "Green Energy Against Poverty e.V.".
+ *  - Global Green Grants Fund 2024-25 reads "0.83" with no unit in the source;
+ *    shown as "0.83 Million INR" to match every other row.
+ */
+const SUPPORT_PARTNER_YEARS: SupportPartnerYear[] = [
+  {
+    year: "2025-2026",
+    label: "2025–26",
+    partners: [
+      { name: "Katholische Zentralstelle fur Entwicklungshilfe e.V.", location: "Aachen, Germany", amount: "22.07 Million INR" },
+      { name: "Bread for the World", location: "Berlin, Germany", amount: "16.73 Million INR" },
+      { name: "Foerderverein e.V., Ashakiran", location: "Hinterzarten, Germany", amount: "4.95 Million INR" },
+      { name: "Association for India's Development (AID)", location: "Maryland, USA", amount: "1.56 Million INR" },
+      { name: "Asha for Education", location: "", amount: "0.93 Million INR" },
+      { name: "Green Energy Against Poverty e.V.", location: "", amount: "1.12 Million INR" },
+      { name: "Human Capability Foundation", location: "", amount: "1.99 Million INR" },
+      { name: "Azim Premji Foundation", location: "", amount: "19.39 Million INR" },
+      { name: "Tribal Cultural Research & Training Mission, AP", location: "", amount: "2.24 Million INR" },
+      { name: "German Watch – G PN 22197", location: "", amount: "0.65 Million INR" },
+      { name: "ASPBAE (Asia South Pacific Association for Basic and Adult Education)", location: "", amount: "0.17 Million INR" },
+    ],
+  },
+  {
+    year: "2024-2025",
+    label: "2024–25",
+    partners: [
+      { name: "Katholische Zentralstelle fur Entwicklungshilfe e.V.", location: "Aachen, Germany", amount: "18.97 Million INR" },
+      { name: "Bread for the World", location: "Berlin, Germany", amount: "13.18 Million INR" },
+      { name: "Foerderverein e.V., Ashakiran", location: "Hinterzarten, Germany", amount: "1.82 Million INR" },
+      { name: "Association for India's Development (AID)", location: "Maryland, USA", amount: "1.43 Million INR" },
+      { name: "Asha for Education", location: "", amount: "1.55 Million INR" },
+      { name: "Green Energy Against Poverty e.V.", location: "", amount: "1.08 Million INR" },
+      { name: "Human Capability Foundation", location: "", amount: "2.00 Million INR" },
+      { name: "Global Green Grants Fund", location: "", amount: "0.83 Million INR" },
+      { name: "Department of Science & Technology", location: "", amount: "0.12 Million INR" },
+      { name: "Azim Premji Foundation", location: "", amount: "19.52 Million INR" },
+      { name: "Tribal Cultural Research & Training Mission, AP", location: "", amount: "2.80 Million INR" },
+      { name: "SAWEC Foundation USA", location: "", amount: "0.55 Million INR" },
+      { name: "German Watch – G PN 22197", location: "", amount: "0.62 Million INR" },
+      { name: "ASPBAE (Asia South Pacific Association for Basic and Adult Education)", location: "", amount: "0.28 Million INR" },
+    ],
+  },
+  {
+    year: "2023-2024",
+    label: "2023–24",
+    partners: [
+      { name: "Katholische Zentralstelle fur Entwicklungshilfe e.V.", location: "Aachen, Germany", amount: "25.14 Million INR" },
+      { name: "Bread for the World", location: "Berlin, Germany", amount: "8.19 Million INR" },
+      { name: "Foerderverein e.V., Ashakiran", location: "Hinterzarten, Germany", amount: "1.34 Million INR" },
+      { name: "Association for India's Development (AID)", location: "Maryland, USA", amount: "1.39 Million INR" },
+      { name: "Asha for Education", location: "", amount: "0.56 Million INR" },
+      { name: "i-Partner India", location: "", amount: "0.11 Million INR" },
+      { name: "Human Capability Foundation", location: "", amount: "6.28 Million INR" },
+      { name: "Department of Science & Technology", location: "", amount: "1.75 Million INR" },
+      { name: "Azim Premji Foundation", location: "", amount: "13.54 Million INR" },
+      { name: "Tribal Cultural Research & Training Mission, AP", location: "", amount: "0.99 Million INR" },
+      { name: "AP Medicinal & Aromatic Plant Board", location: "", amount: "0.31 Million INR" },
+    ],
+  },
+];
 
 export const supportPartners = {
   title: "Our Support Partners",
-  subtitle: "Support partners (2023-2024)",
+  subtitle: `Support partners (${SUPPORT_PARTNER_YEARS[0].label})`,
   description:
     "LAYA's support ecosystem includes international development agencies, foundations, public institutions, and civil society partners.",
-  partners: [
-    { name: "Katholische Zentralstelle fur Entwicklungshilfe e.V.", location: "Aachen, Germany", amount: "25.14 Million INR" },
-    { name: "Bread for the World", location: "Berlin, Germany", amount: "8.19 Million INR" },
-    { name: "Foerderverein e.V., Ashakiran", location: "Hinterzarten, Germany", amount: "1.34 Million INR" },
-    { name: "Association for India's Development (AID)", location: "Maryland, USA", amount: "1.39 Million INR" },
-    { name: "Asha for Education", location: "", amount: "0.56 Million INR" },
-    { name: "i-Partner India", location: "", amount: "0.11 Million INR" },
-    { name: "Human Capability Foundation", location: "", amount: "6.28 Million INR" },
-    { name: "Department of Science & Technology", location: "", amount: "1.75 Million INR" },
-    { name: "Azim Premji Foundation", location: "", amount: "13.54 Million INR" },
-    { name: "Tribal Cultural Research & Training Mission, AP", location: "", amount: "0.99 Million INR" },
-    { name: "AP Medicinal & Aromatic Plant Board", location: "", amount: "0.31 Million INR" },
-  ],
-} as const;
+  /** Newest year first. */
+  years: SUPPORT_PARTNER_YEARS,
+  /** The most recent year's listing. */
+  partners: SUPPORT_PARTNER_YEARS[0].partners,
+};
 
 /** Eyebrow labels used above each page title. */
 export const ABOUT_HERO_LABELS: Record<string, string> = {

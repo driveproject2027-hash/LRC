@@ -108,33 +108,38 @@ export const DONATION_PURPOSES = [
 ] as const;
 
 /**
- * Bank details, verbatim from the existing Donate page. These are the actual
+ * Bank details, verbatim from LAYA's "LAYA NFC Bank details" and
+ * "LAYA FCRA bank details" documents (December 2026). These are the actual
  * donation mechanism — there is no payment gateway.
+ *
+ * Foreign contributions must go to the designated FCRA account at SBI, New
+ * Delhi Main Branch; domestic donations go to the Union Bank of India account.
  */
 export const BANK_DOMESTIC = {
   "Account Holder": "LAYA",
   "Account Number": "063310011009657",
-  "IFSC Code": "ANDB0000633",
-  "Bank Name": "Andhra Bank, Waltair Branch",
-  "Bank Address": "Lawsons Bay Colony, Visakhapatnam - 530017",
+  "IFSC Code": "UBIN0826375",
+  "Bank Name": "Union Bank of India",
+  "Branch": "Sagarnagar, Visakhapatnam - 530045",
   "Beneficiary Address":
-    "LAYA Plot No.110, Near Senora Beach Resorts, Yendada, Visakhapatnam - 530045",
+    "LAYA, Door No. 5-175-1, Behind Bay Crown Apartment, Gollala Yendada, Visakhapatnam - 530045",
 } as const;
 
 export const BANK_FOREIGN = {
   "Account Holder": "LAYA",
-  "Account Number": "063310011007529",
-  "Swift Code": "ANDBINBB",
-  "IFSC Code": "ANDB0000633",
-  "Bank Name": "Andhra Bank, Waltair Branch",
-  "Bank Address": "Lawsons Bay, Visakhapatnam",
+  "Account Number": "40072947947",
+  "Swift Code": "SBININBB104",
+  "IFSC Code": "SBIN0000691",
+  "Bank Name": "State Bank of India, New Delhi Main Branch",
+  "Bank Address":
+    "FCRA Cell, 4th Floor, State Bank of India, New Delhi Main Branch, 11, Sansad Marg, New Delhi - 110001",
   "Beneficiary Address":
-    "LAYA Plot No.110, Near Senora Beach Resorts, Yendada, Visakhapatnam - 530045",
+    "LAYA, D.No. 5-175/1, Plot No. 110, Gollala Yendada, Near SUN (Senora) Beach Campus, Behind Bay Crown Apartments, Visakhapatnam - 530045",
 } as const;
 
 export const DONATE_STATEMENTS = {
   legal:
-    "All donations to LAYA are eligible for tax exemption under Section 80G of the Income Tax Act, 1961. You will receive a receipt via email within 3–5 working days. For foreign contributions, please ensure compliance with FCRA regulations.",
+    "All donations to LAYA are eligible for tax exemption under Section 80G of the Income Tax Act, 1961 (80G No. AAATL1032D25HY02). You will receive a receipt via email within 3–5 working days. For foreign contributions, please ensure compliance with FCRA regulations.",
   /** States plainly that this page is not an online payment flow. */
   mechanism:
     "LAYA does not currently accept card or online payments. Contributions are made by bank transfer to the accounts below, or by contacting the office. The form on this page records your intent to give so the team can follow up with payment details.",

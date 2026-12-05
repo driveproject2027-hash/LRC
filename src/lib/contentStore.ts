@@ -324,7 +324,7 @@ export interface WebsiteContentState {
  */
 export function getDefaultContent(): WebsiteContentState {
   return {
-    version: 3,
+    version: 4,
     lastUpdated: new Date().toISOString(),
     home: {
       hero: {
@@ -709,6 +709,28 @@ export function getLiveContent(): WebsiteContentState {
         merged.home.hero.headline = defaults.home.hero.headline;
       }
       merged.version = 3;
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      } catch (_) {}
+    }
+
+    // Migrate v3 or older: bank details changed in December 2026 (Andhra Bank
+    // accounts replaced by Union Bank of India for domestic giving and the SBI
+    // New Delhi Main Branch FCRA account for foreign contributions). Saved
+    // copies of the old details must not keep overriding the new defaults.
+    if (!merged.version || merged.version < 4) {
+      if (merged.contact) {
+        merged.contact.bankDomestic = { ...defaults.contact.bankDomestic };
+        merged.contact.bankForeign = { ...defaults.contact.bankForeign };
+      }
+      const fcra = merged.about?.fcraInformation as any;
+      if (fcra) {
+        fcra.bankDetails = { ...defaults.about.fcraInformation.bankDetails };
+        delete fcra.bankName;
+        delete fcra.address;
+        delete fcra.branchCode;
+      }
+      merged.version = 4;
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
       } catch (_) {}

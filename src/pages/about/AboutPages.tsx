@@ -7,9 +7,9 @@ import { Button } from "@/components/ui/button";
 import { EditorialLink } from "@/components/home/EditorialLink";
 import { useRevealOnScroll } from "@/hooks/use-reveal-on-scroll";
 import { ROUTES } from "@/lib/routes";
-import { FINANCIAL_REPORTS } from "@/content/resources";
+import { CONSOLIDATED_FINANCIALS, FINANCIAL_REPORTS, type FinancialReport } from "@/content/resources";
 import {
-  PARTNERS,
+  PARTNER_YEARS,
   PARTNERS_HEADING,
   TRANSPARENCY_DOCUMENTS,
   TRANSPARENCY_HEADING,
@@ -345,6 +345,58 @@ export const WhereWeWork = () => {
    Year filtering is legitimate HERE, unlike the wider Resource Centre: these
    six documents carry real financial years taken from their source file names.
    ========================================================================== */
+/** Every financial year that has at least one document, newest first. */
+const REPORT_YEARS: { year: string; fy: string }[] = Array.from(
+  new Map(
+    [...FINANCIAL_REPORTS, ...CONSOLIDATED_FINANCIALS].map((r) => [r.year, { year: r.year, fy: r.fy }]),
+  ).values(),
+).sort((a, b) => b.year.localeCompare(a.year));
+
+const ReportLedger = ({ reports }: { reports: FinancialReport[] }) => (
+  <div className="fy-ledger reveal">
+    {reports.map((report) => (
+      <div key={report.url} className="fy-row">
+        <span className="fy-row__year">{report.fy}</span>
+
+        <span className="fy-row__title">
+          <span
+            className="doc-icon"
+            aria-hidden="true"
+            style={{ marginInlineEnd: "0.5rem", verticalAlign: "middle" }}
+          >
+            <FileText className="doc-icon__glyph" />
+          </span>
+          {report.label}
+        </span>
+
+        <span className="fy-row__desc">{report.description}</span>
+
+        <span className="fy-row__actions">
+          <a
+            href={report.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="res-action res-action--primary"
+            aria-label={`View ${report.label} for ${report.fy} as PDF (opens in a new tab)`}
+          >
+            <ExternalLink className="res-action__icon" aria-hidden="true" />
+            View PDF
+          </a>
+          <a
+            href={report.url}
+            download
+            className="res-action"
+            aria-label={`Download ${report.label} for ${report.fy}`}
+          >
+            <Download className="res-action__icon" aria-hidden="true" />
+            Download
+          </a>
+        </span>
+      </div>
+    ))}
+  </div>
+);
+
 export const FinancialReports = () => {
   useRevealOnScroll();
   const { pathname } = useLocation();
@@ -357,6 +409,15 @@ export const FinancialReports = () => {
         : FINANCIAL_REPORTS.filter((r) => r.year === activeYear),
     [activeYear],
   );
+  const visibleConsolidated = useMemo(
+    () =>
+      activeYear === "all"
+        ? CONSOLIDATED_FINANCIALS
+        : CONSOLIDATED_FINANCIALS.filter((r) => r.year === activeYear),
+    [activeYear],
+  );
+  const totalDocs = FINANCIAL_REPORTS.length + CONSOLIDATED_FINANCIALS.length;
+  const visibleDocs = visible.length + visibleConsolidated.length;
 
   return (
     <>
@@ -374,14 +435,14 @@ export const FinancialReports = () => {
             <h1 className="res-header__title">Foreign Contribution Reports</h1>
             <p className="res-header__lead">
               LAYA publishes an annual foreign contribution report in compliance with FCRA
-              requirements, ensuring public accountability in all financial operations. Each
-              document below is the disclosure for that financial year.
+              requirements, together with its audited consolidated financial statements,
+              ensuring public accountability in all financial operations.
             </p>
 
             <dl className="res-header__stats">
               <div>
-                <dd className="res-stat__value">{FINANCIAL_REPORTS.length}</dd>
-                <dt className="res-stat__label">Annual reports</dt>
+                <dd className="res-stat__value">{totalDocs}</dd>
+                <dt className="res-stat__label">Financial documents</dt>
               </div>
               <div>
                 <dd className="res-stat__value">2019–20</dd>
@@ -459,9 +520,9 @@ export const FinancialReports = () => {
                   className={`res-chip ${activeYear === "all" ? "res-chip--active" : ""}`}
                 >
                   All years
-                  <span className="res-chip__count">{FINANCIAL_REPORTS.length}</span>
+                  <span className="res-chip__count">{totalDocs}</span>
                 </button>
-                {FINANCIAL_REPORTS.map((r) => (
+                {REPORT_YEARS.map((r) => (
                   <button
                     key={r.year}
                     type="button"
@@ -476,7 +537,7 @@ export const FinancialReports = () => {
             </div>
 
             <p className="res-filters__result">
-              Showing <strong>{visible.length}</strong> of {FINANCIAL_REPORTS.length} reports
+              Showing <strong>{visibleDocs}</strong> of {totalDocs} documents
             </p>
           </div>
         </div>
@@ -484,7 +545,7 @@ export const FinancialReports = () => {
         {/* ---- Document list -------------------------------------------- */}
         <section className="res-band" aria-live="polite">
           <div className="res-header__inner">
-            {visible.length === 0 ? (
+            {visibleDocs === 0 ? (
               <div className="res-empty">
                 <p className="res-empty__title">No reports for that year</p>
                 <p className="res-empty__body">Choose a different financial year.</p>
@@ -497,48 +558,30 @@ export const FinancialReports = () => {
                 </button>
               </div>
             ) : (
-              <div className="fy-ledger reveal">
-                {visible.map((report) => (
-                  <div key={report.year} className="fy-row">
-                    <span className="fy-row__year">{report.fy}</span>
-
-                    <span className="fy-row__title">
-                      <span
-                        className="doc-icon"
-                        aria-hidden="true"
-                        style={{ marginInlineEnd: "0.5rem", verticalAlign: "middle" }}
-                      >
-                        <FileText className="doc-icon__glyph" />
-                      </span>
-                      {report.label}
-                    </span>
-
-                    <span className="fy-row__desc">{report.description}</span>
-
-                    <span className="fy-row__actions">
-                      <a
-                        href={report.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="res-action res-action--primary"
-                        aria-label={`View ${report.label} for ${report.fy} as PDF (opens in a new tab)`}
-                      >
-                        <ExternalLink className="res-action__icon" aria-hidden="true" />
-                        View PDF
-                      </a>
-                      <a
-                        href={report.url}
-                        download
-                        className="res-action"
-                        aria-label={`Download ${report.label} for ${report.fy}`}
-                      >
-                        <Download className="res-action__icon" aria-hidden="true" />
-                        Download
-                      </a>
-                    </span>
-                  </div>
-                ))}
-              </div>
+              <>
+                {visible.length > 0 && (
+                  <>
+                    <h2 className="about-heading__title" style={{ marginBottom: "var(--space-md)" }}>
+                      Foreign contribution reports
+                    </h2>
+                    <ReportLedger reports={visible} />
+                  </>
+                )}
+                {visibleConsolidated.length > 0 && (
+                  <>
+                    <h2
+                      className="about-heading__title"
+                      style={{ marginTop: "var(--space-2xl)", marginBottom: "var(--space-sm)" }}
+                    >
+                      Consolidated financial statements
+                    </h2>
+                    <p className="type-small" style={{ marginBottom: "var(--space-md)", color: "var(--text-secondary)" }}>
+                      Audited statements for LAYA as a whole, covering all sources of funds.
+                    </p>
+                    <ReportLedger reports={visibleConsolidated} />
+                  </>
+                )}
+              </>
             )}
 
             <p className="type-small" style={{ marginTop: "var(--space-lg)", color: "var(--text-secondary)" }}>
@@ -673,6 +716,18 @@ export const FcraInformation = () => {
                   style={{ fontSize: "var(--text-sm)" }}
                 />
               </div>
+              <div>
+                <h3 className="record-list__term">Account Number</h3>
+                <p className="record-list__value record-list__value--mono">
+                  {fcraInformation.fcraBank.accountNumber}
+                </p>
+              </div>
+              <div>
+                <h3 className="record-list__term">IFSC / SWIFT</h3>
+                <p className="record-list__value record-list__value--mono">
+                  {fcraInformation.fcraBank.ifscCode} / {fcraInformation.fcraBank.swiftCode}
+                </p>
+              </div>
             </div>
 
             <div className="about-actions">
@@ -689,6 +744,25 @@ export const FcraInformation = () => {
           </div>
         </section>
 
+        <section className="about-band">
+          <div className="container-page">
+            <SectionHeading
+              eyebrow="Statutory registrations"
+              title="Registration particulars"
+              intro="LAYA is a registered society. Its society registration, PAN, income-tax exemption (12A and 80G) and NGO Darpan identifiers are listed below."
+            />
+
+            <div className="record-list record-list--two reveal">
+              {fcraInformation.registrationParticulars.map((item) => (
+                <div key={item.label}>
+                  <h3 className="record-list__term">{item.label}</h3>
+                  <p className="record-list__value record-list__value--mono">{item.value}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="about-band about-band--sunken">
           <div className="container-page">
             <SectionHeading
@@ -698,7 +772,7 @@ export const FcraInformation = () => {
             />
 
             <div className="receipts reveal">
-              {quarterlyReceipts.map((yearData) => (
+              {fcraInformation.quarterlyReceipts.map((yearData) => (
                 <div key={yearData.year}>
                   <h3 className="receipts__year">{yearData.year}</h3>
                   {yearData.quarters.map((quarter, qi) => (
@@ -988,8 +1062,8 @@ export const Governance = () => {
    gap.
 
    Each partner is instead a ruled institutional record: organisation name,
-   location, and the contribution reported in LAYA's published 2023-2024
-   listing. The source of those figures is stated on the page.
+   location, and the contribution reported in LAYA's published listing for
+   the selected financial year (2023-24 to 2025-26). The source of those figures is stated on the page.
 
    The unverified `mockPartners` names (ActionAid, Ford Foundation, UNDP India,
    Ministry of Tribal Affairs, NABARD, UNICEF) are deliberately NOT rendered.
@@ -998,6 +1072,9 @@ export const Governance = () => {
 export const SupportPartners = () => {
   useRevealOnScroll();
 
+  const [activeYear, setActiveYear] = useState<string>(PARTNER_YEARS[0].year);
+  const listing = PARTNER_YEARS.find((y) => y.year === activeYear) ?? PARTNER_YEARS[0];
+  const PARTNERS = listing.partners;
   const withAmounts = PARTNERS.filter((p) => p.amount !== null);
 
   return (
@@ -1024,7 +1101,7 @@ export const SupportPartners = () => {
                 <dt className="res-stat__label">With reported contributions</dt>
               </div>
               <div>
-                <dd className="res-stat__value">2023–24</dd>
+                <dd className="res-stat__value">{listing.label}</dd>
                 <dt className="res-stat__label">Reporting period</dt>
               </div>
             </dl>
@@ -1037,10 +1114,30 @@ export const SupportPartners = () => {
               <p className="type-eyebrow">Partners and supporters</p>
               <h2 className="trust-heading__title">Organisations supporting this work</h2>
               <p className="trust-heading__intro">
-                Listed in the order published by LAYA for 2023–2024. Locations are shown where the
-                listing states one.
+                Listed in the order published by LAYA for {listing.label}. Locations are shown where
+                the listing states one.
               </p>
             </header>
+
+            <div
+              role="group"
+              aria-label="Financial year"
+              className="res-filters__row"
+              style={{ gap: "0.375rem", marginBottom: "var(--space-lg)" }}
+            >
+              {PARTNER_YEARS.map((y) => (
+                <button
+                  key={y.year}
+                  type="button"
+                  onClick={() => setActiveYear(y.year)}
+                  aria-pressed={activeYear === y.year}
+                  className={`res-chip ${activeYear === y.year ? "res-chip--active" : ""}`}
+                >
+                  FY {y.label}
+                  <span className="res-chip__count">{y.partners.length}</span>
+                </button>
+              ))}
+            </div>
 
             {/* Column captions — hidden on narrow screens where each row stacks. */}
             <div className="partner-captions" aria-hidden="true">
@@ -1053,7 +1150,7 @@ export const SupportPartners = () => {
 
             <div className="partner-list reveal">
               {PARTNERS.map((partner) => (
-                <div key={partner.id} className="partner-row">
+                <div key={`${listing.year}-${partner.id}`} className="partner-row">
                   <span className="partner-row__name">
                     {partner.logo && (
                       <img
