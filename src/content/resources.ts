@@ -611,7 +611,7 @@ export const RESOURCE_CATEGORIES: ResourceCategoryDef[] = [
 
     The six annual foreign contribution disclosures are real, but they are not
     publications — they are the transparency documents published on
-    `/about/financial-reports`, which this page links to directly. An earlier
+    `/resources/financial-reports`, which this page links to directly. An earlier
     revision offered the chip here, where it counted 0 documents and led to an
     empty state. A filter that can never return a result is worse than no
     filter, so it was removed rather than wired to an artificial mapping.

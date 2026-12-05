@@ -30,11 +30,11 @@ import { layaPublicationImages } from "@/assets/layaAssets";
  * LAYA — PROGRAMME DIRECTORY & EDITORIAL CONTENT
  * ---------------------------------------------------------------------------
  * Verified institutional data across all five programmes of LAYA:
- *   1. Rights, Law & Accompaniment (RLA)              → /what-we-do/rla
- *   2. Herbal Based Health Care (HBHC / Vanantharam)   → /what-we-do/hbhc
- *   3. Sustainable Resource Management (SRM)          → /what-we-do/srm
- *   4. Lifelong Learning                              → /what-we-do/lifelong-learning
- *   5. Climate Crisis & Sustainable Development       → /what-we-do/climate-crisis-sustainable-development
+ *   1. Rights, Law & Accompaniment (RLA)              → /our-work/rla
+ *   2. Herbal Based Health Care (HBHC / Vanantharam)   → /our-work/hbhc
+ *   3. Sustainable Resource Management (SRM)          → /our-work/srm
+ *   4. Lifelong Learning                              → /our-work/lifelong-learning
+ *   5. Climate Crisis & Sustainable Development       → /our-work/climate-crisis-sustainable-development
  *
  * CONTENT INTEGRITY
  *   Every metric, location, activity, and publication reference below is
@@ -314,7 +314,7 @@ export const PROGRAMMES: Programme[] = [
      ----------------------------------------------------------------------- */
   {
     id: 1,
-    to: ROUTES.whatWeDoRla,
+    to: ROUTES.ourWorkRla,
     title: "Safeguarding Adivasi Rights for Social Justice",
     shortTitle: "Safeguarding Adivasi Rights for Social Justice",
     summary:
@@ -596,7 +596,7 @@ export const PROGRAMMES: Programme[] = [
      ----------------------------------------------------------------------- */
   {
     id: 2,
-    to: ROUTES.whatWeDoHbhc,
+    to: ROUTES.ourWorkHbhc,
     title: "Herbal Based Health Care",
     shortTitle: "Health",
     summary:
@@ -867,7 +867,7 @@ export const PROGRAMMES: Programme[] = [
      ----------------------------------------------------------------------- */
   {
     id: 3,
-    to: ROUTES.whatWeDoSrm,
+    to: ROUTES.ourWorkSrm,
     title: "Sustainable Resource Management",
     shortTitle: "Livelihoods & Natural Resources",
     summary:
@@ -1149,7 +1149,7 @@ export const PROGRAMMES: Programme[] = [
      ----------------------------------------------------------------------- */
   {
     id: 4,
-    to: ROUTES.whatWeDoLifelongLearning,
+    to: ROUTES.ourWorkLifelongLearning,
     title: "Lifelong Learning",
     shortTitle: "Lifelong Learning",
     summary:
@@ -1438,7 +1438,7 @@ export const PROGRAMMES: Programme[] = [
      ----------------------------------------------------------------------- */
   {
     id: 5,
-    to: ROUTES.whatWeDoClimate,
+    to: ROUTES.ourWorkClimate,
     title: "Climate Crisis & Sustainable Development",
     shortTitle: "Climate Crisis & Sustainable Development",
     summary:
@@ -1993,7 +1993,7 @@ export const PROGRAMMES: Programme[] = [
      ----------------------------------------------------------------------- */
   {
     id: 6,
-    to: ROUTES.whatWeDoClimateTechCoastal,
+    to: ROUTES.ourWorkClimateTechCoastal,
     title: "Climate-Friendly Technologies and Coastal Ecosystems",
     shortTitle: "Climate-Friendly Tech & Coast",
     summary:
@@ -2260,7 +2260,7 @@ export const PROGRAMMES: Programme[] = [
      ----------------------------------------------------------------------- */
   {
     id: 7,
-    to: ROUTES.whatWeDoUrbanPeriUrban,
+    to: ROUTES.ourWorkUrbanPeriUrban,
     title: "Urban and Peri-Urban Ecosystems",
     shortTitle: "Urban & Peri-Urban",
     summary:
@@ -2517,7 +2517,7 @@ export const PROGRAMMES: Programme[] = [
      ----------------------------------------------------------------------- */
   {
     id: 8,
-    to: ROUTES.whatWeDoPartnerEngagements,
+    to: ROUTES.ourWorkPartnerEngagements,
     title: "Partner Engagements",
     shortTitle: "Partner Engagements",
     summary:
@@ -2788,12 +2788,12 @@ export const DIRECTORY_STATS = {
 
 /** Programme routes rendered as standalone pages by src/App.tsx. */
 export const PROGRAMME_ROUTES: Record<number, string> = {
-  1: ROUTES.whatWeDoRla,
-  2: ROUTES.whatWeDoHbhc,
-  3: ROUTES.whatWeDoSrm,
-  4: ROUTES.whatWeDoLifelongLearning,
-  5: ROUTES.whatWeDoClimate,
-  6: ROUTES.whatWeDoClimateTechCoastal,
-  7: ROUTES.whatWeDoUrbanPeriUrban,
-  8: ROUTES.whatWeDoPartnerEngagements,
+  1: ROUTES.ourWorkRla,
+  2: ROUTES.ourWorkHbhc,
+  3: ROUTES.ourWorkSrm,
+  4: ROUTES.ourWorkLifelongLearning,
+  5: ROUTES.ourWorkClimate,
+  6: ROUTES.ourWorkClimateTechCoastal,
+  7: ROUTES.ourWorkUrbanPeriUrban,
+  8: ROUTES.ourWorkPartnerEngagements,
 };

@@ -23,7 +23,7 @@ import { ROUTES } from "@/lib/routes";
  * NOTE ON "OUR STORY" vs "OUR JOURNEY"
  *   `/about` (About.tsx) is the organisational story: founding, vision, mission,
  *   goals.
- *   `/about/who-we-are` carries the seven-phase historical timeline.
+ *   `/about/our-journey` carries the seven-phase historical timeline.
  *   Both are preserved; the navigation labels them "Our Story" and "Our Journey"
  *   respectively.
  */
@@ -168,7 +168,7 @@ export const coreFieldsOfWork = [
     title: "Safeguarding Adivasi Rights for Social Justice",
     description:
       "Securing ancestral land tenure, asserting community forest rights under the Forest Rights Act (FRA), empowering Gram Sabhas for self-governance, and providing constitutional legal accompaniment through RLA (Resource for Legal Action) across Scheduled Area districts in Andhra Pradesh.",
-    to: ROUTES.whatWeDoRla,
+    to: ROUTES.ourWorkRla,
     badge: "Land & Forest Rights · Legal Action",
   },
   {
@@ -176,7 +176,7 @@ export const coreFieldsOfWork = [
     title: "Lifelong Learning",
     description:
       "Equipping young Adivasi women and men through contextual education, adult literacy circles, leadership formation, and the vital revitalization of indigenous language, knowledge systems, and cultural dignity.",
-    to: ROUTES.whatWeDoLifelongLearning,
+    to: ROUTES.ourWorkLifelongLearning,
     badge: "Youth Leadership · Indigenous Knowledge",
   },
   {
@@ -184,7 +184,7 @@ export const coreFieldsOfWork = [
     title: "Climate Crisis & Sustainable Development",
     description:
       "An integrated framework addressing ecological vulnerabilities and building community sovereignty through decentralized renewable energy, participatory climate adaptation, sustainable agriculture, biodiversity conservation, and herbal-based community healthcare.",
-    to: ROUTES.whatWeDoClimate,
+    to: ROUTES.ourWorkClimate,
     badge: "Renewable Energy · Ecosystems · Health",
   },
 ] as const;
@@ -246,7 +246,7 @@ export interface WorkSection {
 }
 
 export const wayWeWork = {
-  title: "Way We Work",
+  title: "How We Work",
   subtitle: "Management, systems, and monitoring",
   description:
     "LAYA's management structure and organizational systems are designed to ensure decentralized functioning, transparency, and effective program implementation through unit-based approaches and collaborative partnerships with community-based organizations.",
@@ -484,7 +484,7 @@ export const fcraInformation = {
     { label: "80G Registration Number", value: "AAATL1032D25HY02" },
     { label: "NGO Darpan ID", value: "AP/2010/0029000" },
   ],
-  financialStatementsLink: "/about/financial-reports",
+  financialStatementsLink: "/resources/financial-reports",
   /**
    * Every donor row verbatim — names, amounts and dates exactly as published
    * in LAYA's "Receipts 2023-24 / 2024-25 / 2025-26" documents (Dec 2026),
@@ -845,11 +845,11 @@ export const supportPartners = {
 
 /** Eyebrow labels used above each page title. */
 export const ABOUT_HERO_LABELS: Record<string, string> = {
-  "/about/who-we-are": "About LAYA",
-  "/about/way-we-work": "How LAYA Operates",
-  "/about/where-we-work": "Andhra Pradesh, India",
-  "/about/financial-reports": "Transparency & Accountability",
-  "/about/fcra-information": "FCRA Compliance",
-  "/about/governance": "Governance",
-  "/about/support-partners": "Partners & Allies",
+  "/about/our-journey": "About LAYA",
+  "/about/how-we-work": "How LAYA Operates",
+  "/organisation/where-we-work": "Andhra Pradesh, India",
+  "/resources/financial-reports": "Transparency & Accountability",
+  "/resources/fcra-information": "FCRA Compliance",
+  "/organisation/governance": "Governance",
+  "/organisation/support-partners": "Partners & Allies",
 };

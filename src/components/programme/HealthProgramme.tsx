@@ -20,7 +20,7 @@ interface HealthProgrammeProps {
 }
 
 /**
- * HEALTH PROGRAMME DETAIL  →  /what-we-do/hbhc
+ * HEALTH PROGRAMME DETAIL  →  /our-work/hbhc
  * ---------------------------------------------------------------------------
  * Bespoke, premium editorial layout for LAYA's Herbal Based Health Care
  * & Vanantharam initiative.
@@ -45,7 +45,7 @@ export const HealthProgramme = ({ programme }: HealthProgrammeProps) => {
           name="description"
           content="LAYA and Vanantharam's community healthcare in the Eastern Ghats: federating traditional healers, training youth practitioners, cultivating medicinal gardens, and operating licensed herbal pharmacies."
         />
-        <link rel="canonical" href={`https://laya.org.in${ROUTES.whatWeDoHbhc}`} />
+        <link rel="canonical" href={`https://laya.org.in${ROUTES.ourWorkHbhc}`} />
       </Helmet>
 
       <MainLayout>
@@ -83,7 +83,7 @@ export const HealthProgramme = ({ programme }: HealthProgrammeProps) => {
                   <Button asChild className="btn-brand">
                     <Link to={ROUTES.contact}>Get in Touch</Link>
                   </Button>
-                  <EditorialLink to={ROUTES.programs}>
+                  <EditorialLink to={ROUTES.ourWork}>
                     All Programmes
                   </EditorialLink>
                 </div>

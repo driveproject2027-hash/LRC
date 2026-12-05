@@ -82,7 +82,7 @@ export const VERIFIED_LOCATIONS: VerifiedLocation[] = [
       {
         title: "Policy Advocacy & Networking",
         category: "Governance",
-        route: ROUTES.aboutWhoWeAre,
+        route: ROUTES.aboutOurJourney,
       },
       {
         title: "Digital Resource Library",
@@ -117,12 +117,12 @@ export const VERIFIED_LOCATIONS: VerifiedLocation[] = [
       {
         title: "Herbal Based Health Care (HBHC)",
         category: "Traditional Health",
-        route: ROUTES.whatWeDoHbhc,
+        route: ROUTES.ourWorkHbhc,
       },
       {
         title: "Natural Resource Governance",
         category: "Rights & Forest",
-        route: ROUTES.whatWeDoRla,
+        route: ROUTES.ourWorkRla,
       },
     ],
     operationalRole: "Community health demonstration, herbal medicine garden, tribal healer (Vaidya) training guild, and residential capacity center.",
@@ -152,12 +152,12 @@ export const VERIFIED_LOCATIONS: VerifiedLocation[] = [
       {
         title: "Resource for Legal Action (RLA)",
         category: "Land & Rights",
-        route: ROUTES.whatWeDoRla,
+        route: ROUTES.ourWorkRla,
       },
       {
         title: "Sustainable Resource Management",
         category: "Agro-Biodiversity",
-        route: ROUTES.whatWeDoSrm,
+        route: ROUTES.ourWorkSrm,
       },
     ],
     operationalRole: "Grassroots paralegal coordination, Community Forest Rights (CFR) claim documentation, and high-altitude watershed trials.",
@@ -187,12 +187,12 @@ export const VERIFIED_LOCATIONS: VerifiedLocation[] = [
       {
         title: "Safeguarding Adivasi Rights (RLA)",
         category: "Land Defense",
-        route: ROUTES.whatWeDoRla,
+        route: ROUTES.ourWorkRla,
       },
       {
         title: "Climate & Decentralized Energy",
         category: "Renewable Energy",
-        route: ROUTES.whatWeDoClimate,
+        route: ROUTES.ourWorkClimate,
       },
     ],
     operationalRole: "Defense against land alienation under LTR 1 of 70, PESA Gram Sabha mobilization, and solar water adaptation projects.",
@@ -222,12 +222,12 @@ export const VERIFIED_LOCATIONS: VerifiedLocation[] = [
       {
         title: "Lifelong Learning & Indigenous Culture",
         category: "Education",
-        route: ROUTES.whatWeDoLifelongLearning,
+        route: ROUTES.ourWorkLifelongLearning,
       },
       {
         title: "Safeguarding Adivasi Rights & CFR",
         category: "Rights & Governance",
-        route: ROUTES.whatWeDoRla,
+        route: ROUTES.ourWorkRla,
       },
     ],
     operationalRole: "Youth orientations, mother-tongue education for Savara and Jatapu communities, vocational apprenticeships, and tribal land rights.",

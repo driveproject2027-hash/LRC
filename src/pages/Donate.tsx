@@ -202,8 +202,8 @@ const Donate = () => {
             <p className="statement">{DONATE_STATEMENTS.fcra}</p>
 
             <div className="prog-actions">
-              <EditorialLink to={ROUTES.aboutFcraInformation}>FCRA information</EditorialLink>
-              <EditorialLink to={ROUTES.aboutFinancialReports}>
+              <EditorialLink to={ROUTES.resourcesFcraInformation}>FCRA information</EditorialLink>
+              <EditorialLink to={ROUTES.resourcesFinancialReports}>
                 Foreign contribution reports
               </EditorialLink>
             </div>

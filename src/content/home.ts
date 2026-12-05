@@ -64,7 +64,7 @@ export const hero = {
   headline: "Standing with Adivasi Communities",
   supporting:
     "For nearly four decades, LAYA has walked alongside indigenous communities in the Eastern Ghats — advancing rights, livelihoods, health, and lasting self-reliance.",
-  primaryCta: { label: "What We Do", to: ROUTES.programs },
+  primaryCta: { label: "Our Work", to: ROUTES.ourWork },
   secondaryCta: { label: "Our Story", to: ROUTES.about },
   /**
    * On the live reference website (khaki-louse-426943.hostingersite.com), no reach figures
@@ -93,7 +93,7 @@ export const hero = {
         alt: "An Adivasi transplanting paddy seedlings in a flooded field in the Eastern Ghats",
         caption: "Paddy transplantation, Eastern Ghats",
       },
-      primaryCta: { label: "What We Do", to: ROUTES.programs },
+      primaryCta: { label: "Our Work", to: ROUTES.ourWork },
       secondaryCta: { label: "Our Story", to: ROUTES.about },
     },
     {
@@ -107,7 +107,7 @@ export const hero = {
         alt: "Adivasi farmers engaged in sustainable agriculture",
         caption: "Sustainable agriculture — Eastern Ghats",
       },
-      primaryCta: { label: "Our Programmes", to: ROUTES.whatWeDoSrm },
+      primaryCta: { label: "Our Programmes", to: ROUTES.ourWorkSrm },
       secondaryCta: { label: "View Impact", to: ROUTES.impact },
     },
     {
@@ -121,7 +121,7 @@ export const hero = {
         alt: "Youth participating in a community workshop",
         caption: "Youth empowerment workshop — Eastern Ghats",
       },
-      primaryCta: { label: "Youth & Learning", to: ROUTES.whatWeDoLifelongLearning },
+      primaryCta: { label: "Youth & Learning", to: ROUTES.ourWorkLifelongLearning },
       secondaryCta: { label: "Field Notes", to: ROUTES.stories },
     },
   ],
@@ -179,7 +179,7 @@ export const ourWork = {
   heading: "Integrated work across three core pillars",
   intro:
     "LAYA's work is organized across three interdependent core pillars: Safeguarding Adivasi Rights for Social Justice, Lifelong Learning, and Climate Crisis & Sustainable Development (incorporating Livelihoods, Natural Resources, and Community Health).",
-  cta: { label: "Explore 3 Core Pillars", to: ROUTES.programs },
+  cta: { label: "Explore 3 Core Pillars", to: ROUTES.ourWork },
   programmes: mockPrograms.map((p) => ({
     id: p.id,
     title: p.title,

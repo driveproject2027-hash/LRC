@@ -42,7 +42,7 @@ const Programs = () => {
           name="description"
           content="LAYA's work across 3 Core Pillars with Adivasi communities in the Eastern Ghats: Safeguarding Adivasi Rights for Social Justice, Lifelong Learning, and Climate Crisis & Sustainable Development (including Livelihoods, Natural Resources, and Health)."
         />
-        <link rel="canonical" href="https://laya.org.in/programs" />
+        <link rel="canonical" href="https://laya.org.in/our-work" />
       </Helmet>
 
       <MainLayout>
@@ -119,7 +119,7 @@ const Programs = () => {
                               5 Divisions (Annual Report 2025–2026)
                             </span>
                             <Link
-                              to={ROUTES.whatWeDoClimate}
+                              to={ROUTES.ourWorkClimate}
                               className="text-[11px] font-semibold text-[#1e3a5f] hover:text-[#7664B5] underline font-sans"
                             >
                               Explore Division Details &rarr;
@@ -127,7 +127,7 @@ const Programs = () => {
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-2.5">
                             <Link
-                              to={ROUTES.whatWeDoSrm}
+                              to={ROUTES.ourWorkSrm}
                               className="group bg-[#f7f5fa] hover:bg-[#ede8f5] border border-[#e8e4ee] hover:border-[#7664B5] p-2.5 md:col-span-2 transition-colors flex flex-col justify-between"
                             >
                               <div>
@@ -147,7 +147,7 @@ const Programs = () => {
                             </Link>
 
                             <Link
-                              to={ROUTES.whatWeDoHbhc}
+                              to={ROUTES.ourWorkHbhc}
                               className="group bg-[#f7f5fa] hover:bg-[#ede8f5] border border-[#e8e4ee] hover:border-[#7664B5] p-2.5 md:col-span-2 transition-colors flex flex-col justify-between"
                             >
                               <div>
@@ -167,7 +167,7 @@ const Programs = () => {
                             </Link>
 
                             <Link
-                              to={ROUTES.whatWeDoClimateTechCoastal}
+                              to={ROUTES.ourWorkClimateTechCoastal}
                               className="group bg-[#f7f5fa] hover:bg-[#ede8f5] border border-[#e8e4ee] hover:border-[#7664B5] p-2.5 md:col-span-2 transition-colors flex flex-col justify-between"
                             >
                               <div>
@@ -187,7 +187,7 @@ const Programs = () => {
                             </Link>
 
                             <Link
-                              to={ROUTES.whatWeDoUrbanPeriUrban}
+                              to={ROUTES.ourWorkUrbanPeriUrban}
                               className="group bg-[#f7f5fa] hover:bg-[#ede8f5] border border-[#e8e4ee] hover:border-[#7664B5] p-2.5 md:col-span-3 transition-colors flex flex-col justify-between"
                             >
                               <div>
@@ -207,7 +207,7 @@ const Programs = () => {
                             </Link>
 
                             <Link
-                              to={ROUTES.whatWeDoPartnerEngagements}
+                              to={ROUTES.ourWorkPartnerEngagements}
                               className="group bg-[#f7f5fa] hover:bg-[#ede8f5] border border-[#e8e4ee] hover:border-[#7664B5] p-2.5 sm:col-span-2 md:col-span-3 transition-colors flex flex-col justify-between"
                             >
                               <div>
@@ -283,7 +283,7 @@ const Programs = () => {
             </header>
 
             <div className="prog-actions">
-              <EditorialLink to={ROUTES.aboutWhereWeWork}>
+              <EditorialLink to={ROUTES.organisationWhereWeWork}>
                 Where we work
               </EditorialLink>
               <EditorialLink to={ROUTES.impact}>Our impact</EditorialLink>

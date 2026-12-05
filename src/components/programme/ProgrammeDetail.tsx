@@ -21,7 +21,7 @@ interface ProgrammeDetailProps {
 }
 
 /**
- * PROGRAMME DETAIL  →  /what-we-do/*
+ * PROGRAMME DETAIL  →  /our-work/*
  * ---------------------------------------------------------------------------
  * Consistent editorial layout for LAYA's core programmes.
  *
@@ -97,7 +97,7 @@ export const ProgrammeDetail = ({ programme }: ProgrammeDetailProps) => {
                   <Button asChild className="btn-brand">
                     <Link to={ROUTES.contact}>Get in Touch</Link>
                   </Button>
-                  <EditorialLink to={ROUTES.programs}>
+                  <EditorialLink to={ROUTES.ourWork}>
                     All Programmes
                   </EditorialLink>
                 </div>
@@ -446,14 +446,14 @@ export const ProgrammeDetail = ({ programme }: ProgrammeDetailProps) => {
                               <Link
                                 to={
                                   st.id === "sustainable-agriculture"
-                                    ? ROUTES.whatWeDoSrm
+                                    ? ROUTES.ourWorkSrm
                                     : st.id === "biodiversity-health"
-                                    ? ROUTES.whatWeDoHbhc
+                                    ? ROUTES.ourWorkHbhc
                                     : st.id === "climate-tech-coastal"
-                                    ? ROUTES.whatWeDoClimateTechCoastal
+                                    ? ROUTES.ourWorkClimateTechCoastal
                                     : st.id === "urban-peri-urban"
-                                    ? ROUTES.whatWeDoUrbanPeriUrban
-                                    : ROUTES.whatWeDoPartnerEngagements
+                                    ? ROUTES.ourWorkUrbanPeriUrban
+                                    : ROUTES.ourWorkPartnerEngagements
                                 }
                                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-purple hover:text-brand-purple/80 transition-colors font-sans"
                               >
@@ -766,7 +766,7 @@ export const ProgrammeDetail = ({ programme }: ProgrammeDetailProps) => {
             </div>
 
             <div className="prog-actions" style={{ marginTop: "var(--space-xl)" }}>
-              <EditorialLink to={ROUTES.programs}>All Programmes</EditorialLink>
+              <EditorialLink to={ROUTES.ourWork}>All Programmes</EditorialLink>
               <EditorialLink to={ROUTES.impact}>Our Impact</EditorialLink>
             </div>
           </div>

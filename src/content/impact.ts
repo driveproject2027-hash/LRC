@@ -122,7 +122,7 @@ export const PROGRAMME_IMPACT_RECORDS: ProgrammeImpactRecord[] = [
     id: "rights",
     programmeTitle: "Safeguarding Adivasi Rights for Social Justice",
     thematicArea: "Land, Governance & Justice",
-    route: ROUTES.whatWeDoRla,
+    route: ROUTES.ourWorkRla,
     leadParagraph:
       "Through Resource for Legal Action (RLA), LAYA enables Adivasi communities to assert constitutional safeguards, resist unlawful land alienation, and secure collective forest governance under the Forest Rights Act.",
     photograph: {
@@ -177,7 +177,7 @@ export const PROGRAMME_IMPACT_RECORDS: ProgrammeImpactRecord[] = [
     id: "livelihoods",
     programmeTitle: "Sustainable Resource Management (SRM)",
     thematicArea: "Agro-Biodiversity & Natural Resources (Climate Crisis Pillar)",
-    route: ROUTES.whatWeDoSrm,
+    route: ROUTES.ourWorkSrm,
     leadParagraph:
       "LAYA's Natural Resource Management unit revitalizes traditional indigenous agriculture, promotes heirloom millet varieties, and implements watershed soil conservation to guarantee household food sovereignty.",
     photograph: {
@@ -221,7 +221,7 @@ export const PROGRAMME_IMPACT_RECORDS: ProgrammeImpactRecord[] = [
     id: "health",
     programmeTitle: "Herbal Based Health Care (HBHC)",
     thematicArea: "Community Health & Traditional Medicine (Climate Crisis Pillar)",
-    route: ROUTES.whatWeDoHbhc,
+    route: ROUTES.ourWorkHbhc,
     leadParagraph:
       "Centered at Vanantharam in Addateegala, LAYA bridges ancient tribal herbal healing with community public health, preserving traditional medicinal plant wisdom and establishing accessible healthcare in remote hills.",
     photograph: {
@@ -265,7 +265,7 @@ export const PROGRAMME_IMPACT_RECORDS: ProgrammeImpactRecord[] = [
     id: "learning",
     programmeTitle: "Lifelong Learning",
     thematicArea: "Youth Leadership, Literacy & Education",
-    route: ROUTES.whatWeDoLifelongLearning,
+    route: ROUTES.ourWorkLifelongLearning,
     leadParagraph:
       "LAYA nurtures young Adivasi women and men to emerge as regional community leaders, while partnering with elders to promote mother-tongue education, tribal literature, and cultural self-respect.",
     photograph: {
@@ -309,7 +309,7 @@ export const PROGRAMME_IMPACT_RECORDS: ProgrammeImpactRecord[] = [
     id: "climate",
     programmeTitle: "Climate Crisis & Sustainable Development",
     thematicArea: "Clean Energy, Water & Coastal Ecosystems",
-    route: ROUTES.whatWeDoClimate,
+    route: ROUTES.ourWorkClimate,
     leadParagraph:
       "LAYA partners with tribal communities to harness renewable energy that is owned, managed, and maintained locally, piloting community-led adaptation models in drought-prone and coastal zones.",
     photograph: {

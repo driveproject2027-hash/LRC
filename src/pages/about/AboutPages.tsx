@@ -128,9 +128,9 @@ const PageHeader = ({
 );
 
 /* ==========================================================================
-   WAY WE WORK  →  /about/way-we-work
+   WAY WE WORK  →  /about/how-we-work
    ========================================================================== */
-export const WayWeWork = () => {
+export const HowWeWork = () => {
   useRevealOnScroll();
   const { pathname } = useLocation();
   const { content } = useWebsiteContent();
@@ -144,7 +144,7 @@ export const WayWeWork = () => {
       <Helmet>
         <title>How We Work | LAYA</title>
         <meta name="description" content={currentWay.description} />
-        <link rel="canonical" href="https://laya.org.in/about/way-we-work" />
+        <link rel="canonical" href="https://laya.org.in/about/how-we-work" />
       </Helmet>
       <MainLayout>
         <PageHeader
@@ -218,8 +218,8 @@ export const WayWeWork = () => {
             </div>
 
             <div className="about-actions">
-              <EditorialLink to={ROUTES.aboutGovernance}>Governance</EditorialLink>
-              <EditorialLink to={ROUTES.aboutWhereWeWork}>Where we work</EditorialLink>
+              <EditorialLink to={ROUTES.organisationGovernance}>Governance</EditorialLink>
+              <EditorialLink to={ROUTES.organisationWhereWeWork}>Where we work</EditorialLink>
             </div>
           </div>
         </section>
@@ -229,7 +229,7 @@ export const WayWeWork = () => {
 };
 
 /* ==========================================================================
-   WHERE WE WORK  →  /about/where-we-work
+   WHERE WE WORK  →  /organisation/where-we-work
    ========================================================================== */
 export const WhereWeWork = () => {
   useRevealOnScroll();
@@ -245,7 +245,7 @@ export const WhereWeWork = () => {
       <Helmet>
         <title>Where We Work | LAYA</title>
         <meta name="description" content={currentWhere.description} />
-        <link rel="canonical" href="https://laya.org.in/about/where-we-work" />
+        <link rel="canonical" href="https://laya.org.in/organisation/where-we-work" />
       </Helmet>
       <MainLayout>
         <PageHeader
@@ -322,7 +322,7 @@ export const WhereWeWork = () => {
           <div className="container-page">
             <div className="about-actions">
               <EditorialLink to={ROUTES.impact}>Our impact</EditorialLink>
-              <EditorialLink to={ROUTES.programs}>All programmes</EditorialLink>
+              <EditorialLink to={ROUTES.ourWork}>All programmes</EditorialLink>
               <EditorialLink to={ROUTES.contact}>Contact us</EditorialLink>
             </div>
           </div>
@@ -333,7 +333,7 @@ export const WhereWeWork = () => {
 };
 
 /* ==========================================================================
-   FINANCIAL REPORTS  →  /about/financial-reports
+   FINANCIAL REPORTS  →  /resources/financial-reports
    --------------------------------------------------------------------------
    Rebuilt on the off-white canvas per the Phase 6 brief. Previously a generic
    document grid floating on the purple/blue background.
@@ -424,7 +424,7 @@ export const FinancialReports = () => {
       <Helmet>
         <title>Financial Reports: Foreign Contribution &amp; Consolidated | LAYA</title>
         <meta name="description" content={financialReports.description} />
-        <link rel="canonical" href="https://laya.org.in/about/financial-reports" />
+        <link rel="canonical" href="https://laya.org.in/resources/financial-reports" />
       </Helmet>
       <MainLayout>
         <header className="res-header">
@@ -590,7 +590,7 @@ export const FinancialReports = () => {
             </p>
 
             <div className="prog-actions">
-              <EditorialLink to={ROUTES.aboutFcraInformation}>FCRA information</EditorialLink>
+              <EditorialLink to={ROUTES.resourcesFcraInformation}>FCRA information</EditorialLink>
               <EditorialLink to={ROUTES.publications}>Resource Centre</EditorialLink>
             </div>
           </div>
@@ -601,7 +601,7 @@ export const FinancialReports = () => {
 };
 
 /* ==========================================================================
-   FCRA INFORMATION  →  /about/fcra-information
+   FCRA INFORMATION  →  /resources/fcra-information
    ========================================================================== */
 export const FcraInformation = () => {
   useRevealOnScroll();
@@ -629,7 +629,7 @@ export const FcraInformation = () => {
       <Helmet>
         <title>{fcraTitle} | LAYA</title>
         <meta name="description" content={fcraDesc} />
-        <link rel="canonical" href="https://laya.org.in/about/fcra-information" />
+        <link rel="canonical" href="https://laya.org.in/resources/fcra-information" />
       </Helmet>
       <MainLayout>
         <PageHeader
@@ -829,7 +829,7 @@ export const FcraInformation = () => {
 };
 
 /* ==========================================================================
-   GOVERNANCE  →  /about/governance
+   GOVERNANCE  →  /organisation/governance
    ========================================================================== */
 export const Governance = () => {
   useRevealOnScroll();
@@ -851,7 +851,7 @@ export const Governance = () => {
       <Helmet>
         <title>Governance | LAYA</title>
         <meta name="description" content={govDescription} />
-        <link rel="canonical" href="https://laya.org.in/about/governance" />
+        <link rel="canonical" href="https://laya.org.in/organisation/governance" />
       </Helmet>
       <MainLayout>
         <PageHeader
@@ -1028,7 +1028,7 @@ export const Governance = () => {
                     {inner}
                   </a>
                 ) : (
-                  <Link key={doc.id} to={doc.to ?? ROUTES.aboutFinancialReports} className="transparency-doc">
+                  <Link key={doc.id} to={doc.to ?? ROUTES.resourcesFinancialReports} className="transparency-doc">
                     {icon}
                     {inner}
                   </Link>
@@ -1043,10 +1043,10 @@ export const Governance = () => {
             </p>
 
             <div className="trust-actions">
-              <EditorialLink to={ROUTES.aboutFinancialReports}>
+              <EditorialLink to={ROUTES.resourcesFinancialReports}>
                 Foreign contribution reports
               </EditorialLink>
-              <EditorialLink to={ROUTES.aboutFcraInformation}>FCRA information</EditorialLink>
+              <EditorialLink to={ROUTES.resourcesFcraInformation}>FCRA information</EditorialLink>
             </div>
           </div>
         </section>
@@ -1056,7 +1056,7 @@ export const Governance = () => {
 };
 
 /* ==========================================================================
-   SUPPORT PARTNERS  →  /about/support-partners
+   SUPPORT PARTNERS  →  /organisation/support-partners
    --------------------------------------------------------------------------
    Redesigned per the Phase 7 brief.
 
@@ -1084,9 +1084,9 @@ export const SupportPartners = () => {
   return (
     <>
       <Helmet>
-        <title>Our Partners | LAYA</title>
+        <title>Support Partners | LAYA</title>
         <meta name="description" content={PARTNERS_HEADING.lead} />
-        <link rel="canonical" href="https://laya.org.in/about/support-partners" />
+        <link rel="canonical" href="https://laya.org.in/organisation/support-partners" />
       </Helmet>
       <MainLayout>
         <header className="trust-header">
@@ -1191,10 +1191,10 @@ export const SupportPartners = () => {
             </p>
 
             <div className="trust-actions">
-              <EditorialLink to={ROUTES.aboutFinancialReports}>
+              <EditorialLink to={ROUTES.resourcesFinancialReports}>
                 Foreign contribution reports
               </EditorialLink>
-              <EditorialLink to={ROUTES.aboutFcraInformation}>FCRA information</EditorialLink>
+              <EditorialLink to={ROUTES.resourcesFcraInformation}>FCRA information</EditorialLink>
             </div>
           </div>
         </section>
@@ -1286,7 +1286,7 @@ export const Team = () => {
               This directory lists LAYA's programme leadership. Photographs are not yet available
               for these colleagues, so initials are shown in their place. The Board of Management
               and General Body are listed under {}
-              <Link to={ROUTES.aboutGovernance} className="laya-link">
+              <Link to={ROUTES.organisationGovernance} className="laya-link">
                 Governance
               </Link>
               .
@@ -1302,7 +1302,7 @@ export const Team = () => {
               intro="LAYA is governed by an elected Board of Management and a General Body drawn from academic and development practice."
             />
             <div className="about-actions">
-              <EditorialLink to={ROUTES.aboutGovernance}>Governance</EditorialLink>
+              <EditorialLink to={ROUTES.organisationGovernance}>Governance</EditorialLink>
             </div>
           </div>
         </section>

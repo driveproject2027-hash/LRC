@@ -7,14 +7,14 @@ import { getProgrammeByRoute } from "@/content/programmes";
 import { useWebsiteContent } from "@/context/ContentContext";
 
 /**
- * The five `/what-we-do/*` detail pages.
+ * The five `/our-work/*` detail pages.
  *
  * Each route renders its appropriate layout with its own programme record:
- * - /what-we-do/hbhc renders the dedicated, bespoke HealthProgramme layout
+ * - /our-work/hbhc renders the dedicated, bespoke HealthProgramme layout
  * - All other routes render the shared ProgrammeDetail layout
  * Real-time edits in /admin are immediately reflected here.
  */
-const WhatWeDoCategory = () => {
+const OurWorkProgramme = () => {
   const { pathname } = useLocation();
   const { content } = useWebsiteContent();
 
@@ -71,7 +71,7 @@ const WhatWeDoCategory = () => {
     : dynamicProg;
 
   // Defensive: the router only mounts this for known slugs, but if a new
-  // /what-we-do/* path is ever added without a programme record, render a
+  // /our-work/* path is ever added without a programme record, render a
   // clear pointer to the directory instead of the wrong programme's content.
   if (!programme) {
     return (
@@ -85,7 +85,7 @@ const WhatWeDoCategory = () => {
               lists every area of LAYA's work.
             </p>
             <div className="prog-actions">
-              <Link to={ROUTES.programs} className="editorial-link">
+              <Link to={ROUTES.ourWork} className="editorial-link">
                 All programmes
               </Link>
             </div>
@@ -95,12 +95,12 @@ const WhatWeDoCategory = () => {
     );
   }
 
-  // Bespoke editorial layout for Herbal Based Health Care (/what-we-do/hbhc)
-  if (pathname === ROUTES.whatWeDoHbhc) {
+  // Bespoke editorial layout for Herbal Based Health Care (/our-work/hbhc)
+  if (pathname === ROUTES.ourWorkHbhc) {
     return <HealthProgramme programme={programme} />;
   }
 
   return <ProgrammeDetail programme={programme} />;
 };
 
-export default WhatWeDoCategory;
+export default OurWorkProgramme;

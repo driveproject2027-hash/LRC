@@ -367,14 +367,14 @@ export const MobileNav = ({ open, onClose }: MobileNavProps) => {
                 Laya Green Ventures
               </a>
               <Link
-                to={ROUTES.whatWeDoHbhc}
+                to={ROUTES.ourWorkHbhc}
                 onClick={handleNavigate}
                 className="py-1.5 hover:text-brand-purple transition-colors"
               >
                 Vanantharam
               </Link>
               <Link
-                to={ROUTES.whatWeDoRla}
+                to={ROUTES.ourWorkRla}
                 onClick={handleNavigate}
                 className="py-1.5 hover:text-brand-purple transition-colors"
               >

@@ -57,7 +57,7 @@ import apmabLogo from "@/assets/partners/apmab.jpg";
  *
  * An earlier revision of this file and of the Partners page claimed these
  * figures "reconcile" with the FCRA Rule 13(b) quarterly receipts on
- * /about/fcra-information. That claim was VERIFIED AND FOUND TO BE FALSE. The
+ * /resources/fcra-information. That claim was VERIFIED AND FOUND TO BE FALSE. The
  * wording has been removed here and on the page. The evidence:
  *
  *   Support Partners listing, 2023-2024 .......... ₹5.96 crore (11 partners)
@@ -219,7 +219,7 @@ function mockPartnersNotInDisclosure(): string[] {
 
 export const PARTNERS_HEADING = {
   eyebrow: "Our partners",
-  title: "Our Partners",
+  title: "Support Partners",
   lead: "LAYA's work is strengthened through long-term partnerships with organisations that share a commitment to community-led development.",
   /**
    * Stated on the page so the amounts are never read as unqualified.
@@ -256,7 +256,7 @@ export const IMPACT_AREAS = [
     description:
       "Strengthened socio-economic and cultural rights of Adivasi communities through legal advocacy, gram sabha empowerment, and PESA implementation.",
     metric: "500+ villages",
-    to: ROUTES.whatWeDoRla,
+    to: ROUTES.ourWorkRla,
   },
   {
     id: "food",
@@ -264,7 +264,7 @@ export const IMPACT_AREAS = [
     description:
       "Revived traditional millet farming and enabled communities to improve agriculture productivity by watershed management and value added technologies.",
     metric: "10,000+ families",
-    to: ROUTES.whatWeDoSrm,
+    to: ROUTES.ourWorkSrm,
   },
   {
     id: "health",
@@ -272,7 +272,7 @@ export const IMPACT_AREAS = [
     description:
       "Legitimized the practice of herbal based medicine to complement prevailing mainstream health care systems in tribal areas.",
     metric: "300+ communities",
-    to: ROUTES.whatWeDoHbhc,
+    to: ROUTES.ourWorkHbhc,
   },
   {
     id: "youth",
@@ -280,7 +280,7 @@ export const IMPACT_AREAS = [
     description:
       "Capacitated young men and women towards a life-long learning process and development of skills enabling them to play leadership roles.",
     metric: "10,000+ youth trained",
-    to: ROUTES.whatWeDoLifelongLearning,
+    to: ROUTES.ourWorkLifelongLearning,
   },
 ] as const;
 
@@ -338,7 +338,7 @@ export const TRANSPARENCY_DOCUMENTS: TransparencyDocument[] = [
     title: "FCRA registration",
     description:
       "LAYA is registered under the Foreign Contribution Regulation Act, with the registration number and renewal date published in full.",
-    to: ROUTES.aboutFcraInformation,
+    to: ROUTES.resourcesFcraInformation,
     // Registration number taken from the FCRA source record, not retyped.
     meta: `Reg. No. ${fcraInformation.fcraRegistration.registrationNumber}`,
   },
@@ -348,7 +348,7 @@ export const TRANSPARENCY_DOCUMENTS: TransparencyDocument[] = [
     title: "Quarterly foreign contribution receipts",
     description:
       "Donor-wise receipts into LAYA's FCRA account, disclosed under Rule 13(b) of the FCRA Amendment Rules, 2015.",
-    to: ROUTES.aboutFcraInformation,
+    to: ROUTES.resourcesFcraInformation,
     meta: "Rule 13(b)",
   },
   {
@@ -357,7 +357,7 @@ export const TRANSPARENCY_DOCUMENTS: TransparencyDocument[] = [
     title: "Annual foreign contribution reports",
     description:
       "Year-wise foreign contribution disclosures from 2019–20 to 2025–26, and audited consolidated financial statements from 2022–23.",
-    to: ROUTES.aboutFinancialReports,
+    to: ROUTES.resourcesFinancialReports,
     meta: `${FINANCIAL_REPORTS.length} reports`,
   },
   {
@@ -366,7 +366,7 @@ export const TRANSPARENCY_DOCUMENTS: TransparencyDocument[] = [
     title: "Governance structure",
     description:
       "The General Body and Board of Management, including office bearers and the meeting cadence of each.",
-    to: ROUTES.aboutGovernance,
+    to: ROUTES.organisationGovernance,
     meta: "General Body & BoM",
   },
   {
@@ -375,7 +375,7 @@ export const TRANSPARENCY_DOCUMENTS: TransparencyDocument[] = [
     title: "Support partners and contributions",
     description:
       "The organisations supporting LAYA's work, with the contributions reported for each year from 2023–24 to 2025–26.",
-    to: ROUTES.aboutSupportPartners,
+    to: ROUTES.organisationSupportPartners,
     meta: "2023–24 to 2025–26",
   },
   {

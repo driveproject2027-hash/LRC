@@ -182,7 +182,7 @@ const Gallery = () => {
           <div className="arc-header__inner">
             <div className="prog-actions" style={{ marginTop: 0 }}>
               <EditorialLink to={ROUTES.stories}>Field notes</EditorialLink>
-              <EditorialLink to={ROUTES.programs}>Our work</EditorialLink>
+              <EditorialLink to={ROUTES.ourWork}>Our work</EditorialLink>
               <EditorialLink to={ROUTES.publications}>Resource Centre</EditorialLink>
             </div>
           </div>

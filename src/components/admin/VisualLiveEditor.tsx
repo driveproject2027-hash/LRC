@@ -78,14 +78,22 @@ export const VisualLiveEditor: React.FC = () => {
   // Determine which page content is being viewed
   const pageType = useMemo(() => {
     if (pathname === ROUTES.home || pathname === "") return "home";
-    if (pathname.startsWith("/what-we-do")) return "programme";
-    if (pathname.startsWith("/about")) return "about";
+    if (pathname.startsWith(`${ROUTES.ourWork}/`)) return "programme";
+    // About, Organisation and the FCRA / financial pages are all edited in
+    // the CMS "about" section.
+    if (
+      pathname.startsWith("/about") ||
+      pathname.startsWith("/organisation") ||
+      pathname === ROUTES.resourcesFinancialReports ||
+      pathname === ROUTES.resourcesFcraInformation
+    )
+      return "about";
     if (pathname.startsWith("/stories")) return "stories";
     if (pathname.startsWith("/impact")) return "impact";
     if (pathname.startsWith("/contact")) return "contact";
     if (pathname.startsWith("/donate")) return "donate";
     if (pathname.startsWith("/publications")) return "publications";
-    if (pathname.startsWith("/programs")) return "programs_dir";
+    if (pathname === ROUTES.ourWork) return "programs_dir";
     return "general";
   }, [pathname]);
 
@@ -118,23 +126,23 @@ export const VisualLiveEditor: React.FC = () => {
   const pageLabel = useMemo(() => {
     switch (pageType) {
       case "home":
-        return "Homepage (Hero, Pillars & Field Voices)";
+        return "Home";
       case "programme":
         return currentProgramme
           ? `Our Work · ${currentProgramme.shortTitle || currentProgramme.title}`
           : "Our Work · Programme";
       case "about":
-        return "About LAYA · Who We Are, Journey & Governance";
+        return "About & Organisation · Who We Are, Our Journey, Governance";
       case "stories":
-        return "Stories from the Field · Impact Narratives";
+        return "Impact · Stories from the Field";
       case "impact":
-        return "Our Impact · Audited Reach & Indicators";
+        return "Impact · Our Impact";
       case "contact":
-        return "Contact & Field Offices";
+        return "Contact";
       case "donate":
-        return "Support LAYA · Donations & Contributions";
+        return "Donate";
       case "publications":
-        return "Resource Centre · Publications & Library";
+        return "Resources · Publications";
       case "programs_dir":
         return "Our Work · 3 Core Pillars Overview";
       default:
@@ -191,7 +199,7 @@ export const VisualLiveEditor: React.FC = () => {
       supporting:
         "Building resilient local capacities through participatory planning and cultural preservation.",
       location: "Eastern Ghats",
-      primaryCta: { label: "What We Do", to: ROUTES.programs },
+      primaryCta: { label: "Our Work", to: ROUTES.ourWork },
       secondaryCta: { label: "Our Story", to: ROUTES.about },
     };
     const updatedSlides = [...slides, newSlide];
@@ -473,10 +481,10 @@ export const VisualLiveEditor: React.FC = () => {
               <div className="flex items-center gap-1 bg-stone-100 p-1.5 border-b border-stone-200 overflow-x-auto">
                 {[
                   { id: "who", label: "Who We Are" },
-                  { id: "way", label: "Way We Work" },
+                  { id: "way", label: "How We Work" },
                   { id: "where", label: "Where We Work" },
                   { id: "governance", label: "Governance" },
-                  { id: "fcra", label: "FCRA Info" },
+                  { id: "fcra", label: "FCRA Information" },
                 ].map((t) => (
                   <button
                     key={t.id}
@@ -613,7 +621,7 @@ export const VisualLiveEditor: React.FC = () => {
                               label: e.target.value,
                             })
                           }
-                          placeholder="What We Do"
+                          placeholder="Our Work"
                           className="w-full text-xs px-3 py-1.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-600"
                         />
                       </div>
@@ -812,7 +820,7 @@ export const VisualLiveEditor: React.FC = () => {
                       </span>
                     </div>
                     <Link
-                      to={ROUTES.programs}
+                      to={ROUTES.ourWork}
                       className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-800 hover:text-emerald-900 bg-white px-2.5 py-1 rounded border border-stone-200 shadow-sm"
                     >
                       <span>View Pillars</span>
@@ -1274,13 +1282,13 @@ export const VisualLiveEditor: React.FC = () => {
                   {activeAboutTab === "way" && (
                     <div className="bg-white p-3.5 rounded-xl border border-stone-200 flex flex-col gap-2.5">
                       <h4 className="font-bold text-[11px] uppercase tracking-wider text-[#1E4D2B] border-b border-stone-100 pb-1">
-                        Way We Work Section
+                        How We Work Section
                       </h4>
                       <div>
                         <label className="text-[10px] font-bold uppercase text-stone-500 block mb-1">Title</label>
                         <input
                           type="text"
-                          value={content.about.wayWeWork?.title || "The Way We Work"}
+                          value={content.about.wayWeWork?.title || "How We Work"}
                           onChange={(e) =>
                             updateSection("about", {
                               wayWeWork: { ...(content.about.wayWeWork as any), title: e.target.value },

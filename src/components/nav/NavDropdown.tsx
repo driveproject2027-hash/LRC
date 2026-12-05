@@ -45,7 +45,7 @@ interface NavDropdownProps {
  *  - Clicking outside closes it.
  *  - Focus leaving the whole item (trigger + panel) closes it, so tabbing past
  *    the last link does not leave an orphaned panel open.
- *  - The parent label is itself a link (`/about`, `/programs`), so the section
+ *  - The parent label is itself a link (`/about`, `/our-work`), so the section
  *    index stays directly reachable — the chevron is decorative.
  *  - At most ONE dropdown is open at any moment (see openId above).
  */

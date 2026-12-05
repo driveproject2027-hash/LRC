@@ -8,9 +8,9 @@ import type { NavItem } from "@/config/navigation";
  *  1. `/` (home) is active only on an exact match — otherwise every route
  *     would light up the brand link.
  *  2. If the item declares `match` prefixes, any prefix match wins. This is
- *     how `Our Work` stays lit across `/what-we-do/*`.
+ *     how `Our Work` stays lit across `/our-work/*`.
  *  3. Otherwise fall back to exact match, plus a descendant check so
- *     `/about/who-we-are` keeps `About` active via the `/about/` prefix.
+ *     `/about/our-journey` keeps `About` active via the `/about/` prefix.
  *
  * The descendant check requires the trailing slash so `/about` does not
  * accidentally match a hypothetical `/about-us`.
@@ -34,7 +34,7 @@ export const isNavItemActive = (pathname: string, item: NavItem): boolean => {
     return true;
   }
 
-  // Explicit prefix match for extra namespaces (e.g. /what-we-do/* for Our Work)
+  // Explicit prefix match for extra namespaces (e.g. /our-work/* for Our Work)
   if (
     item.match?.some(
       (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),

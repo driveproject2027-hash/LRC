@@ -440,10 +440,10 @@ const Impact = () => {
             </figure>
 
             <div className="trust-actions">
-              <EditorialLink to={ROUTES.aboutWhereWeWork}>
+              <EditorialLink to={ROUTES.organisationWhereWeWork}>
                 Detailed Office Directory
               </EditorialLink>
-              <EditorialLink to={ROUTES.aboutSupportPartners}>
+              <EditorialLink to={ROUTES.organisationSupportPartners}>
                 Support Partners
               </EditorialLink>
             </div>
@@ -482,7 +482,7 @@ const Impact = () => {
                   </p>
                 </div>
                 <Link
-                  to={ROUTES.aboutFinancialReports}
+                  to={ROUTES.resourcesFinancialReports}
                   className="mt-4 text-xs font-bold text-[#7664B5] hover:text-[#5D4B94] inline-flex items-center gap-1"
                 >
                   View Reports <ArrowRight className="w-3 h-3" />
@@ -502,7 +502,7 @@ const Impact = () => {
                   </p>
                 </div>
                 <Link
-                  to={ROUTES.aboutGovernance}
+                  to={ROUTES.organisationGovernance}
                   className="mt-4 text-xs font-bold text-[#7664B5] hover:text-[#5D4B94] inline-flex items-center gap-1"
                 >
                   View Governance <ArrowRight className="w-3 h-3" />
@@ -531,10 +531,10 @@ const Impact = () => {
             </div>
 
             <div className="trust-actions mt-8">
-              <EditorialLink to={ROUTES.aboutFcraInformation}>
+              <EditorialLink to={ROUTES.resourcesFcraInformation}>
                 FCRA Registration &amp; Details
               </EditorialLink>
-              <EditorialLink to={ROUTES.aboutSupportPartners}>
+              <EditorialLink to={ROUTES.organisationSupportPartners}>
                 Support Partners (2023–24 to 2025–26)
               </EditorialLink>
             </div>

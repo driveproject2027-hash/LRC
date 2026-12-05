@@ -58,7 +58,7 @@ const SectionHeading = ({
 );
 
 /**
- * /about/who-we-are — "Our Journey"
+ * /about/our-journey — "Our Journey"
  * ---------------------------------------------------------------------------
  * Organisational identity plus the full seven-phase historical timeline.
  * Real-time edits in /admin are immediately rendered here.
@@ -88,7 +88,7 @@ const WhoWeAre = () => {
       <Helmet>
         <title>Our Journey | LAYA</title>
         <meta name="description" content={whoWeAre.description} />
-        <link rel="canonical" href="https://laya.org.in/about/who-we-are" />
+        <link rel="canonical" href="https://laya.org.in/about/our-journey" />
       </Helmet>
 
       <MainLayout>
@@ -251,7 +251,7 @@ const WhoWeAre = () => {
               ))}
             </div>
             <div className="about-actions mt-8">
-              <EditorialLink to={ROUTES.programs}>Explore All 3 Core Pillars &amp; Programmes</EditorialLink>
+              <EditorialLink to={ROUTES.ourWork}>Explore All 3 Core Pillars &amp; Programmes</EditorialLink>
             </div>
           </div>
         </section>
@@ -320,7 +320,7 @@ const WhoWeAre = () => {
                 ))}
               </div>
               <div className="about-actions">
-                <EditorialLink to={ROUTES.aboutGovernance}>Governance</EditorialLink>
+                <EditorialLink to={ROUTES.organisationGovernance}>Governance</EditorialLink>
               </div>
             </div>
           </div>

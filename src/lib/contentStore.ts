@@ -324,7 +324,7 @@ export interface WebsiteContentState {
  */
 export function getDefaultContent(): WebsiteContentState {
   return {
-    version: 5,
+    version: 6,
     lastUpdated: new Date().toISOString(),
     home: {
       hero: {
@@ -770,6 +770,41 @@ export function getLiveContent(): WebsiteContentState {
         if (oldName.test(identity.name || "")) identity.name = defaults.footer.identity.name;
       }
       merged.version = 5;
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      } catch (_) {}
+    }
+
+    // Migrate v5 or older: page URLs were renamed to match the site menu
+    // (/programs and /what-we-do/* became /our-work/*, Organisation and
+    // Resources pages left /about/*, way-we-work became how-we-work).
+    // Rewrite every saved link so admin data points at the live URLs.
+    if (merged.version < 6) {
+      const renamed: Array<[RegExp, string]> = [
+        [/^\/about\/way-we-work/, "/about/how-we-work"],
+        [/^\/about\/where-we-work/, "/organisation/where-we-work"],
+        [/^\/about\/governance/, "/organisation/governance"],
+        [/^\/about\/support-partners/, "/organisation/support-partners"],
+        [/^\/about\/financial-reports/, "/resources/financial-reports"],
+        [/^\/about\/fcra-information/, "/resources/fcra-information"],
+        [/^\/what-we-do(?=\/|$)/, "/our-work"],
+        [/^\/programs(?=[/?#]|$)/, "/our-work"],
+      ];
+      const fix = (node: any): any => {
+        if (typeof node === "string") {
+          // Old names that the menu no longer uses.
+          if (node === "What We Do") return "Our Work";
+          if (node === "Way We Work" || node === "The Way We Work") return "How We Work";
+          return renamed.reduce((str, [re, to]) => str.replace(re, to), node);
+        }
+        if (Array.isArray(node)) return node.map(fix);
+        if (node && typeof node === "object") {
+          for (const key of Object.keys(node)) node[key] = fix(node[key]);
+        }
+        return node;
+      };
+      fix(merged);
+      merged.version = 6;
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
       } catch (_) {}

@@ -178,31 +178,31 @@ describe("Navigation & Mobile Drawer User Flow", () => {
       within(submenu).getByRole("menuitem", {
         name: /sustainable agriculture and natural resource management/i,
       }),
-    ).toHaveAttribute("href", ROUTES.whatWeDoSrm);
+    ).toHaveAttribute("href", ROUTES.ourWorkSrm);
 
     expect(
       within(submenu).getByRole("menuitem", {
         name: /biodiversity, landuse and ecosystem restoration/i,
       }),
-    ).toHaveAttribute("href", ROUTES.whatWeDoHbhc);
+    ).toHaveAttribute("href", ROUTES.ourWorkHbhc);
 
     expect(
       within(submenu).getByRole("menuitem", {
         name: /climate-friendly technologies and coastal ecosystems/i,
       }),
-    ).toHaveAttribute("href", ROUTES.whatWeDoClimateTechCoastal);
+    ).toHaveAttribute("href", ROUTES.ourWorkClimateTechCoastal);
 
     expect(
       within(submenu).getByRole("menuitem", {
         name: /urban and peri-urban ecosystems/i,
       }),
-    ).toHaveAttribute("href", ROUTES.whatWeDoUrbanPeriUrban);
+    ).toHaveAttribute("href", ROUTES.ourWorkUrbanPeriUrban);
 
     expect(
       within(submenu).getByRole("menuitem", {
         name: /^partner engagements/i,
       }),
-    ).toHaveAttribute("href", ROUTES.whatWeDoPartnerEngagements);
+    ).toHaveAttribute("href", ROUTES.ourWorkPartnerEngagements);
   });
 
   it("exposes Donate button on mobile header and Support Us on desktop navbar", () => {

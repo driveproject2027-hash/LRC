@@ -13,8 +13,8 @@ import { ROUTES } from "@/lib/routes";
  *   silently orphaning a page.
  *
  * IA DECISIONS (deliberate, not accidental):
- *   - `Our Work` is the label for programmes. The routes live under
- *     `/what-we-do/*`, and `/programs` is the index. Both remain reachable.
+ *   - `Our Work` is the label for programmes: the index is `/our-work` and
+ *     each programme lives under `/our-work/*`. URLs follow menu labels.
  *   - `Impact` groups the impact page with stories, which is where outcome
  *     narratives actually live.
  *   - `Resources` groups publications, gallery and financial/FCRA documents —
@@ -69,7 +69,7 @@ export const PRIMARY_NAV: NavItem[] = [
     children: [
       {
         label: "Who We Are",
-        path: ROUTES.aboutWhoWeAre,
+        path: ROUTES.about,
         description: "Vision, mission and the values behind the work",
       },
       {
@@ -79,23 +79,23 @@ export const PRIMARY_NAV: NavItem[] = [
       },
       {
         label: "Our Journey",
-        path: ROUTES.aboutWhoWeAre,
+        path: ROUTES.aboutOurJourney,
         description: "Seven phases of learning, from 1984 to today",
       },
       {
         label: "How We Work",
-        path: ROUTES.aboutWayWeWork,
+        path: ROUTES.aboutHowWeWork,
         description: "Management, systems and accountability",
       },
     ],
   },
   {
     label: "Organisation",
-    path: ROUTES.aboutWhereWeWork,
+    path: ROUTES.organisationWhereWeWork,
     children: [
       {
         label: "Where We Work",
-        path: ROUTES.aboutWhereWeWork,
+        path: ROUTES.organisationWhereWeWork,
         description: "Field units across Andhra Pradesh",
       },
       {
@@ -105,68 +105,68 @@ export const PRIMARY_NAV: NavItem[] = [
       },
       {
         label: "Governance",
-        path: ROUTES.aboutGovernance,
+        path: ROUTES.organisationGovernance,
         description: "General Body and Board of Management",
       },
       {
         label: "Support Partners",
-        path: ROUTES.aboutSupportPartners,
+        path: ROUTES.organisationSupportPartners,
         description: "The institutions that make this work possible",
       },
     ],
   },
   {
     label: "Our Work",
-    path: ROUTES.programs,
-    match: [ROUTES.programs, ROUTES.whatWeDo],
+    path: ROUTES.ourWork,
+    match: [ROUTES.ourWork],
     children: [
       {
         label: "3 Core Pillars Overview",
-        path: ROUTES.programs,
+        path: ROUTES.ourWork,
         description: "Overview of LAYA's 3 core pillars and initiatives",
       },
       {
         label: "Safeguarding Adivasi Rights for Social Justice",
-        path: ROUTES.whatWeDoRla,
+        path: ROUTES.ourWorkRla,
         description: "Land rights, self-governance and legal accompaniment",
       },
       {
         label: "Lifelong Learning",
-        path: ROUTES.whatWeDoLifelongLearning,
+        path: ROUTES.ourWorkLifelongLearning,
         description: "Youth leadership and contextual community learning",
       },
       {
         label: "Climate Crisis & Sustainable Development",
-        path: ROUTES.whatWeDoClimate,
+        path: ROUTES.ourWorkClimate,
         description: "Climate resilience, clean energy and just transitions",
         subItems: [
           {
             label: "Sustainable Agriculture and Natural Resource Management",
-            path: ROUTES.whatWeDoSrm,
+            path: ROUTES.ourWorkSrm,
             tag: "Division 01",
             description: "10 Natural Farming Package of Practices, Gulli Ragi, seed centres & gravity irrigation",
           },
           {
             label: "Biodiversity, Landuse and Ecosystem Restoration",
-            path: ROUTES.whatWeDoHbhc,
+            path: ROUTES.ourWorkHbhc,
             tag: "Division 02",
             description: "75 Traditional Health Practitioners, 26 Vanantharam medicines & boiled drinking water",
           },
           {
             label: "Climate-Friendly Technologies and Coastal Ecosystems",
-            path: ROUTES.whatWeDoClimateTechCoastal,
+            path: ROUTES.ourWorkClimateTechCoastal,
             tag: "Division 03",
             description: "22,714+ clean cookstoves, ceramic water filters, cool roofing & IMTA seaweed",
           },
           {
             label: "Urban and Peri-Urban Ecosystems",
-            path: ROUTES.whatWeDoUrbanPeriUrban,
+            path: ROUTES.ourWorkUrbanPeriUrban,
             tag: "Division 04",
             description: "Citizen-Centric Climate Action Plans in Visakhapatnam & Yeleswaram with Andhra University",
           },
           {
             label: "Partner Engagements",
-            path: ROUTES.whatWeDoPartnerEngagements,
+            path: ROUTES.ourWorkPartnerEngagements,
             tag: "Division 05",
             description: "RECAP Northeast India (Manipur), UTP Project Fund Administrator & India DONATES",
           },
@@ -197,8 +197,8 @@ export const PRIMARY_NAV: NavItem[] = [
     match: [
       ROUTES.publications,
       ROUTES.gallery,
-      ROUTES.aboutFinancialReports,
-      ROUTES.aboutFcraInformation,
+      ROUTES.resourcesFinancialReports,
+      ROUTES.resourcesFcraInformation,
     ],
     children: [
       {
@@ -208,12 +208,12 @@ export const PRIMARY_NAV: NavItem[] = [
       },
       {
         label: "Financial Reports",
-        path: ROUTES.aboutFinancialReports,
+        path: ROUTES.resourcesFinancialReports,
         description: "Year-wise foreign contribution disclosures",
       },
       {
         label: "FCRA Information",
-        path: ROUTES.aboutFcraInformation,
+        path: ROUTES.resourcesFcraInformation,
         description: "Registration details and quarterly receipts",
       },
       {
@@ -247,22 +247,22 @@ export const DONATE_ITEM: NavItem = {
 export const NAV_ROUTE_COVERAGE: Record<string, string> = {
   [ROUTES.home]: "Home",
   [ROUTES.about]: "About",
-  [ROUTES.aboutWhoWeAre]: "About",
-  [ROUTES.aboutWayWeWork]: "About",
-  [ROUTES.aboutWhereWeWork]: "Organisation",
-  [ROUTES.aboutFinancialReports]: "Resources",
-  [ROUTES.aboutFcraInformation]: "Resources",
-  [ROUTES.aboutGovernance]: "Organisation",
-  [ROUTES.aboutSupportPartners]: "Organisation",
-  [ROUTES.programs]: "Our Work",
-  [ROUTES.whatWeDoRla]: "Our Work",
-  [ROUTES.whatWeDoHbhc]: "Our Work",
-  [ROUTES.whatWeDoSrm]: "Our Work",
-  [ROUTES.whatWeDoLifelongLearning]: "Our Work",
-  [ROUTES.whatWeDoClimate]: "Our Work",
-  [ROUTES.whatWeDoClimateTechCoastal]: "Our Work",
-  [ROUTES.whatWeDoUrbanPeriUrban]: "Our Work",
-  [ROUTES.whatWeDoPartnerEngagements]: "Our Work",
+  [ROUTES.aboutOurJourney]: "About",
+  [ROUTES.aboutHowWeWork]: "About",
+  [ROUTES.organisationWhereWeWork]: "Organisation",
+  [ROUTES.resourcesFinancialReports]: "Resources",
+  [ROUTES.resourcesFcraInformation]: "Resources",
+  [ROUTES.organisationGovernance]: "Organisation",
+  [ROUTES.organisationSupportPartners]: "Organisation",
+  [ROUTES.ourWork]: "Our Work",
+  [ROUTES.ourWorkRla]: "Our Work",
+  [ROUTES.ourWorkHbhc]: "Our Work",
+  [ROUTES.ourWorkSrm]: "Our Work",
+  [ROUTES.ourWorkLifelongLearning]: "Our Work",
+  [ROUTES.ourWorkClimate]: "Our Work",
+  [ROUTES.ourWorkClimateTechCoastal]: "Our Work",
+  [ROUTES.ourWorkUrbanPeriUrban]: "Our Work",
+  [ROUTES.ourWorkPartnerEngagements]: "Our Work",
   [ROUTES.publications]: "Resources",
   [ROUTES.stories]: "Impact",
   [ROUTES.donate]: "Donate CTA",

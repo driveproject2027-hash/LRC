@@ -2,15 +2,15 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { describe, expect, it } from "vitest";
-import WhatWeDoCategory from "@/pages/WhatWeDoCategory";
+import OurWorkProgramme from "@/pages/OurWorkProgramme";
 import { ROUTES } from "@/lib/routes";
 
-describe("Health Section Redesign (/what-we-do/hbhc)", () => {
+describe("Health Section Redesign (/our-work/hbhc)", () => {
   const renderHealthPage = () => {
     return render(
       <HelmetProvider>
-        <MemoryRouter initialEntries={[ROUTES.whatWeDoHbhc]}>
-          <WhatWeDoCategory />
+        <MemoryRouter initialEntries={[ROUTES.ourWorkHbhc]}>
+          <OurWorkProgramme />
         </MemoryRouter>
       </HelmetProvider>,
     );
@@ -39,7 +39,7 @@ describe("Health Section Redesign (/what-we-do/hbhc)", () => {
 
     const programmesLinks = screen.getAllByRole("link", { name: /All Programmes/i });
     expect(programmesLinks.length).toBeGreaterThanOrEqual(1);
-    expect(programmesLinks[0]).toHaveAttribute("href", ROUTES.programs);
+    expect(programmesLinks[0]).toHaveAttribute("href", ROUTES.ourWork);
   });
 
   it("renders the 2. Health at a Glance section with verified institutional metrics", () => {

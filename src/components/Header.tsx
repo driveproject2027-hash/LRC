@@ -224,11 +224,11 @@ const Header = () => {
                     Laya Green Ventures
                   </a>
                   <span className="text-neutral-400 select-none text-[10px]" aria-hidden="true">·</span>
-                  <Link to={ROUTES.whatWeDoHbhc} onClick={() => scrollPageToTop()} className="hover:text-brand-purple transition-colors focus-visible:outline-2 focus-visible:outline-brand-purple">
+                  <Link to={ROUTES.ourWorkHbhc} onClick={() => scrollPageToTop()} className="hover:text-brand-purple transition-colors focus-visible:outline-2 focus-visible:outline-brand-purple">
                     Vanantharam
                   </Link>
                   <span className="text-neutral-400 select-none text-[10px]" aria-hidden="true">·</span>
-                  <Link to={ROUTES.whatWeDoRla} onClick={() => scrollPageToTop()} className="hover:text-brand-purple transition-colors focus-visible:outline-2 focus-visible:outline-brand-purple">
+                  <Link to={ROUTES.ourWorkRla} onClick={() => scrollPageToTop()} className="hover:text-brand-purple transition-colors focus-visible:outline-2 focus-visible:outline-brand-purple">
                     RLA (Resource for Legal Action)
                   </Link>
                   <span className="text-neutral-400 select-none text-[10px]" aria-hidden="true">·</span>
