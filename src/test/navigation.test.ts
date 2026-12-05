@@ -52,23 +52,23 @@ describe("isNavItemActive", () => {
 
   it("keeps About active across its child routes", () => {
     expect(isNavItemActive("/about", about)).toBe(true);
-    expect(isNavItemActive("/about/who-we-are", about)).toBe(true);
-    expect(isNavItemActive("/about/way-we-work", about)).toBe(true);
+    expect(isNavItemActive("/about/our-journey", about)).toBe(true);
+    expect(isNavItemActive("/about/how-we-work", about)).toBe(true);
   });
 
   it("keeps Organisation active across its child routes", () => {
-    expect(isNavItemActive("/about/where-we-work", organisation)).toBe(true);
+    expect(isNavItemActive("/organisation/where-we-work", organisation)).toBe(true);
     expect(isNavItemActive("/team", organisation)).toBe(true);
-    expect(isNavItemActive("/about/governance", organisation)).toBe(true);
-    expect(isNavItemActive("/about/support-partners", organisation)).toBe(true);
+    expect(isNavItemActive("/organisation/governance", organisation)).toBe(true);
+    expect(isNavItemActive("/organisation/support-partners", organisation)).toBe(true);
   });
 
-  it("keeps Our Work active under /what-we-do", () => {
-    expect(isNavItemActive("/programs", ourWork)).toBe(true);
-    expect(isNavItemActive("/what-we-do/rla", ourWork)).toBe(true);
+  it("keeps Our Work active under /our-work", () => {
+    expect(isNavItemActive("/our-work", ourWork)).toBe(true);
+    expect(isNavItemActive("/our-work/rla", ourWork)).toBe(true);
     expect(
       isNavItemActive(
-        "/what-we-do/climate-crisis-sustainable-development",
+        "/our-work/climate-crisis-sustainable-development",
         ourWork,
       ),
     ).toBe(true);
@@ -81,18 +81,18 @@ describe("isNavItemActive", () => {
 
   it("keeps Resources active on gallery and financial pages", () => {
     expect(isNavItemActive("/gallery", resources)).toBe(true);
-    expect(isNavItemActive("/about/financial-reports", resources)).toBe(true);
-    expect(isNavItemActive("/about/fcra-information", resources)).toBe(true);
+    expect(isNavItemActive("/resources/financial-reports", resources)).toBe(true);
+    expect(isNavItemActive("/resources/fcra-information", resources)).toBe(true);
   });
 
   it("does not leak across unrelated sections", () => {
     expect(isNavItemActive("/donate", about)).toBe(false);
     expect(isNavItemActive("/contact", impact)).toBe(false);
     expect(isNavItemActive("/publications", ourWork)).toBe(false);
-    expect(isNavItemActive("/about/governance", about)).toBe(false);
-    expect(isNavItemActive("/about/where-we-work", about)).toBe(false);
+    expect(isNavItemActive("/organisation/governance", about)).toBe(false);
+    expect(isNavItemActive("/organisation/where-we-work", about)).toBe(false);
     expect(isNavItemActive("/about", organisation)).toBe(false);
-    expect(isNavItemActive("/about/who-we-are", organisation)).toBe(false);
+    expect(isNavItemActive("/about/our-journey", organisation)).toBe(false);
   });
 
   it("treats the brand link as exact-match only", () => {

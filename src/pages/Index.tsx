@@ -263,7 +263,7 @@ const Index = () => {
                     <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 pt-1 sm:pt-2">
                       {currentSlide.primaryCta?.label && (
                         <Link
-                          to={currentSlide.primaryCta.to || ROUTES.programs}
+                          to={currentSlide.primaryCta.to || ROUTES.ourWork}
                           id="hero-primary-cta"
                           className="inline-flex items-center justify-center gap-2 bg-[#7664B5] hover:bg-[#604E9E] text-white font-bold text-xs sm:text-sm tracking-wider uppercase px-5 sm:px-7 py-2.5 sm:py-3.5 transition-colors shadow-none rounded-none"
                         >
@@ -490,7 +490,7 @@ const Index = () => {
                 </Link>
                 <span className="text-neutral-300 select-none" aria-hidden="true">·</span>
                 <Link
-                  to={ROUTES.programs}
+                  to={ROUTES.ourWork}
                   onClick={() => scrollPageToTop()}
                   className="text-[#24232A] hover:text-[#7664B5] transition-colors"
                 >
@@ -628,7 +628,7 @@ const Index = () => {
             {featureProgramme && (
               <article className="work-feature reveal group/card border border-[#E7E4E9]">
                 <Link
-                  to={PROGRAMME_ROUTES[featureProgramme.id] ?? ROUTES.programs}
+                  to={PROGRAMME_ROUTES[featureProgramme.id] ?? ROUTES.ourWork}
                   className="work-feature__media block relative overflow-hidden"
                 >
                   <img
@@ -652,7 +652,7 @@ const Index = () => {
                   )}
 
                   <div style={{ marginTop: "var(--space-md)" }}>
-                    <EditorialLink to={PROGRAMME_ROUTES[featureProgramme.id] ?? ROUTES.programs}>
+                    <EditorialLink to={PROGRAMME_ROUTES[featureProgramme.id] ?? ROUTES.ourWork}>
                       Read more
                     </EditorialLink>
                   </div>
@@ -666,7 +666,7 @@ const Index = () => {
                 {railProgrammes.map((programme) => (
                   <article key={programme.id} className="work-tile group/card border border-[#E7E4E9]">
                     <Link
-                      to={PROGRAMME_ROUTES[programme.id] ?? ROUTES.programs}
+                      to={PROGRAMME_ROUTES[programme.id] ?? ROUTES.ourWork}
                       className="work-tile__media relative block overflow-hidden"
                       aria-label={`${programme.title}. ${programme.description}`}
                     >
@@ -676,7 +676,7 @@ const Index = () => {
                       <span className="text-[10px] font-bold uppercase tracking-wider text-[#7664B5] mb-1 font-sans">{programme.category}</span>
                       <h3 className="work-tile__title">{programme.title}</h3>
                       <p className="work-tile__desc">{programme.description.slice(0, 140)}…</p>
-                      <EditorialLink to={PROGRAMME_ROUTES[programme.id] ?? ROUTES.programs}>
+                      <EditorialLink to={PROGRAMME_ROUTES[programme.id] ?? ROUTES.ourWork}>
                         Read more
                       </EditorialLink>
                     </div>

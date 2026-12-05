@@ -39,6 +39,20 @@ import { useWebsiteContent } from "@/context/ContentContext";
 import { WebsiteContentState } from "@/lib/contentStore";
 import { toast } from "sonner";
 import { ROUTES } from "@/lib/routes";
+import { PRIMARY_NAV } from "@/config/navigation";
+
+/** Our Work page path -> the label the site menu shows for it. */
+const OUR_WORK_MENU_NAMES: Record<string, string> = (() => {
+  const names: Record<string, string> = {};
+  const ourWork = PRIMARY_NAV.find((item) => item.path === ROUTES.ourWork);
+  ourWork?.children?.forEach((child) => {
+    if (child.path !== ROUTES.ourWork) names[child.path] = child.label;
+    child.subItems?.forEach((sub) => {
+      names[sub.path] = sub.tag ? `${sub.tag} · ${sub.label}` : sub.label;
+    });
+  });
+  return names;
+})();
 import { referenceLogo } from "@/assets/referenceAssets";
 
 // Sub-navigation tabs
@@ -158,12 +172,12 @@ export const AdminDashboard: React.FC = () => {
       case "home":
         return ROUTES.home;
       case "about":
-        return ROUTES.aboutWhoWeAre;
+        return ROUTES.aboutOurJourney;
       case "programmes":
         const prog = content.programmes?.find(
           (p) => String(p.id) === String(selectedProgrammeId) || p.to === String(selectedProgrammeId)
         );
-        return prog ? prog.to : ROUTES.programs;
+        return prog ? prog.to : ROUTES.ourWork;
       case "stories":
         return ROUTES.stories;
       case "impact":
@@ -334,55 +348,55 @@ export const AdminDashboard: React.FC = () => {
                   active={activeTab === "home"}
                   onClick={() => setActiveTab("home")}
                   icon={<Home className="w-4 h-4" />}
-                  label="Home Page"
+                  label="Home"
                 />
                 <NavButton
                   active={activeTab === "about"}
                   onClick={() => setActiveTab("about")}
                   icon={<Building className="w-4 h-4" />}
-                  label="About Us"
+                  label="About & Organisation"
                 />
                 <NavButton
                   active={activeTab === "programmes"}
                   onClick={() => setActiveTab("programmes")}
                   icon={<Sprout className="w-4 h-4" />}
-                  label="Programmes (8)"
+                  label="Our Work"
                 />
                 <NavButton
                   active={activeTab === "stories"}
                   onClick={() => setActiveTab("stories")}
                   icon={<BookOpen className="w-4 h-4" />}
-                  label="Stories & Field Notes"
+                  label="Stories from the Field"
                 />
                 <NavButton
                   active={activeTab === "impact"}
                   onClick={() => setActiveTab("impact")}
                   icon={<TrendingUp className="w-4 h-4" />}
-                  label="Impact & Metrics"
+                  label="Our Impact"
                 />
                 <NavButton
                   active={activeTab === "donate"}
                   onClick={() => setActiveTab("donate")}
                   icon={<Heart className="w-4 h-4" />}
-                  label="Support & Donate"
+                  label="Donate"
                 />
                 <NavButton
                   active={activeTab === "publications"}
                   onClick={() => setActiveTab("publications")}
                   icon={<FileText className="w-4 h-4" />}
-                  label="Resource Centre"
+                  label="Publications"
                 />
                 <NavButton
                   active={activeTab === "contact"}
                   onClick={() => setActiveTab("contact")}
                   icon={<Mail className="w-4 h-4" />}
-                  label="Contact & Donate Info"
+                  label="Contact"
                 />
                 <NavButton
                   active={activeTab === "footer"}
                   onClick={() => setActiveTab("footer")}
                   icon={<PanelBottom className="w-4 h-4" />}
-                  label="Sitewide & Footer"
+                  label="Footer"
                 />
               </nav>
             </div>
@@ -813,10 +827,10 @@ const OverviewPanel = ({
         <div className="bg-[#FAF8F5] border border-stone-200 rounded-xl p-5 flex flex-col justify-between">
           <div>
             <span className="text-xs font-semibold uppercase tracking-wider text-stone-400">
-              Programmes
+              Our Work
             </span>
             <p className="font-serif font-bold text-2xl text-stone-800 mt-1">
-              {content.programmes?.length || 8} Initiatives
+              {content.programmes?.length || 8} Pages
             </p>
           </div>
           <button
@@ -824,7 +838,7 @@ const OverviewPanel = ({
             onClick={() => onSelectTab("programmes")}
             className="text-xs text-emerald-700 font-semibold hover:underline mt-3 flex items-center gap-1"
           >
-            Edit programmes <ChevronRight className="w-3 h-3" />
+            Edit Our Work <ChevronRight className="w-3 h-3" />
           </button>
         </div>
 
@@ -854,13 +868,13 @@ const OverviewPanel = ({
         </h3>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { id: "home", label: "Homepage Hero & Stats", icon: Home },
-            { id: "about", label: "History & Leadership", icon: Building },
-            { id: "programmes", label: "8 Core Programmes", icon: Sprout },
-            { id: "stories", label: "Field Notes & Voices", icon: BookOpen },
-            { id: "impact", label: "Impact Metrics", icon: TrendingUp },
-            { id: "contact", label: "Offices & Bank Info", icon: Mail },
-            { id: "footer", label: "Footer & Legal", icon: PanelBottom },
+            { id: "home", label: "Home", icon: Home },
+            { id: "about", label: "About & Organisation", icon: Building },
+            { id: "programmes", label: "Our Work", icon: Sprout },
+            { id: "stories", label: "Stories from the Field", icon: BookOpen },
+            { id: "impact", label: "Our Impact", icon: TrendingUp },
+            { id: "contact", label: "Contact", icon: Mail },
+            { id: "footer", label: "Footer", icon: PanelBottom },
           ].map((item) => (
             <button
               key={item.id}
@@ -895,7 +909,7 @@ const OverviewPanel = ({
             <ExternalLink className="w-3.5 h-3.5 text-emerald-600" />
           </Link>
           <Link
-            to={ROUTES.aboutWhoWeAre}
+            to={ROUTES.aboutOurJourney}
             target="_blank"
             className="p-2.5 bg-white rounded-lg border border-emerald-100 hover:border-emerald-400 text-emerald-900 flex items-center justify-between"
           >
@@ -903,15 +917,15 @@ const OverviewPanel = ({
             <ExternalLink className="w-3.5 h-3.5 text-emerald-600" />
           </Link>
           <Link
-            to={ROUTES.programs}
+            to={ROUTES.ourWork}
             target="_blank"
             className="p-2.5 bg-white rounded-lg border border-emerald-100 hover:border-emerald-400 text-emerald-900 flex items-center justify-between"
           >
-            <span>Programmes Directory</span>
+            <span>Our Work</span>
             <ExternalLink className="w-3.5 h-3.5 text-emerald-600" />
           </Link>
           <Link
-            to={ROUTES.whatWeDoHbhc}
+            to={ROUTES.ourWorkHbhc}
             target="_blank"
             className="p-2.5 bg-white rounded-lg border border-emerald-100 hover:border-emerald-400 text-emerald-900 flex items-center justify-between"
           >
@@ -1002,7 +1016,7 @@ const HomeEditor = ({
         alt: "LAYA Field Initiative",
         caption: "Community accompaniment, Eastern Ghats",
       },
-      primaryCta: { label: "What We Do", to: ROUTES.programs },
+      primaryCta: { label: "Our Work", to: ROUTES.ourWork },
       secondaryCta: { label: "Our Story", to: ROUTES.about },
     };
     const updated = [...(home.hero.slides || []), newSlide];
@@ -1966,12 +1980,12 @@ const AboutEditor = ({
       {/* Sub tabs */}
       <div className="flex border-b border-stone-200 gap-2 overflow-x-auto">
         {[
-          { id: "who", label: "Who We Are & Vision" },
-          { id: "way", label: "Way We Work" },
+          { id: "who", label: "Who We Are" },
+          { id: "way", label: "How We Work" },
           { id: "where", label: "Where We Work" },
           { id: "director", label: "Executive Director's Message" },
-          { id: "phases", label: `${about.journeyPhases?.length || 7} Historical Journey Phases` },
-          { id: "governance", label: "Governance & Board" },
+          { id: "phases", label: `Our Journey (${about.journeyPhases?.length || 7} phases)` },
+          { id: "governance", label: "Governance" },
           { id: "fcra", label: "FCRA Information" },
         ].map((t) => (
           <button
@@ -2053,15 +2067,15 @@ const AboutEditor = ({
         </div>
       )}
 
-      {/* 1b. Way We Work */}
+      {/* 1b. How We Work */}
       {subTab === "way" && (
         <div className="bg-[#FAF8F5] border border-stone-200 rounded-xl p-5 flex flex-col gap-3">
           <h3 className="font-serif font-bold text-stone-900 text-sm">
-            The Way We Work — Community Methodologies
+            How We Work — Community Methodologies
           </h3>
           <Field
             label="Page Title"
-            value={about.wayWeWork?.title || "The Way We Work"}
+            value={about.wayWeWork?.title || "How We Work"}
             onChange={(val) =>
               onChange({
                 ...about,
@@ -2215,7 +2229,7 @@ const AboutEditor = ({
         </div>
       )}
 
-      {/* 3. Historical Journey Phases */}
+      {/* 3. Our Journey phases */}
       {subTab === "phases" && (
         <div className="flex flex-col gap-4">
           {/* Phase selector tabs + Add Phase button */}
@@ -2370,7 +2384,7 @@ const AboutEditor = ({
         </div>
       )}
 
-      {/* 4. Governance & Board */}
+      {/* 4. Governance */}
       {subTab === "governance" && (
         <div className="bg-[#FAF8F5] border border-stone-200 rounded-xl p-5 flex flex-col gap-4">
           <h3 className="font-serif font-bold text-stone-900 text-sm">
@@ -2656,10 +2670,10 @@ const ProgrammesEditor = ({
           </span>
         </div>
         <h2 className="text-xl font-serif font-bold text-stone-900 mt-1">
-          Programmes &amp; Initiatives Editor
+          Our Work Editor
         </h2>
         <p className="text-xs text-stone-500 mt-1">
-          Select any of LAYA's 8 core initiatives to edit titles, summaries, glance metrics, and annual report disclosures. All content matches the live website layout under <strong>Our Work (/what-we-do/*)</strong>.
+          Select any of the 8 Our Work pages to edit titles, summaries, glance metrics, and annual report disclosures. All content matches the live website layout under <strong>Our Work (/our-work/*)</strong>.
         </p>
       </div>
 
@@ -2672,19 +2686,9 @@ const ProgrammesEditor = ({
             (!selectedId && pIdx === 0);
           const badge = String(p.id ?? pIdx + 1);
 
-          // Full terminology matching the main website navigation exactly
-          const EXACT_WEBSITE_NAMES: Record<string, string> = {
-            "/what-we-do/rla": "#1 · Safeguarding Adivasi Rights (RLA)",
-            "/what-we-do/hbhc": "#2 · Health · Herbal-Based Care (Vanantharam)",
-            "/what-we-do/srm": "#3 · Sustainable Resource Management (SRM)",
-            "/what-we-do/lifelong-learning": "#4 · Lifelong Learning",
-            "/what-we-do/climate-crisis-sustainable-development": "#5 · Climate Crisis & Sustainable Development",
-            "/what-we-do/climate-friendly-technologies-coastal-ecosystems": "#6 · Climate Tech & Coastal Ecosystems",
-            "/what-we-do/urban-peri-urban-ecosystems": "#7 · Urban & Peri-Urban Ecosystems",
-            "/what-we-do/partner-engagements": "#8 · Partner Engagements",
-          };
-
-          const label = EXACT_WEBSITE_NAMES[p.to] || `#${badge} · ${p.shortTitle || p.title}`;
+          // Names come straight from the site menu, so admin and website
+          // always use the same words for each Our Work page.
+          const label = OUR_WORK_MENU_NAMES[p.to] || `#${badge} · ${p.shortTitle || p.title}`;
 
           return (
             <button
@@ -2708,7 +2712,7 @@ const ProgrammesEditor = ({
         <div className="flex items-center justify-between pb-3 border-b border-stone-200">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-800">
-              Our Work Category: {prog.category || "General"} · Canonical Route: {prog.to}
+              Our Work · {OUR_WORK_MENU_NAMES[prog.to] || prog.category || "General"} · URL: {prog.to}
             </span>
             <h3 className="font-serif font-bold text-stone-900 text-base mt-0.5">
               {prog.title || prog.heroHeading}

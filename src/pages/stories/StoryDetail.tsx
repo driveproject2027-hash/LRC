@@ -259,7 +259,7 @@ const FieldNoteDetail = ({ note }: { note: FieldNote }) => {
                 <BookOpen className="inline-block h-3.5 w-3.5 mr-1" aria-hidden="true" />
                 {STORIES_HEADING.resourceCta.label}
               </EditorialLink>
-              <EditorialLink to={ROUTES.programs}>
+              <EditorialLink to={ROUTES.ourWork}>
                 Our work
               </EditorialLink>
             </div>

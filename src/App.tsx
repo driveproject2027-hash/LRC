@@ -63,8 +63,8 @@ const WhoWeAre = lazy(() => import("./pages/about/WhoWeAre"));
   One module, five page exports. React.lazy needs a default export per chunk, so
   each is wrapped individually while still sharing a single bundle.
 */
-const WayWeWork = lazy(() =>
-  import("./pages/about/AboutPages").then((m) => ({ default: m.WayWeWork })),
+const HowWeWork = lazy(() =>
+  import("./pages/about/AboutPages").then((m) => ({ default: m.HowWeWork })),
 );
 const WhereWeWork = lazy(() =>
   import("./pages/about/AboutPages").then((m) => ({ default: m.WhereWeWork })),
@@ -85,7 +85,7 @@ const AboutTeam = lazy(() =>
   import("./pages/about/AboutPages").then((m) => ({ default: m.Team })),
 );
 const Programs = lazy(() => import("./pages/Programs"));
-const WhatWeDoCategory = lazy(() => import("./pages/WhatWeDoCategory"));
+const OurWorkProgramme = lazy(() => import("./pages/OurWorkProgramme"));
 const Publications = lazy(() => import("./pages/Publications"));
 const Stories = lazy(() => import("./pages/Stories"));
 const StoryDetail = lazy(() => import("./pages/stories/StoryDetail"));
@@ -110,28 +110,47 @@ const AnimatedRoutes = () => {
         <Routes location={location} key={location.pathname}>
         <Route path="/" element={<PageTransition><Index /></PageTransition>} />
         <Route path="/about" element={<PageTransition><About /></PageTransition>} />
-        <Route path="/about/who-we-are" element={<PageTransition><WhoWeAre /></PageTransition>} />
-        <Route path="/about/way-we-work" element={<PageTransition><WayWeWork /></PageTransition>} />
-        <Route path="/about/where-we-work" element={<PageTransition><WhereWeWork /></PageTransition>} />
-        <Route path="/about/financial-reports" element={<PageTransition><FinancialReports /></PageTransition>} />
-        <Route path="/about/fcra-information" element={<PageTransition><FcraInformation /></PageTransition>} />
-        <Route path="/about/governance" element={<PageTransition><Governance /></PageTransition>} />
-        <Route path="/about/support-partners" element={<PageTransition><SupportPartners /></PageTransition>} />
-        <Route path="/programs" element={<PageTransition><Programs /></PageTransition>} />
-        <Route path="/what-we-do" element={<Navigate to="/programs" replace />} />
-        <Route path="/what-we-do/rla" element={<PageTransition><WhatWeDoCategory /></PageTransition>} />
-        <Route path="/what-we-do/hbhc" element={<PageTransition><WhatWeDoCategory /></PageTransition>} />
-        <Route path="/what-we-do/srm" element={<PageTransition><WhatWeDoCategory /></PageTransition>} />
-        <Route path="/what-we-do/lifelong-learning" element={<PageTransition><WhatWeDoCategory /></PageTransition>} />
-        <Route path="/what-we-do/climate-crisis-sustainable-development" element={<PageTransition><WhatWeDoCategory /></PageTransition>} />
-        <Route path="/what-we-do/climate-friendly-technologies-coastal-ecosystems" element={<PageTransition><WhatWeDoCategory /></PageTransition>} />
-        <Route path="/what-we-do/urban-peri-urban-ecosystems" element={<PageTransition><WhatWeDoCategory /></PageTransition>} />
-        <Route path="/what-we-do/partner-engagements" element={<PageTransition><WhatWeDoCategory /></PageTransition>} />
-        {/* Legacy aliases and short redirects */}
-        <Route path="/what-we-do/coastal_ecosystem" element={<Navigate to="/what-we-do/climate-friendly-technologies-coastal-ecosystems" replace />} />
-        <Route path="/what-we-do/coastal_ecosystem.html" element={<Navigate to="/what-we-do/climate-friendly-technologies-coastal-ecosystems" replace />} />
-        <Route path="/what-we-do/climate-tech-coastal" element={<Navigate to="/what-we-do/climate-friendly-technologies-coastal-ecosystems" replace />} />
-        <Route path="/what-we-do/urban-peri-urban" element={<Navigate to="/what-we-do/urban-peri-urban-ecosystems" replace />} />
+        <Route path="/about/our-journey" element={<PageTransition><WhoWeAre /></PageTransition>} />
+        <Route path="/about/how-we-work" element={<PageTransition><HowWeWork /></PageTransition>} />
+        <Route path="/organisation/where-we-work" element={<PageTransition><WhereWeWork /></PageTransition>} />
+        <Route path="/organisation/governance" element={<PageTransition><Governance /></PageTransition>} />
+        <Route path="/organisation/support-partners" element={<PageTransition><SupportPartners /></PageTransition>} />
+        <Route path="/resources/financial-reports" element={<PageTransition><FinancialReports /></PageTransition>} />
+        <Route path="/resources/fcra-information" element={<PageTransition><FcraInformation /></PageTransition>} />
+        <Route path="/our-work" element={<PageTransition><Programs /></PageTransition>} />
+        <Route path="/our-work/rla" element={<PageTransition><OurWorkProgramme /></PageTransition>} />
+        <Route path="/our-work/hbhc" element={<PageTransition><OurWorkProgramme /></PageTransition>} />
+        <Route path="/our-work/srm" element={<PageTransition><OurWorkProgramme /></PageTransition>} />
+        <Route path="/our-work/lifelong-learning" element={<PageTransition><OurWorkProgramme /></PageTransition>} />
+        <Route path="/our-work/climate-crisis-sustainable-development" element={<PageTransition><OurWorkProgramme /></PageTransition>} />
+        <Route path="/our-work/climate-friendly-technologies-coastal-ecosystems" element={<PageTransition><OurWorkProgramme /></PageTransition>} />
+        <Route path="/our-work/urban-peri-urban-ecosystems" element={<PageTransition><OurWorkProgramme /></PageTransition>} />
+        <Route path="/our-work/partner-engagements" element={<PageTransition><OurWorkProgramme /></PageTransition>} />
+        {/* Old URLs (before the menu-matching rename) keep working. */}
+        <Route path="/about/who-we-are" element={<Navigate to="/about/our-journey" replace />} />
+        <Route path="/about/way-we-work" element={<Navigate to="/about/how-we-work" replace />} />
+        <Route path="/about/where-we-work" element={<Navigate to="/organisation/where-we-work" replace />} />
+        <Route path="/about/governance" element={<Navigate to="/organisation/governance" replace />} />
+        <Route path="/about/support-partners" element={<Navigate to="/organisation/support-partners" replace />} />
+        <Route path="/about/financial-reports" element={<Navigate to="/resources/financial-reports" replace />} />
+        <Route path="/about/fcra-information" element={<Navigate to="/resources/fcra-information" replace />} />
+        <Route path="/programs" element={<Navigate to="/our-work" replace />} />
+        <Route path="/what-we-do" element={<Navigate to="/our-work" replace />} />
+        <Route path="/what-we-do/rla" element={<Navigate to="/our-work/rla" replace />} />
+        <Route path="/what-we-do/hbhc" element={<Navigate to="/our-work/hbhc" replace />} />
+        <Route path="/what-we-do/srm" element={<Navigate to="/our-work/srm" replace />} />
+        <Route path="/what-we-do/lifelong-learning" element={<Navigate to="/our-work/lifelong-learning" replace />} />
+        <Route path="/what-we-do/climate-crisis-sustainable-development" element={<Navigate to="/our-work/climate-crisis-sustainable-development" replace />} />
+        <Route path="/what-we-do/climate-friendly-technologies-coastal-ecosystems" element={<Navigate to="/our-work/climate-friendly-technologies-coastal-ecosystems" replace />} />
+        <Route path="/what-we-do/urban-peri-urban-ecosystems" element={<Navigate to="/our-work/urban-peri-urban-ecosystems" replace />} />
+        <Route path="/what-we-do/partner-engagements" element={<Navigate to="/our-work/partner-engagements" replace />} />
+        <Route path="/what-we-do/coastal_ecosystem" element={<Navigate to="/our-work/climate-friendly-technologies-coastal-ecosystems" replace />} />
+        <Route path="/what-we-do/coastal_ecosystem.html" element={<Navigate to="/our-work/climate-friendly-technologies-coastal-ecosystems" replace />} />
+        <Route path="/what-we-do/climate-tech-coastal" element={<Navigate to="/our-work/climate-friendly-technologies-coastal-ecosystems" replace />} />
+        <Route path="/our-work/coastal_ecosystem" element={<Navigate to="/our-work/climate-friendly-technologies-coastal-ecosystems" replace />} />
+        <Route path="/our-work/climate-tech-coastal" element={<Navigate to="/our-work/climate-friendly-technologies-coastal-ecosystems" replace />} />
+        <Route path="/what-we-do/urban-peri-urban" element={<Navigate to="/our-work/urban-peri-urban-ecosystems" replace />} />
+        <Route path="/our-work/urban-peri-urban" element={<Navigate to="/our-work/urban-peri-urban-ecosystems" replace />} />
         
         {/* Hostinger edge caching and legacy URL aliases for Publications */}
         <Route path="/publications" element={<PageTransition><Publications /></PageTransition>} />
@@ -155,8 +174,8 @@ const AnimatedRoutes = () => {
         <Route path="/dashboard" element={<Navigate to="/admin" replace />} />
         <Route path="/admin-dashboard" element={<Navigate to="/admin" replace />} />
         {/* Explore route alias redirect */}
-        <Route path="/explore" element={<Navigate to="/programs" replace />} />
-        <Route path="/explore.html" element={<Navigate to="/programs" replace />} />
+        <Route path="/explore" element={<Navigate to="/our-work" replace />} />
+        <Route path="/explore.html" element={<Navigate to="/our-work" replace />} />
         <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
         </Routes>
       </AnimatePresence>

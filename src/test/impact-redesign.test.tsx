@@ -119,13 +119,13 @@ describe("Impact Section Redesign", () => {
     const fcraLink = screen.getByRole("link", {
       name: /FCRA Registration & Details/i,
     });
-    expect(fcraLink).toHaveAttribute("href", ROUTES.aboutFcraInformation);
+    expect(fcraLink).toHaveAttribute("href", ROUTES.resourcesFcraInformation);
 
     const partnersLinks = screen.getAllByRole("link", {
       name: /Support Partners/i,
     });
     expect(partnersLinks.length).toBeGreaterThanOrEqual(1);
-    expect(partnersLinks.some((l) => l.getAttribute("href") === ROUTES.aboutSupportPartners)).toBe(true);
+    expect(partnersLinks.some((l) => l.getAttribute("href") === ROUTES.organisationSupportPartners)).toBe(true);
 
     const donateButton = screen.getByRole("link", {
       name: /Support LAYA's Work/i,

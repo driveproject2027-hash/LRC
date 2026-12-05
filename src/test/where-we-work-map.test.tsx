@@ -116,7 +116,7 @@ describe("Where We Work Map & Geographical Audit", () => {
     ).toBeInTheDocument();
   });
 
-  it("integrates into the /about/where-we-work page seamlessly", () => {
+  it("integrates into the /organisation/where-we-work page seamlessly", () => {
     render(
       <HelmetProvider>
         <BrowserRouter>

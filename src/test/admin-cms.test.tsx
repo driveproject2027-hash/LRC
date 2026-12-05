@@ -14,7 +14,7 @@ import {
 } from "@/lib/contentStore";
 import Index from "@/pages/Index";
 import AdminDashboard from "@/pages/AdminDashboard";
-import WhatWeDoCategory from "@/pages/WhatWeDoCategory";
+import OurWorkProgramme from "@/pages/OurWorkProgramme";
 
 describe("LAYA CMS Admin Dashboard & Real-Time Content Visibility", () => {
   beforeEach(() => {
@@ -119,16 +119,16 @@ describe("LAYA CMS Admin Dashboard & Real-Time Content Visibility", () => {
 
     // Check sidebar navigation tabs
     expect(screen.getByText("Overview & Stats")).toBeInTheDocument();
-    expect(screen.getByText("Home Page")).toBeInTheDocument();
-    expect(screen.getByText("About Us")).toBeInTheDocument();
-    expect(screen.getByText("Programmes (8)")).toBeInTheDocument();
-    expect(screen.getByText("Stories & Field Notes")).toBeInTheDocument();
-    expect(screen.getByText("Impact & Metrics")).toBeInTheDocument();
-    expect(screen.getByText("Contact & Donate Info")).toBeInTheDocument();
-    expect(screen.getByText("Sitewide & Footer")).toBeInTheDocument();
+    expect(screen.getAllByText("Home")[0]).toBeInTheDocument();
+    expect(screen.getAllByText("About & Organisation")[0]).toBeInTheDocument();
+    expect(screen.getAllByText("Our Work")[0]).toBeInTheDocument();
+    expect(screen.getAllByText("Stories from the Field")[0]).toBeInTheDocument();
+    expect(screen.getAllByText("Our Impact")[0]).toBeInTheDocument();
+    expect(screen.getAllByText("Contact")[0]).toBeInTheDocument();
+    expect(screen.getAllByText("Footer")[0]).toBeInTheDocument();
 
     // Click on Home Page tab to open Home editor
-    fireEvent.click(screen.getByText("Home Page"));
+    fireEvent.click(screen.getAllByText("Home")[0]);
     expect(screen.getByText("Homepage Content Editor")).toBeInTheDocument();
     expect(screen.getByText("1. Hero Header & Top Eyebrow")).toBeInTheDocument();
     expect(screen.getByDisplayValue("Standing with Adivasi Communities")).toBeInTheDocument();
@@ -237,14 +237,14 @@ describe("LAYA CMS Admin Dashboard & Real-Time Content Visibility", () => {
     );
 
     // Click on Programmes (8) in sidebar
-    const programmesTab = screen.getByText("Programmes (8)");
+    const programmesTab = screen.getAllByText("Our Work")[0];
     expect(programmesTab).toBeInTheDocument();
     fireEvent.click(programmesTab);
 
     // Verify Programmes & Initiatives Editor rendered without any runtime crash
-    expect(screen.getByText("Programmes & Initiatives Editor")).toBeInTheDocument();
+    expect(screen.getByText("Our Work Editor")).toBeInTheDocument();
     expect(
-      screen.getByText(/Select any of LAYA's 8 core initiatives to edit titles/i)
+      screen.getByText(/Select any of the 8 Our Work pages to edit titles/i)
     ).toBeInTheDocument();
 
     // Verify all 4 sections exist in the editor
@@ -254,11 +254,11 @@ describe("LAYA CMS Admin Dashboard & Real-Time Content Visibility", () => {
     expect(screen.getByText(/4\. Annual Report Disclosures & Strategic Initiatives/i)).toBeInTheDocument();
 
     // Verify programme selector pills are rendered
-    expect(screen.getByText(/#1 · Safeguarding Adivasi/i)).toBeInTheDocument();
-    expect(screen.getByText(/#2 · Health/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Safeguarding Adivasi Rights for Social Justice/i)[0]).toBeInTheDocument();
+    expect(screen.getByText(/Division 02 · Biodiversity/i)).toBeInTheDocument();
 
     // Click on #2 Health pill
-    const pill2 = screen.getByText(/#2 · Health/i);
+    const pill2 = screen.getByText(/Division 02 · Biodiversity/i);
     fireEvent.click(pill2);
 
     // Verify #2 Health is now active in the editor
@@ -277,12 +277,12 @@ describe("LAYA CMS Admin Dashboard & Real-Time Content Visibility", () => {
     );
 
     // Click on 'Edit programmes' card shortcut
-    const editProgrammesBtn = screen.getByRole("button", { name: /Edit programmes/i });
+    const editProgrammesBtn = screen.getByRole("button", { name: /Edit Our Work/i });
     expect(editProgrammesBtn).toBeInTheDocument();
     fireEvent.click(editProgrammesBtn);
 
     // Verify editor is now active
-    expect(screen.getByText("Programmes & Initiatives Editor")).toBeInTheDocument();
+    expect(screen.getByText("Our Work Editor")).toBeInTheDocument();
   });
 
   it("synchronizes programme edits between Admin Dashboard and live frontend page", () => {
@@ -315,8 +315,8 @@ describe("LAYA CMS Admin Dashboard & Real-Time Content Visibility", () => {
     const { getByRole, getByText } = render(
       <HelmetProvider>
         <ContentProvider>
-          <MemoryRouter initialEntries={["/what-we-do/rla"]}>
-            <WhatWeDoCategory />
+          <MemoryRouter initialEntries={["/our-work/rla"]}>
+            <OurWorkProgramme />
           </MemoryRouter>
         </ContentProvider>
       </HelmetProvider>
@@ -357,7 +357,7 @@ describe("LAYA CMS Admin Dashboard & Real-Time Content Visibility", () => {
     // Opened from the Admin Dashboard with ?edit=true, the editor opens directly.
     // Verify top status banner & quick-edit drawer open
     expect(screen.getByText("Live In-Page Editor Active")).toBeInTheDocument();
-    expect(screen.getAllByText("Homepage (Hero, Pillars & Field Voices)")[0]).toBeInTheDocument();
+    expect(screen.getAllByText("Home")[0]).toBeInTheDocument();
     expect(screen.getByText("1. Hero Header & Top Eyebrow")).toBeInTheDocument();
 
     // Verify clicking Done closes the drawer

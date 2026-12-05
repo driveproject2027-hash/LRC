@@ -93,19 +93,19 @@ export const DONATION_PURPOSES = [
     title: "Safeguarding Adivasi Rights for Social Justice",
     description:
       "Legal advocacy, Gram Sabha empowerment, land restitution cases, and Forest Rights Act implementation with Adivasi communities.",
-    to: ROUTES.whatWeDoRla,
+    to: ROUTES.ourWorkRla,
   },
   {
     title: "Lifelong Learning",
     description:
       "Youth and women's leadership formation, vocational apprenticeships, adult literacy circles, and climate education in Adivasi schools.",
-    to: ROUTES.whatWeDoLifelongLearning,
+    to: ROUTES.ourWorkLifelongLearning,
   },
   {
     title: "Climate Crisis & Sustainable Development",
     description:
       "Decentralized renewable energy, natural farming, millet optimization, water security, herbal community health, and coastal mariculture.",
-    to: ROUTES.whatWeDoClimate,
+    to: ROUTES.ourWorkClimate,
   },
 ] as const;
 
@@ -167,22 +167,22 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     title: "Explore",
     links: [
       { label: "About LAYA", to: ROUTES.about },
-      { label: "Our Journey", to: ROUTES.aboutWhoWeAre },
-      { label: "Why We Work", to: ROUTES.aboutWayWeWork },
-      { label: "Where We Work", to: ROUTES.aboutWhereWeWork },
-      { label: "Governance", to: ROUTES.aboutGovernance },
+      { label: "Our Journey", to: ROUTES.aboutOurJourney },
+      { label: "Why We Work", to: ROUTES.aboutHowWeWork },
+      { label: "Where We Work", to: ROUTES.organisationWhereWeWork },
+      { label: "Governance", to: ROUTES.organisationGovernance },
       { label: "Our Team", to: ROUTES.team },
     ],
   },
   {
     title: "Our Work",
     links: [
-      { label: "3 Core Pillars Overview", to: ROUTES.programs },
-      { label: "Safeguarding Adivasi Rights for Social Justice", to: ROUTES.whatWeDoRla },
-      { label: "Lifelong Learning", to: ROUTES.whatWeDoLifelongLearning },
-      { label: "Climate Crisis & Sustainable Development", to: ROUTES.whatWeDoClimate },
-      { label: "Livelihoods & Natural Resources", to: ROUTES.whatWeDoSrm },
-      { label: "Health", to: ROUTES.whatWeDoHbhc },
+      { label: "3 Core Pillars Overview", to: ROUTES.ourWork },
+      { label: "Safeguarding Adivasi Rights for Social Justice", to: ROUTES.ourWorkRla },
+      { label: "Lifelong Learning", to: ROUTES.ourWorkLifelongLearning },
+      { label: "Climate Crisis & Sustainable Development", to: ROUTES.ourWorkClimate },
+      { label: "Livelihoods & Natural Resources", to: ROUTES.ourWorkSrm },
+      { label: "Health", to: ROUTES.ourWorkHbhc },
     ],
   },
   {
@@ -199,11 +199,11 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       {
         label: "Financial Reports (FC & Consolidated)",
-        to: ROUTES.aboutFinancialReports,
+        to: ROUTES.resourcesFinancialReports,
       },
-      { label: "FCRA Information", to: ROUTES.aboutFcraInformation },
-      { label: "Governance", to: ROUTES.aboutGovernance },
-      { label: "Support Partners", to: ROUTES.aboutSupportPartners },
+      { label: "FCRA Information", to: ROUTES.resourcesFcraInformation },
+      { label: "Governance", to: ROUTES.organisationGovernance },
+      { label: "Support Partners", to: ROUTES.organisationSupportPartners },
     ],
   },
   {

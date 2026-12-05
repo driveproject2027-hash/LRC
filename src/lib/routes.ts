@@ -16,25 +16,24 @@ export const ROUTES = {
 
   // About
   about: "/about",
-  aboutWhoWeAre: "/about/who-we-are",
-  aboutWayWeWork: "/about/way-we-work",
-  aboutWhereWeWork: "/about/where-we-work",
-  aboutFinancialReports: "/about/financial-reports",
-  aboutFcraInformation: "/about/fcra-information",
-  aboutGovernance: "/about/governance",
-  aboutSupportPartners: "/about/support-partners",
+  aboutOurJourney: "/about/our-journey",
+  aboutHowWeWork: "/about/how-we-work",
+  organisationWhereWeWork: "/organisation/where-we-work",
+  resourcesFinancialReports: "/resources/financial-reports",
+  resourcesFcraInformation: "/resources/fcra-information",
+  organisationGovernance: "/organisation/governance",
+  organisationSupportPartners: "/organisation/support-partners",
 
   // Programmes
-  programs: "/programs",
-  whatWeDo: "/what-we-do",
-  whatWeDoRla: "/what-we-do/rla",
-  whatWeDoHbhc: "/what-we-do/hbhc",
-  whatWeDoSrm: "/what-we-do/srm",
-  whatWeDoLifelongLearning: "/what-we-do/lifelong-learning",
-  whatWeDoClimate: "/what-we-do/climate-crisis-sustainable-development",
-  whatWeDoClimateTechCoastal: "/what-we-do/climate-friendly-technologies-coastal-ecosystems",
-  whatWeDoUrbanPeriUrban: "/what-we-do/urban-peri-urban-ecosystems",
-  whatWeDoPartnerEngagements: "/what-we-do/partner-engagements",
+  ourWork: "/our-work",
+  ourWorkRla: "/our-work/rla",
+  ourWorkHbhc: "/our-work/hbhc",
+  ourWorkSrm: "/our-work/srm",
+  ourWorkLifelongLearning: "/our-work/lifelong-learning",
+  ourWorkClimate: "/our-work/climate-crisis-sustainable-development",
+  ourWorkClimateTechCoastal: "/our-work/climate-friendly-technologies-coastal-ecosystems",
+  ourWorkUrbanPeriUrban: "/our-work/urban-peri-urban-ecosystems",
+  ourWorkPartnerEngagements: "/our-work/partner-engagements",
 
   // Content
   publications: "/publications",
@@ -55,29 +54,28 @@ export type RouteKey = keyof typeof ROUTES;
 
 /**
  * Every concrete, navigable route path.
- * Excludes `whatWeDo`, which is a prefix namespace rather than a page.
- * `src/App.tsx` renders `Programs` at /programs and the dedicated
- * `WhatWeDoCategory` routes individually.
+ * `src/App.tsx` renders `Programs` at /our-work and each programme page
+ * (`OurWorkProgramme`) individually under /our-work/*.
  */
 export const ALL_ROUTE_PATHS: string[] = [
   ROUTES.home,
   ROUTES.about,
-  ROUTES.aboutWhoWeAre,
-  ROUTES.aboutWayWeWork,
-  ROUTES.aboutWhereWeWork,
-  ROUTES.aboutFinancialReports,
-  ROUTES.aboutFcraInformation,
-  ROUTES.aboutGovernance,
-  ROUTES.aboutSupportPartners,
-  ROUTES.programs,
-  ROUTES.whatWeDoRla,
-  ROUTES.whatWeDoHbhc,
-  ROUTES.whatWeDoSrm,
-  ROUTES.whatWeDoLifelongLearning,
-  ROUTES.whatWeDoClimate,
-  ROUTES.whatWeDoClimateTechCoastal,
-  ROUTES.whatWeDoUrbanPeriUrban,
-  ROUTES.whatWeDoPartnerEngagements,
+  ROUTES.aboutOurJourney,
+  ROUTES.aboutHowWeWork,
+  ROUTES.organisationWhereWeWork,
+  ROUTES.resourcesFinancialReports,
+  ROUTES.resourcesFcraInformation,
+  ROUTES.organisationGovernance,
+  ROUTES.organisationSupportPartners,
+  ROUTES.ourWork,
+  ROUTES.ourWorkRla,
+  ROUTES.ourWorkHbhc,
+  ROUTES.ourWorkSrm,
+  ROUTES.ourWorkLifelongLearning,
+  ROUTES.ourWorkClimate,
+  ROUTES.ourWorkClimateTechCoastal,
+  ROUTES.ourWorkUrbanPeriUrban,
+  ROUTES.ourWorkPartnerEngagements,
   ROUTES.publications,
   ROUTES.stories,
   ROUTES.impact,

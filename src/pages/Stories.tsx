@@ -302,7 +302,7 @@ const Stories = () => {
                   {STORIES_HEADING.resourceCta.label}
                 </EditorialLink>
                 <EditorialLink to={ROUTES.gallery}>Visual archive</EditorialLink>
-                <EditorialLink to={ROUTES.programs}>Our work</EditorialLink>
+                <EditorialLink to={ROUTES.ourWork}>Our work</EditorialLink>
               </div>
             </div>
           </div>

@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { describe, expect, it } from "vitest";
-import WhatWeDoCategory from "@/pages/WhatWeDoCategory";
+import OurWorkProgramme from "@/pages/OurWorkProgramme";
 import Programs from "@/pages/Programs";
 import { ROUTES } from "@/lib/routes";
 
@@ -11,18 +11,18 @@ describe("Our Work & Programme Pages Editorial Design", () => {
     return render(
       <HelmetProvider>
         <MemoryRouter initialEntries={[route]}>
-          <WhatWeDoCategory />
+          <OurWorkProgramme />
         </MemoryRouter>
       </HelmetProvider>,
     );
   };
 
   /* -----------------------------------------------------------------------
-     1. Rights, Law & Accompaniment (/what-we-do/rla)
+     1. Rights, Law & Accompaniment (/our-work/rla)
      ----------------------------------------------------------------------- */
-  describe("RLA Programme (/what-we-do/rla)", () => {
+  describe("RLA Programme (/our-work/rla)", () => {
     it("renders the 7 editorial sections with verified data and authentic imagery", () => {
-      renderRoute(ROUTES.whatWeDoRla);
+      renderRoute(ROUTES.ourWorkRla);
 
       // 1. Hero
       expect(
@@ -136,11 +136,11 @@ describe("Our Work & Programme Pages Editorial Design", () => {
   });
 
   /* -----------------------------------------------------------------------
-     2. Sustainable Resource Management (/what-we-do/srm)
+     2. Sustainable Resource Management (/our-work/srm)
      ----------------------------------------------------------------------- */
-  describe("SRM Programme (/what-we-do/srm)", () => {
+  describe("SRM Programme (/our-work/srm)", () => {
     it("renders the 7 editorial sections with verified metrics and regenerative biofarm data", () => {
-      renderRoute(ROUTES.whatWeDoSrm);
+      renderRoute(ROUTES.ourWorkSrm);
 
       // 1. Hero
       expect(
@@ -217,11 +217,11 @@ describe("Our Work & Programme Pages Editorial Design", () => {
   });
 
   /* -----------------------------------------------------------------------
-     3. Lifelong Learning (/what-we-do/lifelong-learning)
+     3. Lifelong Learning (/our-work/lifelong-learning)
      ----------------------------------------------------------------------- */
-  describe("Lifelong Learning Programme (/what-we-do/lifelong-learning)", () => {
+  describe("Lifelong Learning Programme (/our-work/lifelong-learning)", () => {
     it("renders the 7 editorial sections with educational outreach metrics", () => {
-      renderRoute(ROUTES.whatWeDoLifelongLearning);
+      renderRoute(ROUTES.ourWorkLifelongLearning);
 
       // 1. Hero
       expect(
@@ -291,11 +291,11 @@ describe("Our Work & Programme Pages Editorial Design", () => {
   });
 
   /* -----------------------------------------------------------------------
-     4. Climate Crisis (/what-we-do/climate-crisis-sustainable-development)
+     4. Climate Crisis (/our-work/climate-crisis-sustainable-development)
      ----------------------------------------------------------------------- */
-  describe("Climate Crisis Programme (/what-we-do/climate-crisis-sustainable-development)", () => {
+  describe("Climate Crisis Programme (/our-work/climate-crisis-sustainable-development)", () => {
     it("renders the 7 editorial sections with renewable energy and coastal aquaculture data", () => {
-      renderRoute(ROUTES.whatWeDoClimate);
+      renderRoute(ROUTES.ourWorkClimate);
 
       // 1. Hero
       expect(
@@ -388,7 +388,7 @@ describe("Our Work & Programme Pages Editorial Design", () => {
      ----------------------------------------------------------------------- */
   describe("Climate-Friendly Technologies & Coastal Ecosystems Dedicated Page", () => {
     it("renders the 7 editorial sections with clean cookstove, gravity water and coastal IMTA data", () => {
-      renderRoute(ROUTES.whatWeDoClimateTechCoastal);
+      renderRoute(ROUTES.ourWorkClimateTechCoastal);
 
       expect(
         screen.getByRole("heading", {
@@ -412,7 +412,7 @@ describe("Our Work & Programme Pages Editorial Design", () => {
      ----------------------------------------------------------------------- */
   describe("Urban and Peri-Urban Ecosystems Dedicated Page", () => {
     it("renders the 7 editorial sections with city climate action plan and university data", () => {
-      renderRoute(ROUTES.whatWeDoUrbanPeriUrban);
+      renderRoute(ROUTES.ourWorkUrbanPeriUrban);
 
       expect(
         screen.getByRole("heading", {
@@ -434,7 +434,7 @@ describe("Our Work & Programme Pages Editorial Design", () => {
      ----------------------------------------------------------------------- */
   describe("Partner Engagements Dedicated Page", () => {
     it("renders the 7 editorial sections with RECAP Manipur, UTP and India DONATES data", () => {
-      renderRoute(ROUTES.whatWeDoPartnerEngagements);
+      renderRoute(ROUTES.ourWorkPartnerEngagements);
 
       expect(
         screen.getByRole("heading", {
@@ -451,13 +451,13 @@ describe("Our Work & Programme Pages Editorial Design", () => {
   });
 
   /* -----------------------------------------------------------------------
-     8. Our Work Directory (/programs)
+     8. Our Work Directory (/our-work)
      ----------------------------------------------------------------------- */
-  describe("Our Work Directory (/programs)", () => {
+  describe("Our Work Directory (/our-work)", () => {
     it("renders all 3 core pillars and 5 integrated initiatives with authentic imagery and verified routes", () => {
       render(
         <HelmetProvider>
-          <MemoryRouter initialEntries={[ROUTES.programs]}>
+          <MemoryRouter initialEntries={[ROUTES.ourWork]}>
             <Programs />
           </MemoryRouter>
         </HelmetProvider>,
@@ -476,27 +476,27 @@ describe("Our Work & Programme Pages Editorial Design", () => {
         screen.getAllByRole("link", {
           name: /Safeguarding Adivasi Rights for Social Justice/i,
         })[0],
-      ).toHaveAttribute("href", ROUTES.whatWeDoRla);
+      ).toHaveAttribute("href", ROUTES.ourWorkRla);
       expect(
         screen.getAllByRole("link", {
           name: /Herbal Based Health Care/i,
         })[0],
-      ).toHaveAttribute("href", ROUTES.whatWeDoHbhc);
+      ).toHaveAttribute("href", ROUTES.ourWorkHbhc);
       expect(
         screen.getAllByRole("link", {
           name: /Sustainable Resource Management/i,
         })[0],
-      ).toHaveAttribute("href", ROUTES.whatWeDoSrm);
+      ).toHaveAttribute("href", ROUTES.ourWorkSrm);
       expect(
         screen.getAllByRole("link", {
           name: /Lifelong Learning/i,
         })[0],
-      ).toHaveAttribute("href", ROUTES.whatWeDoLifelongLearning);
+      ).toHaveAttribute("href", ROUTES.ourWorkLifelongLearning);
       expect(
         screen.getAllByRole("link", {
           name: /Climate Crisis & Sustainable Development/i,
         })[0],
-      ).toHaveAttribute("href", ROUTES.whatWeDoClimate);
+      ).toHaveAttribute("href", ROUTES.ourWorkClimate);
     });
   });
 });

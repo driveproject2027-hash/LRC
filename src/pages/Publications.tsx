@@ -454,10 +454,10 @@ const Publications = ({ isLoading = false, error = null }: PublicationsProps) =>
               Financial transparency and field stories
             </p>
             <div className="prog-actions" style={{ marginTop: 0 }}>
-              <EditorialLink to={ROUTES.aboutFinancialReports}>
+              <EditorialLink to={ROUTES.resourcesFinancialReports}>
                 Foreign contribution reports
               </EditorialLink>
-              <EditorialLink to={ROUTES.aboutFcraInformation}>FCRA information</EditorialLink>
+              <EditorialLink to={ROUTES.resourcesFcraInformation}>FCRA information</EditorialLink>
               <EditorialLink to={ROUTES.stories}>Stories from the field</EditorialLink>
               <EditorialLink to={ROUTES.gallery}>Photo gallery</EditorialLink>
             </div>
