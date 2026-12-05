@@ -198,7 +198,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     title: "Transparency",
     links: [
       {
-        label: "Foreign Contribution Reports",
+        label: "Financial Reports (FC & Consolidated)",
         to: ROUTES.aboutFinancialReports,
       },
       { label: "FCRA Information", to: ROUTES.aboutFcraInformation },
