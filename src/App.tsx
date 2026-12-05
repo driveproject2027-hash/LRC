@@ -118,6 +118,7 @@ const AnimatedRoutes = () => {
         <Route path="/about/governance" element={<PageTransition><Governance /></PageTransition>} />
         <Route path="/about/support-partners" element={<PageTransition><SupportPartners /></PageTransition>} />
         <Route path="/programs" element={<PageTransition><Programs /></PageTransition>} />
+        <Route path="/what-we-do" element={<Navigate to="/programs" replace />} />
         <Route path="/what-we-do/rla" element={<PageTransition><WhatWeDoCategory /></PageTransition>} />
         <Route path="/what-we-do/hbhc" element={<PageTransition><WhatWeDoCategory /></PageTransition>} />
         <Route path="/what-we-do/srm" element={<PageTransition><WhatWeDoCategory /></PageTransition>} />

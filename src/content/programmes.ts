@@ -2216,7 +2216,7 @@ export const PROGRAMMES: Programme[] = [
         date: "2024",
         type: "Training Manual",
         desc: "Comprehensive bilingual technical training manual on integrated mariculture published in collaboration with ICAR-CMFRI.",
-        pdfUrl: "https://laya.org.in/PublicFiles/Training-Manual-Mussel-Seaweed.pdf",
+        pdfUrl: "https://laya.org.in/PublicFiles/Mussel_Seaweed_Book.pdf",
         coverImage: layaPublicationImages[0],
       },
       {
@@ -2484,14 +2484,6 @@ export const PROGRAMMES: Programme[] = [
         pdfUrl: "https://laya.org.in/PublicFiles/Policy-Brief-Coastal-Ecosystem.pdf",
         coverImage: layaPublicationImages[2],
       },
-      {
-        title: "Four Decades of Action & Reflection: The LAYA Chronicle",
-        date: "2024",
-        type: "Monograph",
-        desc: "Comprehensive retrospective detailing LAYA's evolution from rural tribal accompaniment to integrated urban and coastal climate resilience.",
-        pdfUrl: "https://laya.org.in/PublicFiles/LAYA-Chronicle-Four-Decades.pdf",
-        coverImage: layaPublicationImages[0],
-      },
     ],
 
     cta: {
@@ -2726,14 +2718,6 @@ export const PROGRAMMES: Programme[] = [
     publicationsIntro:
       "Retrospectives and publications highlighting four decades of collaborative civil society partnerships.",
     publications: [
-      {
-        title: "Four Decades of Action & Reflection: The LAYA Chronicle",
-        date: "2024",
-        type: "Monograph",
-        desc: "Four decades of building alliances, nurturing community leadership, and advancing social and ecological justice across India.",
-        pdfUrl: "https://laya.org.in/PublicFiles/LAYA-Chronicle-Four-Decades.pdf",
-        coverImage: layaPublicationImages[0],
-      },
       {
         title: "Policy Brief on Coastal Ecosystem",
         date: "2023",
