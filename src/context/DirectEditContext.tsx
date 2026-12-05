@@ -59,13 +59,14 @@ export const DirectEditProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const { content, updateSection } = useWebsiteContent();
   const { pathname, search } = useLocation();
 
-  // State: Direct edit mode is enabled if stored in localStorage or URL query ?edit=true or ?cms=true
+  // State: Direct edit mode is enabled only by the URL query ?edit=true or
+  // ?cms=true (used by the Admin Dashboard). A flag left in localStorage from an
+  // earlier session no longer switches it on for ordinary page visits.
   const [isDirectEdit, setIsDirectEditState] = useState<boolean>(() => {
     try {
-      const urlHasEdit = window.location.search.includes("edit=true") || window.location.search.includes("cms=true");
-      if (urlHasEdit) return true;
-      const stored = localStorage.getItem(STORAGE_KEY);
-      return stored === "true";
+      return (
+        window.location.search.includes("edit=true") || window.location.search.includes("cms=true")
+      );
     } catch {
       return false;
     }
