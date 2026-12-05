@@ -116,7 +116,7 @@ const Contact = () => {
         <title>Contact | LAYA</title>
         <meta
           name="description"
-          content="Contact LAYA — Resource Center for Adivasis. Address, telephone, email and enquiry form."
+          content="Contact LAYA. Address, telephone, email and enquiry form."
         />
         <link rel="canonical" href="https://laya.org.in/contact" />
       </Helmet>

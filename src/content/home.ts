@@ -59,7 +59,7 @@ import heroYouthImage from "@/assets/hero-youth.webp";
    ------------------------------------------------------------------------- */
 
 export const hero = {
-  eyebrow: "The LAYA Chronicle",
+  eyebrow: "LAYA",
   // Previously approved homepage headline, retained rather than replaced.
   headline: "Standing with Adivasi Communities",
   supporting:
@@ -83,7 +83,7 @@ export const hero = {
    */
   slides: [
     {
-      eyebrow: "Resource Centre for Adivasis · Est. 1985",
+      eyebrow: "LAYA · Est. 1985",
       headline: "Working Alongside Adivasi Communities",
       supporting:
         "For nearly four decades, LAYA has walked alongside indigenous communities in the Eastern Ghats — advancing rights, livelihoods, health, and lasting self-reliance.",
@@ -252,7 +252,7 @@ export const stories = {
  */
 export const chronicle = {
   eyebrow: "Knowledge",
-  heading: "The LAYA Chronicle",
+  heading: "LAYA Publications",
   intro:
     "Four decades of field practice, research and documentation — published as policy briefs, case studies, training manuals and reports.",
   cta: { label: "Browse publications", to: ROUTES.publications },

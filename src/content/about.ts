@@ -100,7 +100,7 @@ export const journeyPhases: JourneyPhase[] = [
       "FCRA registration (1995)",
       "Strengthened management systems",
       "Unit-based approach implementation",
-      "Structural backbone of LAYA Resource Centre formed",
+      "Structural backbone of LAYA formed",
       "Systematic intervention strategies",
     ],
   },
@@ -316,7 +316,7 @@ export const whereWeWork = {
   description:
     "Adivasi regions with wider engagement across coastal, urban and peri-urban communities of northern Andhra Pradesh and through networks and partnerships at state, national and international levels.",
   headquarters: {
-    name: "LAYA Resource Centre",
+    name: "LAYA",
     address: "Plot No. 110, D.No. 5-175/1, Behind Bay Crown Apartments, Yendada, Visakhapatnam, Andhra Pradesh – 530045, India",
     phone: "+91-0891-4805244, +91-9949731307",
     email: "layarc@gmail.com",
@@ -324,7 +324,7 @@ export const whereWeWork = {
   },
   locations: [
     {
-      name: "LAYA Resource Centre",
+      name: "LAYA",
       type: "Headquarters",
       district: "Visakhapatnam",
       address: "Plot No. 110, D.No. 5-175/1, Behind Bay Crown Apartments, Yendada, Visakhapatnam, Andhra Pradesh",
@@ -658,7 +658,7 @@ export const governance = {
   description:
     "LAYA is governed by a General Body comprising 16 General Body Members from academic and development practice and a Board of Management (BoM) comprising 7 elected members. The BoM meets four times a year and the General Body of LAYA meets once a year.",
   governanceProcesses: [
-    "The BoM meeting is preceded as a general practice by a one-day substantive workshop comprising the members of the BoM as well as senior management and coordinators of LAYA Resource Centre.",
+    "The BoM meeting is preceded as a general practice by a one-day substantive workshop comprising the members of the BoM as well as senior management and coordinators of LAYA.",
     "One of the meetings of the BoM, in a year, includes field exposure and critical reflection on programme activities.",
   ],
   /**
@@ -845,7 +845,7 @@ export const supportPartners = {
 
 /** Eyebrow labels used above each page title. */
 export const ABOUT_HERO_LABELS: Record<string, string> = {
-  "/about/who-we-are": "Resource Center for Adivasis",
+  "/about/who-we-are": "About LAYA",
   "/about/way-we-work": "How LAYA Operates",
   "/about/where-we-work": "Andhra Pradesh, India",
   "/about/financial-reports": "Transparency & Accountability",

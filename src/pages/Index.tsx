@@ -189,13 +189,13 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>The LAYA Chronicle | Resource Center for Adivasis</title>
+        <title>LAYA</title>
         <meta
           name="description"
-          content="LAYA – Resource Center for Adivasis. 39+ years of working with indigenous communities in the Eastern Ghats. Discover programmes, stories, and impact."
+          content="LAYA: 39+ years of working with indigenous communities in the Eastern Ghats. Discover programmes, stories, and impact."
         />
         <link rel="canonical" href="https://laya.org.in/" />
-        <meta property="og:title" content="The LAYA Chronicle | Resource Center for Adivasis" />
+        <meta property="og:title" content="LAYA" />
         <meta
           property="og:description"
           content="Rhythms of Nature and Resilient Lives — LAYA's journey with Adivasi communities."

@@ -54,13 +54,6 @@ const Footer = () => {
                   as="span"
                   className="site-footer__name"
                 />
-                <EditableText
-                  path="footer.identity.tagline"
-                  label="Footer Tagline"
-                  value={footerIdentity.tagline}
-                  as="span"
-                  className="site-footer__tagline"
-                />
               </span>
             </span>
 
@@ -195,7 +188,7 @@ const Footer = () => {
         {/* ---- Bottom bar ------------------------------------------------- */}
         <div className="site-footer__bottom">
           <p className="site-footer__copyright">
-            © {year} LAYA · Resource Centre. All rights reserved.
+            © {year} LAYA. All rights reserved.
           </p>
 
           <div className="site-footer__legal">
