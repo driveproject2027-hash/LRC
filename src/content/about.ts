@@ -317,7 +317,7 @@ export const whereWeWork = {
     "Adivasi regions with wider engagement across coastal, urban and peri-urban communities of northern Andhra Pradesh and through networks and partnerships at state, national and international levels.",
   headquarters: {
     name: "LAYA Resource Centre",
-    address: "Plot No 110, D-No: 5-175/1, Behind Bay Crown Apt., Near Sun Senora Beach Campus, Yendada, Visakhapatnam - 530045, AP, India",
+    address: "Plot No. 110, D.No. 5-175/1, Behind Bay Crown Apartments, Yendada, Visakhapatnam, Andhra Pradesh – 530045, India",
     phone: "+91-0891-4805244, +91-9949731307",
     email: "layarc@gmail.com",
     website: "www.laya.org.in",
@@ -327,7 +327,7 @@ export const whereWeWork = {
       name: "LAYA Resource Centre",
       type: "Headquarters",
       district: "Visakhapatnam",
-      address: "Plot No 110, D-No: 5-175/1, Behind Bay Crown Apt., Near Sun Senora Beach Campus, Yendada, Visakhapatnam",
+      address: "Plot No. 110, D.No. 5-175/1, Behind Bay Crown Apartments, Yendada, Visakhapatnam, Andhra Pradesh",
       pincode: "530045",
       phone: "+91-0891-4805244, +91-9949731307",
     },

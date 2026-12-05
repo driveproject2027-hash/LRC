@@ -18,8 +18,10 @@ import { mockImpactMetrics } from "@/services/api";
  * Donate page or ContactModal.
  */
 export const CONTACT_DETAILS = {
+  /** Office address as listed on LAYA's Google Business profile (Dec 2026). */
   address:
-    "Plot No 110, D-No: 5-175/1, Behind Bay Crown Apt., Near Sun Senora Beach Campus, Yendada, Visakhapatnam – 530045, Andhra Pradesh, India",
+    "LAYA Resource Centre, Plot No. 110, D.No. 5-175/1, Behind Bay Crown Apartments, Yendada, Visakhapatnam, Andhra Pradesh – 530045, India",
+  mapUrl: "https://www.google.com/maps?cid=9361277528297093078",
   phone: "+91-0891-4805244, +91-9949731307",
   phoneHref: "tel:+919949731307",
   email: "info@laya.org.in",

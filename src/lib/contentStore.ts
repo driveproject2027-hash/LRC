@@ -720,6 +720,11 @@ export function getLiveContent(): WebsiteContentState {
     // copies of the old details must not keep overriding the new defaults.
     if (!merged.version || merged.version < 4) {
       if (merged.contact) {
+        // Office address was also standardised in December 2026.
+        if (merged.contact.details) {
+          merged.contact.details.address = defaults.contact.details.address;
+        }
+        delete (merged.contact as any).address;
         merged.contact.bankDomestic = { ...defaults.contact.bankDomestic };
         merged.contact.bankForeign = { ...defaults.contact.bankForeign };
       }
