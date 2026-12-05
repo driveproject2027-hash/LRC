@@ -420,7 +420,7 @@ export const VisualLiveEditor: React.FC = () => {
                       : activeHomeTab === "stories"
                       ? "5. Field Stories Preview"
                       : activeHomeTab === "chronicle"
-                      ? "6. The LAYA Chronicle"
+                      ? "6. LAYA Publications"
                       : activeHomeTab === "impact"
                       ? "7. Audited Impact Overview"
                       : "8. Support LAYA / Donation Banner"
@@ -568,7 +568,7 @@ export const VisualLiveEditor: React.FC = () => {
                         type="text"
                         value={activeSlide.eyebrow || ""}
                         onChange={(e) => updateActiveSlide("eyebrow", e.target.value)}
-                        placeholder="Resource Centre for Adivasis · Est. 1985"
+                        placeholder="LAYA · Est. 1985"
                         className="w-full text-xs px-3 py-2 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-600 font-medium"
                       />
                     </div>
@@ -1004,7 +1004,7 @@ export const VisualLiveEditor: React.FC = () => {
               {pageType === "home" && activeHomeTab === "chronicle" && (
                 <div className="bg-white p-3.5 rounded-xl border border-stone-200 flex flex-col gap-2.5">
                   <h4 className="font-bold text-[11px] uppercase tracking-wider text-[#1E4D2B] border-b border-stone-100 pb-1">
-                    The LAYA Chronicle Section
+                    LAYA Publications Section
                   </h4>
                   <div>
                     <label className="text-[10px] font-bold uppercase text-stone-500 block mb-1">Title</label>

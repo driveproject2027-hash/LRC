@@ -749,7 +749,7 @@ const OverviewPanel = ({
           Website Content Management Hub
         </h2>
         <p className="text-sm text-stone-500 mt-1">
-          Welcome to the LAYA Resource Center live editor. You can modify any
+          Welcome to the LAYA live editor. You can modify any
           written text, headings, statistics, mission statements, and programme
           descriptions. All changes update instantly on the live site.
         </p>
@@ -992,7 +992,7 @@ const HomeEditor = ({
   const handleAddSlide = () => {
     const nextIdx = (home.hero.slides?.length || 0) + 1;
     const newSlide = {
-      eyebrow: "Resource Centre for Adivasis · Est. 1985",
+      eyebrow: "LAYA · Est. 1985",
       headline: `Field Initiative #${nextIdx}`,
       supporting:
         "Accompanying Adivasi communities across the Eastern Ghats in sustainable development.",
@@ -1677,11 +1677,11 @@ const HomeEditor = ({
         </div>
       </div>
 
-      {/* 6. The LAYA Chronicle & Audited Impact */}
+      {/* 6. LAYA Publications & Audited Impact */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="bg-[#FAF8F5] border border-stone-200 rounded-xl p-5 flex flex-col gap-3">
           <h3 className="font-serif font-bold text-stone-900 text-base">
-            6. The LAYA Chronicle
+            6. LAYA Publications
           </h3>
           <Field
             label="Section Title"

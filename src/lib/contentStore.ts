@@ -324,7 +324,7 @@ export interface WebsiteContentState {
  */
 export function getDefaultContent(): WebsiteContentState {
   return {
-    version: 4,
+    version: 5,
     lastUpdated: new Date().toISOString(),
     home: {
       hero: {
@@ -481,10 +481,11 @@ export function getDefaultContent(): WebsiteContentState {
         eyebrow: "Governance & Board",
         title: defaultGovernance.title,
         description: defaultGovernance.description,
-        members: (defaultGovernance.generalBody || []).map((m) => ({
+        // Board of Management: role = office held, bio = affiliation.
+        members: (defaultGovernance.boardOfManagement || []).map((m) => ({
           name: m.name,
           role: m.role,
-          bio: "",
+          bio: m.designation,
         })),
       },
       fcraInformation: {
@@ -736,6 +737,39 @@ export function getLiveContent(): WebsiteContentState {
         delete fcra.branchCode;
       }
       merged.version = 4;
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      } catch (_) {}
+    }
+
+    // Migrate v4 or older: the governance editor was seeded from the General
+    // Body (affiliation stored as "role", ex-members included). It now holds
+    // the 7-member Board of Management with office in "role" and affiliation
+    // in "bio". Saved copies of the old list are replaced.
+    if (merged.version < 5) {
+      if (merged.about?.governance) {
+        merged.about.governance.members = defaults.about.governance.members.map(
+          (m) => ({ ...m }),
+        );
+      }
+      // Outside the header the organisation is called "LAYA" only. Saved
+      // eyebrows / taglines still carrying the long name are reset.
+      const oldName = /resource cent(re|er)/i;
+      const hero = merged.home?.hero as any;
+      if (hero) {
+        if (oldName.test(hero.eyebrow || "")) hero.eyebrow = defaults.home.hero.eyebrow;
+        (hero.slides || []).forEach((slide: any, i: number) => {
+          if (oldName.test(slide?.eyebrow || "")) {
+            slide.eyebrow = defaults.home.hero.slides?.[i]?.eyebrow ?? "LAYA";
+          }
+        });
+      }
+      const identity = merged.footer?.identity as any;
+      if (identity) {
+        identity.tagline = defaults.footer.identity.tagline;
+        if (oldName.test(identity.name || "")) identity.name = defaults.footer.identity.name;
+      }
+      merged.version = 5;
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
       } catch (_) {}

@@ -117,6 +117,33 @@
   border-top-color: #7664B5;
 }
 
+/* Label placement around the point (see labelSide in WhereWeWorkMap). */
+.laya-pin-anchor {
+  position: absolute;
+  left: 0;
+  bottom: 6px;
+  transform: translateX(-50%);
+}
+
+.laya-pin-anchor--left {
+  transform: translateX(calc(-100% + 18px));
+}
+
+.laya-pin-anchor--right {
+  transform: translateX(-18px);
+}
+
+.laya-pin-anchor--left .laya-pin-badge::after {
+  left: auto;
+  right: 12px;
+  transform: none;
+}
+
+.laya-pin-anchor--right .laya-pin-badge::after {
+  left: 12px;
+  transform: none;
+}
+
 /* Pulse animation on selected pin */
 .laya-pin-pulse {
   position: absolute;

@@ -125,10 +125,10 @@ const Programs = () => {
                               Explore Division Details &rarr;
                             </Link>
                           </div>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-2.5">
                             <Link
                               to={ROUTES.whatWeDoSrm}
-                              className="group bg-[#f7f5fa] hover:bg-[#ede8f5] border border-[#e8e4ee] hover:border-[#7664B5] p-2.5 transition-colors flex flex-col justify-between"
+                              className="group bg-[#f7f5fa] hover:bg-[#ede8f5] border border-[#e8e4ee] hover:border-[#7664B5] p-2.5 md:col-span-2 transition-colors flex flex-col justify-between"
                             >
                               <div>
                                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#554388] block">
@@ -142,13 +142,13 @@ const Programs = () => {
                                 </p>
                               </div>
                               <span className="text-[10px] font-semibold text-[#7664B5] mt-2 block">
-                                Dedicated Page &rarr;
+                                Explore Division &rarr;
                               </span>
                             </Link>
 
                             <Link
                               to={ROUTES.whatWeDoHbhc}
-                              className="group bg-[#f7f5fa] hover:bg-[#ede8f5] border border-[#e8e4ee] hover:border-[#7664B5] p-2.5 transition-colors flex flex-col justify-between"
+                              className="group bg-[#f7f5fa] hover:bg-[#ede8f5] border border-[#e8e4ee] hover:border-[#7664B5] p-2.5 md:col-span-2 transition-colors flex flex-col justify-between"
                             >
                               <div>
                                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#554388] block">
@@ -162,13 +162,13 @@ const Programs = () => {
                                 </p>
                               </div>
                               <span className="text-[10px] font-semibold text-[#7664B5] mt-2 block">
-                                Dedicated Page &rarr;
+                                Explore Division &rarr;
                               </span>
                             </Link>
 
                             <Link
                               to={ROUTES.whatWeDoClimateTechCoastal}
-                              className="group bg-[#f7f5fa] hover:bg-[#ede8f5] border border-[#e8e4ee] hover:border-[#7664B5] p-2.5 transition-colors flex flex-col justify-between"
+                              className="group bg-[#f7f5fa] hover:bg-[#ede8f5] border border-[#e8e4ee] hover:border-[#7664B5] p-2.5 md:col-span-2 transition-colors flex flex-col justify-between"
                             >
                               <div>
                                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#554388] block">
@@ -182,13 +182,13 @@ const Programs = () => {
                                 </p>
                               </div>
                               <span className="text-[10px] font-semibold text-[#7664B5] mt-2 block">
-                                Dedicated Page &rarr;
+                                Explore Division &rarr;
                               </span>
                             </Link>
 
                             <Link
                               to={ROUTES.whatWeDoUrbanPeriUrban}
-                              className="group bg-[#f7f5fa] hover:bg-[#ede8f5] border border-[#e8e4ee] hover:border-[#7664B5] p-2.5 transition-colors flex flex-col justify-between"
+                              className="group bg-[#f7f5fa] hover:bg-[#ede8f5] border border-[#e8e4ee] hover:border-[#7664B5] p-2.5 md:col-span-3 transition-colors flex flex-col justify-between"
                             >
                               <div>
                                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#554388] block">
@@ -202,13 +202,13 @@ const Programs = () => {
                                 </p>
                               </div>
                               <span className="text-[10px] font-semibold text-[#7664B5] mt-2 block">
-                                Dedicated Page &rarr;
+                                Explore Division &rarr;
                               </span>
                             </Link>
 
                             <Link
                               to={ROUTES.whatWeDoPartnerEngagements}
-                              className="group bg-[#f7f5fa] hover:bg-[#ede8f5] border border-[#e8e4ee] hover:border-[#7664B5] p-2.5 sm:col-span-2 md:col-span-2 transition-colors flex flex-col justify-between"
+                              className="group bg-[#f7f5fa] hover:bg-[#ede8f5] border border-[#e8e4ee] hover:border-[#7664B5] p-2.5 sm:col-span-2 md:col-span-3 transition-colors flex flex-col justify-between"
                             >
                               <div>
                                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#554388] block">
@@ -222,7 +222,7 @@ const Programs = () => {
                                 </p>
                               </div>
                               <span className="text-[10px] font-semibold text-[#7664B5] mt-2 block">
-                                Dedicated Page &rarr;
+                                Explore Division &rarr;
                               </span>
                             </Link>
                           </div>
