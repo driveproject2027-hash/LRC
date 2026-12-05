@@ -422,7 +422,7 @@ export const FinancialReports = () => {
   return (
     <>
       <Helmet>
-        <title>Foreign Contribution Reports | LAYA</title>
+        <title>Financial Reports: Foreign Contribution &amp; Consolidated | LAYA</title>
         <meta name="description" content={financialReports.description} />
         <link rel="canonical" href="https://laya.org.in/about/financial-reports" />
       </Helmet>
@@ -432,7 +432,7 @@ export const FinancialReports = () => {
             <p className="res-header__eyebrow type-eyebrow">
               Transparency &amp; accountability
             </p>
-            <h1 className="res-header__title">Foreign Contribution Reports</h1>
+            <h1 className="res-header__title">Financial Reports</h1>
             <p className="res-header__lead">
               LAYA publishes an annual foreign contribution report in compliance with FCRA
               requirements, together with its audited consolidated financial statements,
@@ -573,10 +573,10 @@ export const FinancialReports = () => {
                       className="about-heading__title"
                       style={{ marginTop: "var(--space-2xl)", marginBottom: "var(--space-sm)" }}
                     >
-                      Consolidated financial statements
+                      Consolidated financial statements (Indian + foreign contributions)
                     </h2>
                     <p className="type-small" style={{ marginBottom: "var(--space-md)", color: "var(--text-secondary)" }}>
-                      Audited statements for LAYA as a whole, covering all sources of funds.
+                      Audited balance sheets for LAYA as a whole: Indian (domestic) and foreign contributions combined.
                     </p>
                     <ReportLedger reports={visibleConsolidated} />
                   </>
