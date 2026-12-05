@@ -71,9 +71,11 @@ import apmabLogo from "@/assets/partners/apmab.jpg";
  *      (₹3.1 L) — have no FCRA receipt record at all. They are domestic funders,
  *      so their contributions fall outside FCRA reporting by definition.
  *
- *   2. DIFFERENT PERIODS. The FCRA data held here is incomplete: FY 2024-25 has
- *      only Quarters I and II, while the Support Partners figure is a single
- *      annual "2023-2024" total.
+ *   2. DIFFERENT PERIODS. (Written when FY 2024-25 receipts covered only
+ *      Quarters I and II. Since December 2026 the receipts cover all four
+ *      quarters of FY 2023-24, 2024-25 and 2025-26, and the Support Partners
+ *      listing covers the same three years; the figures above have not been
+ *      recomputed.)
  *
  *   3. DIFFERENT PRECISION. The published listing is rounded to two decimals of
  *      a million (e.g. Katholische "25.14 Million INR"); the FCRA receipts are
@@ -101,7 +103,7 @@ export interface Partner {
   name: string;
   /** Location where the source states one. */
   location: string | null;
-  /** Reported contribution for 2023-2024. Null where the source gives none. */
+  /** Reported contribution for the listing's year. Null where the source gives none. */
   amount: string | null;
   /** Parsed value in millions of INR, for sorting. Null where no amount. */
   amountMn: number | null;
@@ -118,7 +120,9 @@ const LOGOS: Record<string, string> = {
   "Association for India's Development (AID)": aidLogo,
   "Asha for Education": ashaEducationLogo,
   "i-Partner India": ipartnerLogo,
-  "Human Capability Foundation": geapLogo,
+  // geap.jpg is the Green Energy Against Poverty logo; it was previously
+  // attached to Human Capability Foundation by mistake.
+  "Green Energy Against Poverty e.V.": geapLogo,
   "Department of Science & Technology": dstLogo,
   "Azim Premji Foundation": appiLogo,
   "Tribal Cultural Research & Training Mission, AP": tcrtmLogo,
@@ -131,14 +135,33 @@ const parseAmount = (amount: string): number | null => {
   return m ? Number(m[1]) : null;
 };
 
-export const PARTNERS: Partner[] = supportPartners.partners.map((p, i) => ({
+const toPartner = (
+  p: { name: string; location: string; amount: string },
+  i: number,
+): Partner => ({
   id: `partner-${i + 1}`,
   name: p.name,
   location: p.location ? p.location : null,
   amount: p.amount ? p.amount : null,
   amountMn: p.amount ? parseAmount(p.amount) : null,
   logo: LOGOS[p.name] || null,
+});
+
+export interface PartnerYear {
+  year: string;
+  label: string;
+  partners: Partner[];
+}
+
+/** One listing per financial year, newest first. */
+export const PARTNER_YEARS: PartnerYear[] = supportPartners.years.map((y) => ({
+  year: y.year,
+  label: y.label,
+  partners: y.partners.map(toPartner),
 }));
+
+/** The most recent year's listing. */
+export const PARTNERS: Partner[] = PARTNER_YEARS[0].partners;
 
 /*
   ORDERING IS DELIBERATELY NEUTRAL.
@@ -180,7 +203,7 @@ function mockPartnersNotInDisclosure(): string[] {
     "Fair Climate Services",
   ];
   const verified = new Set(
-    supportPartners.partners.map((p) => p.name.toLowerCase()),
+    supportPartners.years.flatMap((y) => y.partners.map((p) => p.name.toLowerCase())),
   );
   // Rough affiliation check — "Bread for the World" and "Ashakiran" appear in
   // both lists under slightly different names, so match on a keyword.
@@ -208,7 +231,7 @@ export const PARTNERS_HEADING = {
    * See FINDING 3 in this file for the full evidence. The page states only where
    * the figures come from.
    */
-  note: "Contribution figures are those reported in LAYA's published Support Partners listing for 2023–2024. They are presented as reported, rounded to two decimal places of a million rupees, and cover all funding sources rather than FCRA receipts alone.",
+  note: "Contribution figures are those reported in LAYA's published Support Partners listing for each financial year. They are presented as reported, rounded to two decimal places of a million rupees, and cover all funding sources rather than FCRA receipts alone.",
 } as const;
 
 /* =========================================================================
@@ -333,7 +356,7 @@ export const TRANSPARENCY_DOCUMENTS: TransparencyDocument[] = [
     kind: "Financial disclosure",
     title: "Annual foreign contribution reports",
     description:
-      "Year-wise disclosure documents, one for each financial year from 2019–20 to 2024–25.",
+      "Year-wise foreign contribution disclosures from 2019–20 to 2025–26, and audited consolidated financial statements from 2022–23.",
     to: ROUTES.aboutFinancialReports,
     meta: `${FINANCIAL_REPORTS.length} reports`,
   },
@@ -351,9 +374,9 @@ export const TRANSPARENCY_DOCUMENTS: TransparencyDocument[] = [
     kind: "Financial disclosure",
     title: "Support partners and contributions",
     description:
-      "The organisations supporting LAYA's work, with the contributions reported for 2023–2024.",
+      "The organisations supporting LAYA's work, with the contributions reported for each year from 2023–24 to 2025–26.",
     to: ROUTES.aboutSupportPartners,
-    meta: "2023–2024",
+    meta: "2023–24 to 2025–26",
   },
   {
     id: "publications",

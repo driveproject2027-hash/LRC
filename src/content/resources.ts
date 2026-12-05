@@ -466,9 +466,13 @@ export const RESOURCE_YEARS: number[] = Array.from(
    ========================================================================= */
 
 /**
- * Six annual foreign contribution disclosures. These DO carry real years —
+ * Annual foreign contribution disclosures. These DO carry real years —
  * they are in the source file names (`Laya-FC-2024-2025.pdf`), so the year
  * filter here is fully verified, unlike the publications above.
+ *
+ * FY 2024–25 and 2025–26 are the audited FCRA-project balance sheets supplied
+ * by LAYA in December 2026 and are served from this site (public/financials/).
+ * Earlier years remain on the legacy laya.org.in server.
  */
 export interface FinancialReport {
   year: string;
@@ -481,11 +485,18 @@ export interface FinancialReport {
 
 export const FINANCIAL_REPORTS: FinancialReport[] = [
   {
+    year: "2025-2026",
+    fy: "FY 2025–26",
+    label: "LAYA Foreign Contribution Report",
+    description: "Audited balance sheet of FCRA projects as at 31 March 2026",
+    url: "/financials/LAYA-FC-Financials-2025-2026.pdf",
+  },
+  {
     year: "2024-2025",
     fy: "FY 2024–25",
     label: "LAYA Foreign Contribution Report",
-    description: "Annual financial disclosure document",
-    url: "https://laya.org.in/Finance/Laya-FC-2024-2025.pdf",
+    description: "Audited balance sheet of FCRA projects as at 31 March 2025",
+    url: "/financials/LAYA-FC-Financials-2024-2025.pdf",
   },
   {
     year: "2023-2024",
@@ -521,6 +532,42 @@ export const FINANCIAL_REPORTS: FinancialReport[] = [
     label: "LAYA Foreign Contribution Report",
     description: "Annual financial disclosure document",
     url: "https://laya.org.in/Finance/Laya-FC-2019-2020.pdf",
+  },
+];
+
+/**
+ * Consolidated audited financial statements — LAYA as a whole, all sources of
+ * funds (not foreign contribution alone). Supplied by LAYA in December 2026
+ * and served from this site (public/financials/).
+ */
+export const CONSOLIDATED_FINANCIALS: FinancialReport[] = [
+  {
+    year: "2025-2026",
+    fy: "FY 2025–26",
+    label: "LAYA Consolidated Financial Statements",
+    description: "Audited consolidated balance sheet as at 31 March 2026",
+    url: "/financials/LAYA-Consolidated-Financials-2025-2026.pdf",
+  },
+  {
+    year: "2024-2025",
+    fy: "FY 2024–25",
+    label: "LAYA Consolidated Financial Statements",
+    description: "Audited consolidated balance sheet as at 31 March 2025",
+    url: "/financials/LAYA-Consolidated-Financials-2024-2025.pdf",
+  },
+  {
+    year: "2023-2024",
+    fy: "FY 2023–24",
+    label: "LAYA Consolidated Financial Statements",
+    description: "Audited consolidated balance sheet as at 31 March 2024",
+    url: "/financials/LAYA-Consolidated-Financials-2023-2024.pdf",
+  },
+  {
+    year: "2022-2023",
+    fy: "FY 2022–23",
+    label: "LAYA Consolidated Financial Statements",
+    description: "Audited consolidated balance sheet as at 31 March 2023",
+    url: "/financials/LAYA-Consolidated-Financials-2022-2023.pdf",
   },
 ];
 

@@ -68,7 +68,7 @@ export const VERIFIED_LOCATIONS: VerifiedLocation[] = [
     type: "Headquarters",
     district: "Visakhapatnam",
     state: "Andhra Pradesh",
-    address: "Plot No 110, D-No 5-175/1, Behind Bay Crown Apartment, Yendada, Visakhapatnam",
+    address: "Plot No. 110, D.No. 5-175/1, Behind Bay Crown Apartments, Yendada, Visakhapatnam",
     pincode: "530045",
     coordinates: {
       lat: 17.7788,

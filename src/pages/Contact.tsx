@@ -168,6 +168,14 @@ const Contact = () => {
                       as="span"
                       multiline={true}
                     />
+                    <br />
+                    <a
+                      href={defaultContactDetails.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View on Google Maps
+                    </a>
                   </dd>
                 </div>
 
