@@ -328,22 +328,33 @@ describe("LAYA CMS Admin Dashboard & Real-Time Content Visibility", () => {
     expect(getByText("50,000+")).toBeInTheDocument();
   });
 
+  it("does not show the Edit This Page Live button to ordinary visitors", () => {
+    localStorage.setItem("laya_admin_direct_edit", "true");
+    render(
+      <HelmetProvider>
+        <ContentProvider>
+          <MemoryRouter initialEntries={["/"]}>
+            <Index />
+          </MemoryRouter>
+        </ContentProvider>
+      </HelmetProvider>
+    );
+    expect(screen.queryByText("Edit This Page Live")).not.toBeInTheDocument();
+    localStorage.removeItem("laya_admin_direct_edit");
+  });
+
   it("provides Visual In-Page Direct Editor on live website allowing direct editing", () => {
     render(
       <HelmetProvider>
         <ContentProvider>
-          <BrowserRouter>
+          <MemoryRouter initialEntries={["/?edit=true"]}>
             <Index />
-          </BrowserRouter>
+          </MemoryRouter>
         </ContentProvider>
       </HelmetProvider>
     );
 
-    // Verify floating Edit This Page Live button is mounted
-    const editLiveBtn = screen.getByText("Edit This Page Live");
-    expect(editLiveBtn).toBeInTheDocument();
-    fireEvent.click(editLiveBtn);
-
+    // Opened from the Admin Dashboard with ?edit=true, the editor opens directly.
     // Verify top status banner & quick-edit drawer open
     expect(screen.getByText("Live In-Page Editor Active")).toBeInTheDocument();
     expect(screen.getAllByText("Homepage (Hero, Pillars & Field Voices)")[0]).toBeInTheDocument();

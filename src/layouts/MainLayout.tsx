@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { useLocation } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollToTopButton from "@/components/ScrollToTop";
@@ -11,6 +12,12 @@ interface MainLayoutProps {
 }
 
 const MainLayout = ({ children }: MainLayoutProps) => {
+  // The live visual editor is an admin tool. Public visitors never see its
+  // "Edit This Page Live" button; it mounts only when the Admin Dashboard
+  // opens a page with ?edit=true (or ?cms=true).
+  const { search } = useLocation();
+  const editRequested = /[?&](edit|cms)=true\b/.test(search);
+
   return (
     <div className="h-dvh flex flex-col relative overflow-hidden bg-[#faf9fd]">
       <SiteBackground />
@@ -21,7 +28,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
         <Footer />
       </div>
       <ScrollToTopButton />
-      <VisualLiveEditor />
+      {editRequested && <VisualLiveEditor />}
     </div>
   );
 };
