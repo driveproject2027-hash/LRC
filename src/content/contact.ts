@@ -20,7 +20,7 @@ import { mockImpactMetrics } from "@/services/api";
 export const CONTACT_DETAILS = {
   /** Office address as listed on LAYA's Google Business profile (Dec 2026). */
   address:
-    "LAYA Resource Centre, Plot No. 110, D.No. 5-175/1, Behind Bay Crown Apartments, Yendada, Visakhapatnam, Andhra Pradesh – 530045, India",
+    "LAYA, Plot No. 110, D.No. 5-175/1, Behind Bay Crown Apartments, Yendada, Visakhapatnam, Andhra Pradesh – 530045, India",
   mapUrl: "https://www.google.com/maps?cid=9361277528297093078",
   phone: "+91-0891-4805244, +91-9949731307",
   phoneHref: "tel:+919949731307",
@@ -217,7 +217,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
 
 export const FOOTER_IDENTITY = {
   name: "LAYA",
-  tagline: "Resource Centre",
+  tagline: "",
   description:
     "Working with Adivasi communities of the Eastern Ghats since 1985 — rights, livelihoods, health, learning and climate resilience.",
   /** The organisation's own explanation of its name, already on the About page. */

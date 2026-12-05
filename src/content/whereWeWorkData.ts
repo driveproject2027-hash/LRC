@@ -63,7 +63,7 @@ export interface DistrictCoverage {
 export const VERIFIED_LOCATIONS: VerifiedLocation[] = [
   {
     id: "hq-visakhapatnam",
-    name: "LAYA Resource Centre (Headquarters)",
+    name: "LAYA (Headquarters)",
     shortName: "Visakhapatnam HQ",
     type: "Headquarters",
     district: "Visakhapatnam",

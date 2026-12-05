@@ -13,14 +13,14 @@ const About = () => {
   return (
     <>
       <Helmet>
-        <title>About LAYA | Resource Center for Adivasis</title>
+        <title>About | LAYA</title>
         <meta
           name="description"
           content="Learn about LAYA's mission, vision, and 39+ years of service with Adivasi communities in the Eastern Ghats."
         />
         {/* Canonical was missing on this route — the only one of 19. */}
         <link rel="canonical" href="https://laya.org.in/about" />
-        <meta property="og:title" content="About LAYA | Resource Center for Adivasis" />
+        <meta property="og:title" content="About | LAYA" />
         <meta
           property="og:description"
           content="LAYA's mission, vision and four decades of service with Adivasi communities in the Eastern Ghats."

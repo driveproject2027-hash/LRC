@@ -69,8 +69,15 @@ const WhoWeAre = () => {
   const { content } = useWebsiteContent();
 
   const whoWeAre = content.about?.whoWeAre || defaultWhoWeAre;
-  const executiveDirectorMessage =
-    content.about?.executiveDirectorMessage || defaultExecutiveDirectorMessage;
+  // The CMS stores this message in a different shape (quote, lead, signoff),
+  // so layer only the overlapping text fields onto the code defaults. Using the
+  // CMS object directly crashed the page on `perspectiveQuote.quote`.
+  const liveDirectorMessage = content.about?.executiveDirectorMessage;
+  const executiveDirectorMessage = {
+    ...defaultExecutiveDirectorMessage,
+    heading: liveDirectorMessage?.heading || defaultExecutiveDirectorMessage.heading,
+    statement: liveDirectorMessage?.statement || defaultExecutiveDirectorMessage.statement,
+  };
   const futureVision = content.about?.futureVision || defaultFutureVision;
   const journeyPhases = content.about?.journeyPhases || defaultJourneyPhases;
 
