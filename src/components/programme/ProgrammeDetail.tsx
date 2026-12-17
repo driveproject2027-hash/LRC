@@ -305,7 +305,7 @@ export const ProgrammeDetail = ({ programme }: ProgrammeDetailProps) => {
                         onClick={() => setSelectedSubThemeId("all")}
                         className={`px-3.5 py-1.5 max-md:py-2 max-md:shrink-0 max-md:whitespace-nowrap max-md:snap-start text-xs font-semibold tracking-wide transition-colors ${
                           selectedSubThemeId === "all"
-                            ? "bg-[#1e3a5f] text-white shadow-xs"
+                            ? "bg-[#1e3a5f] text-[#ffffff] shadow-xs"
                             : "bg-white text-neutral-700 hover:bg-neutral-100 border border-[#e7e4e9]"
                         }`}
                       >
@@ -320,7 +320,7 @@ export const ProgrammeDetail = ({ programme }: ProgrammeDetailProps) => {
                           onClick={() => setSelectedSubThemeId(st.id)}
                           className={`px-3.5 py-1.5 max-md:py-2 max-md:shrink-0 max-md:whitespace-nowrap max-md:snap-start text-xs font-semibold tracking-wide transition-colors ${
                             selectedSubThemeId === st.id
-                              ? "bg-[#7664B5] text-white shadow-xs"
+                              ? "bg-[#7664B5] text-[#ffffff] shadow-xs"
                               : "bg-white text-neutral-700 hover:bg-neutral-100 border border-[#e7e4e9]"
                           }`}
                         >
