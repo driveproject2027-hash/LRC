@@ -818,6 +818,8 @@ export function getLiveContent(): WebsiteContentState {
         merged.about.governance.members = defaults.about.governance.members.map(
           (m) => ({ ...m }),
         );
+        // General Body is 13 members per Annual Report 2025–2026 (was 16).
+        merged.about.governance.description = defaults.about.governance.description;
       }
       merged.version = 7;
       try {

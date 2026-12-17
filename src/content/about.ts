@@ -254,11 +254,10 @@ export const wayWeWork = {
     {
       heading: "Management",
       paragraph:
-        "The management comprises the Executive Director, who takes overall direction and is responsible for resource generation for the organization. The Executive Director is assisted by an Associate Director, who, besides taking responsibility for project-direction-related tasks, also takes specific responsibility for Finance and Administration. The Directors are supported by a Program Policy Team comprising the unit facilitators and personnel in senior management roles.",
+        "The Board of Management advises the Secretariat through the Executive Director, who takes overall direction and is responsible for resource generation for the organization. A team of unit facilitators, constituting the Project Policy Team, assists the Executive Director.",
       bullets: [
         "Executive Director: Overall direction and resource generation",
-        "Associate Director: Project direction, Finance and Administration",
-        "Program Policy Team: Unit facilitators and senior management personnel",
+        "Project Policy Team: Unit facilitators assisting the Executive Director",
         "Unit approach: Decentralized systems for effective functioning",
         "Field collaboration: Adivasi representatives and community-based organisations (CBOs)",
         "Small core personnel with wider outreach through CBO and NGO networks",
@@ -377,12 +376,16 @@ export const whereWeWork = {
 
 /**
  * Annual Program Expenditure (2025–2026)
- * Sourced directly from LAYA Annual Report 2025–2026.
+ * Total: "Expenditure on Objects of Organization – Program Expenses",
+ * ₹5,85,32,434.86, from the audited Income & Expenditure account for the
+ * year ended 31 March 2026 (LAYA Annual Report 2025–2026, p. 54).
+ * The pillar percentages below are NOT in the final annual report; confirm
+ * them with LAYA's finance team.
  */
 export const programExpenditure = {
   title: "Program Expenditure (2025–2026)",
   subtitle: "Strategic resource allocation across the 3 Core Pillars",
-  totalExpenditure: "~ 3.4 CRORES",
+  totalExpenditure: "₹5.85 crore",
   reportingPeriod: "Financial Year 2025–2026",
   source: "LAYA Annual Report 2025–2026",
   pillars: [
@@ -656,25 +659,19 @@ export const governance = {
   title: "Governance",
   subtitle: "General Body and Board of Management",
   description:
-    "LAYA is governed by a General Body comprising 16 General Body Members from academic and development practice and a Board of Management (BoM) comprising 7 elected members. The BoM meets four times a year and the General Body of LAYA meets once a year.",
+    "LAYA is governed by a General Body comprising 13 General Body Members from academic and development practice and a Board of Management (BoM) comprising 7 elected members. The BoM meets four times a year and the General Body of LAYA meets once a year.",
   governanceProcesses: [
     "The BoM meeting is preceded as a general practice by a one-day substantive workshop comprising the members of the BoM as well as senior management and coordinators of LAYA.",
     "One of the meetings of the BoM, in a year, includes field exposure and critical reflection on programme activities.",
   ],
   /**
-   * ⚠  SOURCE INCONSISTENCY — DO NOT SILENTLY RECONCILE
-   *
-   * `description` above states the General Body comprises **16** members. The
-   * current member list supplied by LAYA ("Info for website – Governance",
-   * December 2026) names **13**. The page header reports the organisation's
-   * stated figure and the roster shows a note while the two differ.
-   *
-   * ACTION: confirm with LAYA whether the General Body currently has 16 members.
+   * General Body size: 13, per LAYA Annual Report 2025–2026 (Section IV.A,
+   * "a General Body of 13 members"), matching the 13 names listed below.
+   * The site previously said 16.
    */
-
   /** Stated composition, per the source description. */
   statedComposition: {
-    generalBodyCount: 16,
+    generalBodyCount: 13,
     boardOfManagementCount: 7,
   },
 
