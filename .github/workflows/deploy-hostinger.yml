@@ -58,7 +58,12 @@ jobs:
             mkdir publish && git -C publish init -q -b hostinger-deploy
             git -C publish remote add origin "$REMOTE"
           fi
-          rsync -a --delete --exclude .git dist/ publish/
+          # Replace everything except assets/: old content-hashed files stay, so
+          # a browser still running the previous build can finish loading its
+          # page chunks and images instead of getting 404s after a deploy.
+          rsync -a --delete --exclude .git --exclude assets/ dist/ publish/
+          mkdir -p publish/assets
+          rsync -a dist/assets/ publish/assets/
           cd publish
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
