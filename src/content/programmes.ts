@@ -378,7 +378,7 @@ export const PROGRAMMES: Programme[] = [
         "Legal Sensitisation & Paralegal Training",
         "Socio-Economic Entitlement Facilitation",
         "Constitutional Values Fellowship",
-        "Policy & Advocacy on Provisions of the Panchayats Extension to Scheduled Areas (PESA), Forest Rights Act (FRA) & Land Transfer Rights (LTR)",
+        "Policy & Advocacy on Provisions of the Panchayats Extension to Scheduled Areas (PESA), Forest Rights Act (FRA) & Land Transfer Regulation (LTR)",
       ],
       fieldQuote: {
         quote:
@@ -420,7 +420,7 @@ export const PROGRAMMES: Programme[] = [
         {
           value: "6 / 186",
           label: "Legal education & training programs",
-          sublabel: "186 participants including 87 women paralegals",
+          sublabel: "186 participants (87 women), incl. 16 paralegal trainees",
         },
         {
           value: "Policy",
@@ -678,8 +678,8 @@ export const PROGRAMMES: Programme[] = [
         },
         {
           value: "17,313",
-          label: "Special health camps",
-          sublabel: "Patients examined across community health camps",
+          label: "People treated overall",
+          sublabel: "Practitioners, special AYUSH camps (465) & Vanantharam Health Centre",
         },
         {
           value: "26",
@@ -687,19 +687,19 @@ export const PROGRAMMES: Programme[] = [
           sublabel: "Standardized herbal formulations prepared at Vanantharam",
         },
         {
-          value: "200+ / 24",
+          value: "200+ / 22",
           label: "Medicinal plants in gardens",
-          sublabel: "Over 200 species conserved across 24 herbal gardens",
+          sublabel: "Over 200 species in 2 Mother Herbal Gardens, plus 22 community medicinal gardens",
         },
         {
-          value: "75 THPs",
+          value: "65 THPs",
           label: "Network members strengthened",
-          sublabel: "6 meetings of THPs and Community Ayurvedic Practitioners",
+          sublabel: "At the THP General Body meeting (5 women); 6 cluster-level THP meetings",
         },
         {
           value: "2,262",
           label: "Boiled drinking water adopters",
-          sublabel: "Out of 5,258 surveyed households in disease prevention campaign",
+          sublabel: "Out of 5,268 surveyed households in disease prevention campaign",
         },
         {
           value: "276",
@@ -962,8 +962,8 @@ export const PROGRAMMES: Programme[] = [
         },
         {
           value: "175",
-          label: "Households with gravity irrigation",
-          sublabel: "Water from new gravity irrigation system and renovated checkdams",
+          label: "Households with water access",
+          sublabel: "86 irrigated by renovated check dams (110.5 acres); 89 with solar/gravity drinking water",
         },
         {
           value: "32 Sites",
@@ -972,8 +972,8 @@ export const PROGRAMMES: Programme[] = [
         },
         {
           value: "1,081",
-          label: "Farmers in community meetings",
-          sublabel: "Participatory decision-making and natural farming planning sessions",
+          label: "Farmers in village-level trainings",
+          sublabel: "76 trainings across 61 villages on crop management and natural pest control",
         },
         {
           value: "52",
@@ -1233,12 +1233,12 @@ export const PROGRAMMES: Programme[] = [
         {
           value: "24 / 3,603",
           label: "Special events outreach",
-          sublabel: "24 events (Women's, Children's & Indigenous Day) with 3,603 participants (60% women)",
+          sublabel: "20 events (Indigenous Peoples' Day, Women's Day & Adivasi culture meetings) with 3,603 participants (60% women)",
         },
         {
           value: "431",
           label: "Skill-building participants",
-          sublabel: "Electric, plumbing, computers, tailoring, bike mechanic, pickle making (65% women)",
+          sublabel: "Electrical, plumbing, tailoring, pickle making, street theatre, Kolatam, literacy & life skills (65% women)",
         },
         {
           value: "1,244",
@@ -1263,7 +1263,7 @@ export const PROGRAMMES: Programme[] = [
         {
           value: "16 Teams",
           label: "Volleyball sports competition",
-          sublabel: "Youth outreach through regional volleyball tournaments",
+          sublabel: "Youth outreach through a volleyball competition at Titukupai (16 teams)",
         },
       ],
     },
@@ -1517,9 +1517,9 @@ export const PROGRAMMES: Programme[] = [
       },
       metrics: [
         {
-          value: "22,714+",
+          value: "26,700+",
           label: "Clean cookstoves monitored",
-          sublabel: "Gold Standard Paderu (4,600), Surakshana (9,114) & PRAGATHI (9,000)",
+          sublabel: "Gold Standard Paderu (4,600), Surakshana (9,114) & PRAGATHI (~13,000)",
         },
         {
           value: "4,000",
@@ -1539,7 +1539,7 @@ export const PROGRAMMES: Programme[] = [
         {
           value: "8–10°C",
           label: "Roof surface heat reduction",
-          sublabel: "Observed in cool roofing pilot across 15 heat-stressed tribal households",
+          sublabel: "Observed in cool roofing pilot across 15 fisher households",
         },
         {
           value: "50 / 25",
@@ -1571,7 +1571,7 @@ export const PROGRAMMES: Programme[] = [
             "10 Natural Farming Package of Practices consolidated across 2,872 tribal farm households",
             "Seed Centres & Home Seed Banks conserving native climate-resilient pulses, tubers, and millets",
             "Skills and Entrepreneurship Development (52 farmers benefitted in business and digital skills)",
-            "Water Security Strengthening: gravity irrigation & renovated checkdams serving 175 households; 32 water body feasibility sites identified",
+            "Water Security Strengthening: renovated check dams irrigating 86 households and solar/gravity drinking water for 89 households; 32 water body feasibility sites identified",
             "Poultry, Aquaculture & Horticulture: millet yield optimization, turmeric and ginger cultivation, homesteads, bio-farm model plots, nutri-kitchen gardens across 15,551 households",
           ],
           fieldQuote: {
@@ -1599,7 +1599,7 @@ export const PROGRAMMES: Programme[] = [
             {
               value: "175 HH / 32 Sites",
               label: "Gravity water & feasibility",
-              sublabel: "Water from new gravity irrigation & 32 water body feasibility sites",
+              sublabel: "86 HH irrigated, 89 HH drinking water & 32 water body feasibility sites",
             },
           ],
         },
@@ -1612,12 +1612,12 @@ export const PROGRAMMES: Programme[] = [
           description:
             "Strengthening traditional healthcare and herbal medicine systems, conserving over 200 medicinal flora species in 24 gardens, preparing 26 standardized herbal medicine types, and ensuring safe drinking water by mobilizing 2,262 households to adopt boiled water practices.",
           keyInitiatives: [
-            "Traditional Health Practitioner Training & Network Strengthening (6 regional meetings; 75 THPs and Community Ayurvedic Practitioners)",
+            "Traditional Health Practitioner Training & Network Strengthening (6 cluster-level meetings; 65 THPs at the General Body meeting; 95 THPs/CAPs monitored)",
             "Community Ayurvedic Practitioners Training & Orientation for 276 youth",
-            "Herbal/Ayurvedic Healthcare Provision in Adivasi Communities (16,848 patients monitored, 47% women; 17,313 reached in special health camps)",
+            "Herbal/Ayurvedic Healthcare Provision in Adivasi Communities (16,848 patients monitored, 47% women; 465 treated in special AYUSH camps; 17,313 treated overall)",
             "Medicine Types Prepared: 26 standardized herbal formulations prepared in-house by Vanantharam",
-            "Medicinal Plants Conservation: over 200 species conserved across 24 herbal conservation gardens",
-            "Safe Drinking Water: 2,262 of 5,258 households adopted daily boiled drinking water",
+            "Medicinal Plants Conservation: over 200 species in 2 Mother Herbal Gardens, plus 22 community medicinal gardens",
+            "Safe Drinking Water: 2,262 of 5,268 households adopted daily boiled drinking water",
           ],
           fieldQuote: {
             quote:
@@ -1634,17 +1634,17 @@ export const PROGRAMMES: Programme[] = [
             {
               value: "200+ Species",
               label: "Medicinal plants conserved",
-              sublabel: "Across 24 herbal conservation and demonstration gardens",
+              sublabel: "In 2 Mother Herbal Gardens, plus 22 community medicinal gardens",
             },
             {
-              value: "34,161",
-              label: "Total patient consultations",
-              sublabel: "16,848 monitored clinic visits (47% women) + 17,313 health camp beneficiaries",
+              value: "17,313",
+              label: "People treated",
+              sublabel: "16,848 by practitioners (47% women) + 465 in special health camps",
             },
             {
               value: "2,262 HH",
               label: "Boiled drinking water adopted",
-              sublabel: "2,262 of 5,258 households adopting safe boiled drinking water",
+              sublabel: "2,262 of 5,268 households adopting safe boiled drinking water",
             },
           ],
         },
@@ -1655,9 +1655,9 @@ export const PROGRAMMES: Programme[] = [
           shortTitle: "Climate-Friendly Tech & Coast",
           subtitle: "Community-Based Carbon Projects, Cookstoves, Safe Drinking Water & Coastal Mariculture",
           description:
-            "Operating verified carbon projects across 22,714+ improved cookstoves, constructing 4,000 new stoves, deploying 530 ceramic water filters and gravity water systems, testing 8–10°C cool roofing paint, and pioneering open-sea seaweed and mussel mariculture.",
+            "Operating verified carbon projects across 26,700+ improved cookstoves, constructing 4,000 new stoves, deploying 530 ceramic water filters and gravity water systems, testing 8–10°C cool roofing paint, and pioneering open-sea seaweed and mussel mariculture.",
           keyInitiatives: [
-            "Community-based Carbon Projects: LAYA Paderu Gold Standard (4,600), Surakshana Gold Standard (9,114), and PRAGATHI (9,000) — monitored 22,714+ stoves",
+            "Community-based Carbon Projects: LAYA Paderu Gold Standard (4,600), Surakshana Gold Standard (9,114), and PRAGATHI (~13,000) — monitored 26,700+ stoves",
             "Cookstoves: 4,000 new improved cookstoves constructed under LAYA PRAGATHI project; design improvements ongoing",
             "Demonstrative Aquaponic and hydroponic units for decentralized nutrition",
             "Safe Drinking Water Technology: 530 ceramic water filters made and distributed",
@@ -1674,9 +1674,9 @@ export const PROGRAMMES: Programme[] = [
           },
           metrics: [
             {
-              value: "22,714+",
+              value: "26,700+",
               label: "Clean cookstoves monitored",
-              sublabel: "Gold Standard Paderu (4,600), Surakshana (9,114) & PRAGATHI (9,000)",
+              sublabel: "Gold Standard Paderu (4,600), Surakshana (9,114) & PRAGATHI (~13,000)",
             },
             {
               value: "4,000",
@@ -1686,7 +1686,7 @@ export const PROGRAMMES: Programme[] = [
             {
               value: "8–10°C",
               label: "Roof temperature reduction",
-              sublabel: "Observed in cool roofing paint pilot across 15 heat-stressed houses",
+              sublabel: "Observed in cool roofing paint pilot across 15 fisher households",
             },
             {
               value: "530 / 270",
@@ -1710,7 +1710,7 @@ export const PROGRAMMES: Programme[] = [
             "Student Volunteers Field Data Collection for city climate and drainage vulnerability mapping",
             "Remote Sensing Thermal & Spatial Data to identify urban heat islands and water stagnation clusters",
             "Focus Group Discussions (FGDs) with local self-help, youth groups, government officials & municipal stakeholders",
-            "Organised a Summer Camp for high-schoolers to bridge urban and Adivasi worlds",
+            "Organised a Summer Camp (May 26–28, Paderu) for children from Vizag and Paderu to bridge urban and Adivasi worlds",
           ],
           fieldQuote: {
             quote:
@@ -1732,12 +1732,12 @@ export const PROGRAMMES: Programme[] = [
             {
               value: "FGDs",
               label: "Focus group discussions",
-              sublabel: "Conducted with self-help groups, youth, sanitation workers & officials",
+              sublabel: "SHG workshop, 627 citizen surveys & 40 resident/official interviews",
             },
             {
               value: "Summer Camp",
               label: "Bridging urban & Adivasi youth",
-              sublabel: "Experiential immersion program connecting high-schoolers with tribal conservation",
+              sublabel: "3 children from Vizag and 5 from Paderu: medicine making and a gravity water system visit",
             },
           ],
         },
@@ -1752,8 +1752,8 @@ export const PROGRAMMES: Programme[] = [
           keyInitiatives: [
             "Regional Enhancement for Climate Adaptation and Partnership (RECAP): inaugural engagement in Manipur for 18 leaders and practitioners across Northeast India",
             "Participatory Risk Assessments for Climate and Disaster Resilience, shifting from activity-based tasks to strategic Theory of Change pathways",
-            "Urban Transformation Platform (UTP): Project Fund Administrator, contributing to monthly online partner convenings",
-            "Fundraising Support from India DONATES: crowdsourced funds for ceramic pot drinking water filters",
+            "Urban Transformation Platform (UTP): Project Fund Administrator, contributing to annual UTP dialogues and thematic convenings",
+            "Fundraising Support from India Donates: concept notes shared with donors and CSR partners; 30+ ceramic pot filters distributed",
             "Advocating for community-led climate adaptation, resilient urban infrastructure, and grassroots carbon justice",
           ],
           fieldQuote: {
@@ -1766,7 +1766,7 @@ export const PROGRAMMES: Programme[] = [
             {
               value: "18 Leaders",
               label: "RECAP Northeast India delegates",
-              sublabel: "Climate practitioners from 6 Northeast states trained in Manipur",
+              sublabel: "Climate practitioners from Manipur, Nagaland & Assam, convened in Manipur",
             },
             {
               value: "UTP Admin",
@@ -1873,7 +1873,7 @@ export const PROGRAMMES: Programme[] = [
         body: "Partnering with Andhra University, municipal colleges, and community fellows in Visakhapatnam and Yeleswaram to map heat islands, mitigate waterlogging, and institutionalize community-led adaptation.",
         bullets: [
           "Satellite remote sensing identifying urban heat islands and water stagnation clusters",
-          "Participatory focus group discussions across 40+ municipal wards with informal workers and slum residents",
+          "627 citizen surveys across Visakhapatnam and 40 interviews with Old Town residents and officials",
           "Intergenerational youth climate camps connecting urban high schoolers with indigenous ecological stewards",
         ],
         image: imgWa122915,
@@ -1886,7 +1886,7 @@ export const PROGRAMMES: Programme[] = [
         title: "Regional Enhancement for Climate Adaptation & Partnerships (RECAP)",
         body: "Translating three decades of Eastern Ghats community adaptation into a national cross-learning bridge, training grassroots leaders across Northeast India and administering the national Urban Transformation Platform (UTP) fund.",
         bullets: [
-          "18 grassroots leaders from 6 Northeast states trained in participatory disaster resilience in Manipur",
+          "18 grassroots leaders from Manipur, Nagaland & Assam trained in participatory disaster resilience in Manipur",
           "Serving as Project Fund Administrator for the national Urban Transformation Platform (UTP)",
           "Advancing grassroots carbon justice and loss-and-damage accountability through CANSA and national networks",
         ],
@@ -1997,7 +1997,7 @@ export const PROGRAMMES: Programme[] = [
     title: "Climate-Friendly Technologies and Coastal Ecosystems",
     shortTitle: "Climate-Friendly Tech & Coast",
     summary:
-      "Operating verified carbon projects across 22,714+ improved cookstoves, constructing 4,000 new stoves, deploying 530 ceramic water filters and gravity water systems, testing 8–10°C cool roofing paint, and pioneering open-sea seaweed and mussel mariculture.",
+      "Operating verified carbon projects across 26,700+ improved cookstoves, constructing 4,000 new stoves, deploying 530 ceramic water filters and gravity water systems, testing 8–10°C cool roofing paint, and pioneering open-sea seaweed and mussel mariculture.",
     issue:
       "Indoor air pollution from traditional biomass hearths, severe waterborne pathogens in remote off-grid tribal hamlets, extreme seasonal heat stress, and dwindling marine fishery stocks along vulnerable coastal belts.",
     context:
@@ -2007,7 +2007,7 @@ export const PROGRAMMES: Programme[] = [
     imageAlt: "Energy efficient wood stove in an Adivasi household · LAYA Energy Programme",
     imageCaption:
       "Community energy efficient wood stove installation in an Adivasi household · Field documentation",
-    metric: { label: "Clean Stoves Monitored", value: "22,714+" },
+    metric: { label: "Clean Stoves Monitored", value: "26,700+" },
 
     heroEyebrow: "Our Work · Climate Crisis & Sustainable Development · Division 03",
     heroHeading: "Climate-Friendly Technologies & Coastal Ecosystems",
@@ -2019,9 +2019,9 @@ export const PROGRAMMES: Programme[] = [
       "Verified records from the Gold Standard carbon portfolio, drinking water technology distribution, cool roofing thermal trials, and integrated multi-trophic aquaculture pilots.",
     stats: [
       {
-        value: "22,714+",
+        value: "26,700+",
         label: "Clean Cookstoves",
-        desc: "Gold Standard Paderu (4,600), Surakshana (9,114) & PRAGATHI (9,000)",
+        desc: "Gold Standard Paderu (4,600), Surakshana (9,114) & PRAGATHI (~13,000)",
       },
       {
         value: "4,000",
@@ -2054,7 +2054,7 @@ export const PROGRAMMES: Programme[] = [
       reportingYear: "2025–2026",
       themeTitle: "Climate-Friendly Technologies and Coastal Ecosystems",
       keyInitiatives: [
-        "Community-based Carbon Projects: LAYA Paderu Gold Standard (4,600), Surakshana Gold Standard (9,114), and PRAGATHI (9,000) — monitored 22,714+ stoves",
+        "Community-based Carbon Projects: LAYA Paderu Gold Standard (4,600), Surakshana Gold Standard (9,114), and PRAGATHI (~13,000) — monitored 26,700+ stoves",
         "Cookstoves: 4,000 new improved cookstoves constructed under LAYA PRAGATHI project; design improvements ongoing",
         "Demonstrative Aquaponic and hydroponic units for decentralized nutrition",
         "Safe Drinking Water Technology: 530 ceramic water filters made and distributed",
@@ -2071,9 +2071,9 @@ export const PROGRAMMES: Programme[] = [
       },
       metrics: [
         {
-          value: "22,714+",
+          value: "26,700+",
           label: "Clean cookstoves monitored",
-          sublabel: "Gold Standard Paderu (4,600), Surakshana (9,114) & PRAGATHI (9,000)",
+          sublabel: "Gold Standard Paderu (4,600), Surakshana (9,114) & PRAGATHI (~13,000)",
         },
         {
           value: "4,000",
@@ -2083,7 +2083,7 @@ export const PROGRAMMES: Programme[] = [
         {
           value: "8–10°C",
           label: "Roof temperature reduction",
-          sublabel: "Observed in cool roofing paint pilot across 15 heat-stressed houses",
+          sublabel: "Observed in cool roofing paint pilot across 15 fisher households",
         },
         {
           value: "530 / 270",
@@ -2100,7 +2100,7 @@ export const PROGRAMMES: Programme[] = [
       {
         num: "01",
         title: "Community-Based Carbon & Clean Cookstoves",
-        desc: "Monitoring 22,714+ fuel-efficient cookstoves across Paderu, Surakshana, and PRAGATHI under Gold Standard VER certification, reducing fuelwood consumption by half and eliminating hazardous smoke.",
+        desc: "Monitoring 26,700+ fuel-efficient cookstoves across Paderu, Surakshana, and PRAGATHI under Gold Standard VER certification, reducing fuelwood consumption by half and eliminating hazardous smoke.",
       },
       {
         num: "02",
@@ -2110,7 +2110,7 @@ export const PROGRAMMES: Programme[] = [
       {
         num: "03",
         title: "Cool Roofing Thermal Adaptation",
-        desc: "Applying solar-reflective cool roofing coatings across heat-stressed households, reducing indoor and roof surface temperatures by 8–10°C during peak summer months.",
+        desc: "Applying solar-reflective cool roofing coatings across 15 fisher households, reducing roof surface temperature by 8–10°C and indoor temperature by about 2°C.",
       },
       {
         num: "04",
@@ -2131,10 +2131,10 @@ export const PROGRAMMES: Programme[] = [
       {
         tag: "Household Energy & Carbon Mitigation",
         title: "Improved Cookstove Construction & Carbon Crediting",
-        body: "Constructing and monitoring over 22,714 clean cookstoves across Paderu and surrounding agency valleys, cutting firewood consumption, lowering indoor air particulate matter, and generating Gold Standard certified voluntary emission reductions.",
+        body: "Constructing and monitoring over 26,700 clean cookstoves across Paderu and surrounding agency valleys, cutting firewood consumption, lowering indoor air particulate matter, and generating Gold Standard certified voluntary emission reductions.",
         bullets: [
           "4,000 new improved cookstoves built under LAYA PRAGATHI project in 2025–2026",
-          "Comprehensive digital and field monitoring across 22,714+ total installations",
+          "Comprehensive digital and field monitoring across 26,700+ total installations",
           "Trained women masons and village energy committees in routine maintenance",
         ],
         image: gallery22,
@@ -2171,10 +2171,10 @@ export const PROGRAMMES: Programme[] = [
       {
         tag: "Thermal Adaptation",
         title: "Cool Roofing Coatings in Heat-Stressed Settlements",
-        body: "Coating 15 tribal residences with high-albedo solar reflective cool roof paint, generating documented 8–10°C reductions in roof surface temperatures and shielding families from extreme heat waves.",
+        body: "Coating the roofs of 15 fisher households with high-albedo solar reflective cool roof paint, generating documented 8–10°C reductions in roof surface temperatures and shielding families from extreme heat waves.",
         bullets: [
-          "8–10°C reduction in roof surface temperatures measured through infrared thermometers",
-          "Substantially improved indoor livability and night-time heat relief during hot seasons",
+          "8–10°C reduction in roof surface temperature",
+          "About 2°C reduction in indoor temperature",
           "Evaluating scaling potential across agency valley settlements prone to severe insolation",
         ],
         image: imgWa122915,
@@ -2241,14 +2241,14 @@ export const PROGRAMMES: Programme[] = [
       {
         heading: "Technological & Marine Innovation",
         paragraph:
-          "From fuel-efficient cookstoves across 22,714+ households to open-sea mariculture pilots along the Bay of Bengal, LAYA demonstrates that climate-friendly technologies succeed best when community-owned and ecologically attuned.",
+          "From fuel-efficient cookstoves across 26,700+ households to open-sea mariculture pilots along the Bay of Bengal, LAYA demonstrates that climate-friendly technologies succeed best when community-owned and ecologically attuned.",
         image: gallery22,
         imageAlt: "Clean cookstove installation",
         imageCaption: "Decentralized energy and clean technology deployment · LAYA field documentation",
       },
     ],
     outcomes: [
-      "Over 22,714 fuel-efficient cookstoves monitored under verified carbon standards.",
+      "Over 26,700 fuel-efficient cookstoves monitored under verified carbon standards.",
       "Gravity drinking water systems serving 270 households with zero carbon emissions.",
       "530 ceramic pot filters deployed for microbiological drinking water safety.",
       "Coastal open-sea seaweed and mussel raft aquaculture piloted with ICAR-CMFRI.",
@@ -2308,7 +2308,7 @@ export const PROGRAMMES: Programme[] = [
       {
         value: "FGDs",
         label: "Stakeholder Dialogues",
-        desc: "Focus group discussions with self-help groups, sanitation workers & officials",
+        desc: "SHG workshop, 627 citizen surveys & 40 resident/official interviews",
       },
       {
         value: "Summer Camp",
@@ -2327,7 +2327,7 @@ export const PROGRAMMES: Programme[] = [
         "Student Volunteers Field Data Collection for city climate and drainage vulnerability mapping",
         "Remote Sensing Thermal & Spatial Data to identify urban heat islands and water stagnation clusters",
         "Focus Group Discussions (FGDs) with local self-help, youth groups, government officials & municipal stakeholders",
-        "Organised a Summer Camp for high-schoolers to bridge urban and Adivasi worlds",
+        "Organised a Summer Camp (May 26–28, Paderu) for children from Vizag and Paderu to bridge urban and Adivasi worlds",
       ],
       fieldQuote: {
         quote:
@@ -2349,12 +2349,12 @@ export const PROGRAMMES: Programme[] = [
         {
           value: "FGDs",
           label: "Focus group discussions",
-          sublabel: "Conducted with self-help groups, youth, sanitation workers & officials",
+          sublabel: "SHG workshop, 627 citizen surveys & 40 resident/official interviews",
         },
         {
           value: "Summer Camp",
           label: "Bridging urban & Adivasi youth",
-          sublabel: "Experiential immersion program connecting high-schoolers with tribal conservation",
+          sublabel: "3 children from Vizag and 5 from Paderu: medicine making and a gravity water system visit",
         },
       ],
     },
@@ -2381,7 +2381,7 @@ export const PROGRAMMES: Programme[] = [
       {
         num: "04",
         title: "Urban–Tribal Youth Summer Camps",
-        desc: "Organizing experiential immersion camps for urban high-schoolers in Adivasi forest settlements, nurturing ecological empathy and cross-cultural solidarity.",
+        desc: "Organizing summer camps that bring children from Visakhapatnam and Paderu together in Adivasi settlements, nurturing ecological empathy and cross-cultural solidarity.",
       },
     ],
     approachVisual: {
@@ -2423,7 +2423,7 @@ export const PROGRAMMES: Programme[] = [
       {
         tag: "Stakeholder Dialogue",
         title: "Focus Group Discussions with Self-Help Groups & Workers",
-        body: "Convening multi-stakeholder consultations with women's self-help groups (SHGs), youth associations, sanitation workers, and municipal engineers to validate survey data and formulate consensus action points.",
+        body: "Convening multi-stakeholder consultations with women's self-help groups (SHGs), students, residents and government officials to validate survey data and formulate consensus action points.",
         bullets: [
           "Special focus on women's domestic burdens exacerbated by water scarcity and heat waves",
           "Sanitation workers' occupational safety and extreme heat exposure documented",
@@ -2540,12 +2540,12 @@ export const PROGRAMMES: Programme[] = [
 
     overviewHeading: "Partnership Scope & Coalition Reach",
     overviewIntro:
-      "Verified records from regional climate adaptation coalitions, national urban transformation consortia, and grassroots crowdsourced clean water campaigns.",
+      "Verified records from regional climate adaptation coalitions, national urban transformation consortia, and fundraising support for clean water through India Donates.",
     stats: [
       {
         value: "18 Leaders",
         label: "RECAP Manipur",
-        desc: "Climate practitioners from 6 Northeast states trained in participatory resilience",
+        desc: "Climate practitioners from Manipur, Nagaland & Assam trained in participatory resilience",
       },
       {
         value: "UTP Admin",
@@ -2580,8 +2580,8 @@ export const PROGRAMMES: Programme[] = [
       keyInitiatives: [
         "Regional Enhancement for Climate Adaptation and Partnership (RECAP): inaugural engagement in Manipur for 18 leaders and practitioners across Northeast India",
         "Participatory Risk Assessments for Climate and Disaster Resilience, shifting from activity-based tasks to strategic Theory of Change pathways",
-        "Urban Transformation Platform (UTP): Project Fund Administrator, contributing to monthly online partner convenings",
-        "Fundraising Support from India DONATES: crowdsourced funds for ceramic pot drinking water filters",
+        "Urban Transformation Platform (UTP): Project Fund Administrator, contributing to annual UTP dialogues and thematic convenings",
+        "Fundraising Support from India Donates: concept notes shared with donors and CSR partners; 30+ ceramic pot filters distributed",
         "Advocating for community-led climate adaptation, resilient urban infrastructure, and grassroots carbon justice",
       ],
       fieldQuote: {
@@ -2594,7 +2594,7 @@ export const PROGRAMMES: Programme[] = [
         {
           value: "18 Leaders",
           label: "RECAP Northeast India delegates",
-          sublabel: "Climate practitioners from 6 Northeast states trained in Manipur",
+          sublabel: "Climate practitioners from Manipur, Nagaland & Assam, convened in Manipur",
         },
         {
           value: "UTP Admin",
@@ -2665,7 +2665,7 @@ export const PROGRAMMES: Programme[] = [
       {
         tag: "National Platform Governance",
         title: "Urban Transformation Platform (UTP) Administration",
-        body: "Acting as Project Fund Administrator for the national Urban Transformation Platform, managing financial accountability, compliance, and monthly online strategy convenings.",
+        body: "Acting as Project Fund Administrator for the national Urban Transformation Platform, managing financial accountability, compliance, and annual UTP dialogues and thematic convenings.",
         bullets: [
           "Fiduciary oversight ensuring compliance with statutory and donor standards",
           "Monthly virtual convenings coordinating urban resilience strategies across cities",
@@ -2747,7 +2747,7 @@ export const PROGRAMMES: Programme[] = [
       },
     ],
     outcomes: [
-      "18 climate practitioners across 6 Northeast states trained in participatory adaptation.",
+      "18 climate practitioners across Manipur, Nagaland & Assam trained in participatory adaptation.",
       "Project Fund Administrator for the national Urban Transformation Platform (UTP).",
       "Crowdsourced safe ceramic pot water filters through India DONATES.",
       "Multi-state policy engagement spanning Andhra Pradesh, Manipur, and national networks.",

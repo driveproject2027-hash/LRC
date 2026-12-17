@@ -178,7 +178,7 @@ const Programs = () => {
                                   Climate-Friendly Technologies and Coastal Ecosystems
                                 </h4>
                                 <p className="text-[11px] text-neutral-600 mt-0.5 leading-snug">
-                                  22,714+ clean cookstoves, ceramic pot filters, cool roofing &amp; IMTA seaweed/mussel farming.
+                                  26,700+ clean cookstoves, ceramic pot filters, cool roofing &amp; IMTA seaweed/mussel farming.
                                 </p>
                               </div>
                               <span className="text-[10px] font-semibold text-[#7664B5] mt-2 block">

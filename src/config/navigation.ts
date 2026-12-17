@@ -156,7 +156,7 @@ export const PRIMARY_NAV: NavItem[] = [
             label: "Climate-Friendly Technologies and Coastal Ecosystems",
             path: ROUTES.ourWorkClimateTechCoastal,
             tag: "Division 03",
-            description: "22,714+ clean cookstoves, ceramic water filters, cool roofing & IMTA seaweed",
+            description: "26,700+ clean cookstoves, ceramic water filters, cool roofing & IMTA seaweed",
           },
           {
             label: "Urban and Peri-Urban Ecosystems",
