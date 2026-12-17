@@ -3,8 +3,8 @@
 # khaki-louse-426943.hostingersite.com watches that branch and copies it
 # into public_html, so a merge to main goes live in a few minutes.
 #
-# Do not commit to `hostinger-deploy` by hand: this workflow replaces it
-# with each build.
+# Do not commit to `hostinger-deploy` by hand: this workflow adds one commit
+# per build on top of it.
 name: Deploy to Hostinger
 
 on:
@@ -39,14 +39,28 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Publish as a normal fast-forward commit on top of the branch (never a
+      # force-push of a fresh orphan commit): Hostinger's GitHub
+      # auto-deployment did not react to the force-pushed builds.
       - name: Publish dist/ to hostinger-deploy branch
         env:
           SOURCE_SHA: ${{ github.sha }}
+          REMOTE: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
         run: |
-          cd dist
-          git init -q -b hostinger-deploy
+          if git ls-remote --exit-code --heads "$REMOTE" hostinger-deploy >/dev/null; then
+            git clone -q --depth 1 --branch hostinger-deploy "$REMOTE" publish
+          else
+            mkdir publish && git -C publish init -q -b hostinger-deploy
+            git -C publish remote add origin "$REMOTE"
+          fi
+          rsync -a --delete --exclude .git dist/ publish/
+          cd publish
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
+          if git diff --cached --quiet; then
+            echo "Build output unchanged; nothing to publish."
+            exit 0
+          fi
           git commit -q -m "Build of main ${SOURCE_SHA}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" hostinger-deploy
+          git push origin hostinger-deploy
