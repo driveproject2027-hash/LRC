@@ -39,6 +39,11 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Stamp the build so every deploy is a real change and the live site
+      # can be checked: https://<site>/version.txt shows the source commit.
+      - name: Stamp build version
+        run: echo "${{ github.sha }}" > dist/version.txt
+
       # Publish as a normal fast-forward commit on top of the branch (never a
       # force-push of a fresh orphan commit): Hostinger's GitHub
       # auto-deployment did not react to the force-pushed builds.
