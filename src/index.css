@@ -59,6 +59,9 @@
 @import "./styles/utility.css";
 /* Reusable image design system: editorial hero, featured, thumbnails, captions */
 @import "./styles/images.css";
+/* Phone-only (< 768px) density pass: spacing, grids, read-more clamps.
+   Loaded last so its media-scoped rules follow the section stylesheets. */
+@import "./styles/mobile.css";
 
 /* --------------------------------------------------------------------------
    2. TAILWIND

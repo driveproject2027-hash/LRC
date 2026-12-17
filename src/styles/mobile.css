@@ -1,0 +1,272 @@
+/* ==========================================================================
+   LAYA — PHONE DENSITY PASS (< 768px)
+   --------------------------------------------------------------------------
+   Every layout rule in this file sits inside `@media (max-width: 767px)`, so
+   tablet and desktop (768px and up) render exactly as before. Goals:
+     1. less scrolling: tighter stacks, 2-column grids for small items,
+        swipeable rows for card sets, a compact footer
+     2. less text at once: long paragraphs and bullet lists are clamped
+        behind a "Read more" toggle (see src/hooks/useMobileReadMore.ts);
+        the full text stays in the DOM
+     3. visible gaps between stacked cards, buttons, tabs and pills
+   Loaded last among the section stylesheets, inside `@layer components`,
+   so Tailwind utilities (and `max-md:` variants in TSX) still win.
+   ========================================================================== */
+
+@layer components {
+  /* ------------------------------------------------------------------------
+     READ MORE — clamp + toggle (classes added by useMobileReadMore)
+     ------------------------------------------------------------------------ */
+  .m-readmore {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    .m-clamp:not(.m-open) {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 4;
+      line-clamp: 4;
+      overflow: hidden;
+    }
+
+    blockquote.m-clamp:not(.m-open),
+    .about-prose.m-clamp:not(.m-open) {
+      -webkit-line-clamp: 5;
+      line-clamp: 5;
+    }
+
+    .health-heading__intro.m-clamp:not(.m-open),
+    .about-heading__intro.m-clamp:not(.m-open),
+    .trust-heading__intro.m-clamp:not(.m-open) {
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+    }
+
+    .prog-card__fact-value.m-clamp:not(.m-open),
+    .programme-stat-item__desc.m-clamp:not(.m-open) {
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+    }
+
+    /* !important: list items often carry a Tailwind `flex` utility, which
+       sits in a later layer and would otherwise keep them visible. */
+    .m-clamp-list:not(.m-open) > li:nth-child(n + 4) {
+      display: none !important;
+    }
+
+    .m-collapse:not(.m-open) {
+      display: none !important;
+    }
+
+    .m-readmore {
+      /* Own line, so two toggles in a row never run together. */
+      display: flex;
+      width: fit-content;
+      align-items: center;
+      min-height: 2rem;
+      margin-top: 0.25rem;
+      padding: 0.25rem 0;
+      background: none;
+      border: 0;
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text-brand);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .m-readmore:focus-visible {
+      outline: 2px solid var(--border-brand);
+      outline-offset: 2px;
+    }
+
+    /* On dark surfaces keep the toggle readable. */
+    .site-footer .m-readmore {
+      color: var(--text-inverse);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     SITE-WIDE
+     ------------------------------------------------------------------------ */
+  @media (max-width: 767px) {
+    /* Footer: link columns side by side instead of one long column. */
+    .site-footer__top {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1.25rem;
+      row-gap: 1.5rem;
+    }
+
+    .site-footer__top > :first-child,
+    .site-footer__top > :last-child {
+      grid-column: 1 / -1;
+    }
+
+    .site-footer__links {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    /* Year / filter chips: wrap with a real gap and a tappable height. */
+    .res-filters__row,
+    .res-filters__group {
+      gap: 0.5rem !important;
+    }
+
+    .res-chip {
+      min-height: 2rem;
+    }
+
+    /* Two-up record lists (registration numbers, IDs). */
+    .record-list--two,
+    .reg-list--two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1rem;
+      row-gap: 0.875rem;
+    }
+
+    .record-list--two .record-list__value,
+    .reg-list--two .reg-list__value {
+      overflow-wrap: anywhere;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     SWIPEABLE CARD ROWS (stories, publications, related programmes)
+     ------------------------------------------------------------------------ */
+  @media (max-width: 767px) {
+    .health-stories-grid,
+    .health-resources-grid,
+    .related-grid {
+      display: grid;
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 84%;
+      gap: 0.875rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 0.75rem;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .health-stories-grid > *,
+    .health-resources-grid > *,
+    .related-grid > * {
+      scroll-snap-align: start;
+      min-width: 0;
+    }
+
+    .health-story-card__media {
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     PROGRAMME PAGES (HealthProgramme + ProgrammeDetail)
+     ------------------------------------------------------------------------ */
+  @media (max-width: 767px) {
+    .health-glance-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1rem;
+      row-gap: 1.25rem;
+    }
+
+    .health-pillars-grid {
+      gap: 1rem;
+    }
+
+    .health-approach-layout {
+      gap: 1.25rem;
+    }
+
+    .health-action-rows {
+      gap: 2rem;
+    }
+
+    .health-action-row {
+      gap: 0.875rem;
+    }
+
+    .health-action-row__media,
+    .health-hero__media {
+      aspect-ratio: 16 / 9;
+    }
+
+    /* Publication cards inside the swipe row: smaller cover, more text room. */
+    .health-resource-card {
+      gap: 0.875rem;
+      padding: 0.875rem;
+    }
+
+    .health-resource-card__cover {
+      width: 4rem;
+      height: 5.5rem;
+    }
+
+    .health-action-row__bullets {
+      margin-top: 0.5rem;
+    }
+
+    /* Long CTA labels ("Contact our partnerships team") must wrap at 360px
+       instead of pushing past the screen edge. !important beats the
+       Button's whitespace-nowrap / fixed-height utilities. */
+    .health-cta-box__actions > * {
+      max-width: 100%;
+      white-space: normal !important;
+      height: auto !important;
+      min-height: 2.5rem;
+      text-align: center;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     OUR WORK DIRECTORY
+     ------------------------------------------------------------------------ */
+  @media (max-width: 767px) {
+    .prog-category {
+      padding-block: 1.5rem;
+    }
+
+    .prog-card__media {
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     HOME
+     ------------------------------------------------------------------------ */
+  @media (max-width: 767px) {
+    .impact-band .impact-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1rem;
+    }
+
+    /* Testimonial swipe row: snap to the padded edge, not the screen edge. */
+    #voices-section .voices-grid {
+      scroll-padding-inline: 1rem;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     IMPACT
+     ------------------------------------------------------------------------ */
+  @media (max-width: 767px) {
+    .impact-figures {
+      gap: 1.25rem;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     JOURNEY (About → Our Journey)
+     ------------------------------------------------------------------------ */
+  @media (max-width: 767px) {
+    .journey__developments {
+      margin-top: 0.75rem;
+    }
+  }
+}

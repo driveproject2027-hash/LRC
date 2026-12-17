@@ -267,7 +267,7 @@ const Impact = () => {
                     {/* Right: Authentic Photograph with Captions */}
                     <div className="space-y-2">
                       <figure className="border border-border-subtle bg-white p-2 shadow-sm">
-                        <div className="aspect-[4/3] overflow-hidden bg-neutral-100">
+                        <div className="aspect-[4/3] max-md:aspect-[16/9] overflow-hidden bg-neutral-100">
                           <img
                             src={rec.photograph.src}
                             alt={rec.photograph.alt}
