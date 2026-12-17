@@ -30,9 +30,11 @@ describe("Phase 1 — Task A: WhatsApp Contact Fix", () => {
 });
 
 describe("Phase 1 — Task B: Social Links & Dead YouTube Link Removal", () => {
-  it("does not contain YouTube or any dead '#' links in SOCIAL_LINKS", () => {
-    const youtube = SOCIAL_LINKS.find((s) => s.label.toLowerCase() === "youtube");
-    expect(youtube).toBeUndefined();
+  it("lists LAYA's official Facebook, YouTube and LinkedIn accounts and no dead '#' links", () => {
+    const href = (label: string) => SOCIAL_LINKS.find((s) => s.label === label)?.href;
+    expect(href("Facebook")).toBe("https://www.facebook.com/Laya.org.in");
+    expect(href("YouTube")).toBe("https://www.youtube.com/user/layarc/feed");
+    expect(href("LinkedIn")).toBe("https://www.linkedin.com/company/layaresourcecenter");
 
     const deadLinks = SOCIAL_LINKS.filter((s) => s.href === "#" || s.href.trim() === "");
     expect(deadLinks).toHaveLength(0);

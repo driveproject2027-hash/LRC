@@ -135,7 +135,7 @@ const Header = () => {
                 <div className="flex items-center gap-3.5">
                   <div className="flex items-center gap-2 text-neutral-600">
                     <a
-                      href="https://www.youtube.com/@layarc"
+                      href={SOCIAL_LINKS.find((s) => s.label === "YouTube")?.href || "https://www.youtube.com/user/layarc/feed"}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="YouTube"
@@ -154,7 +154,7 @@ const Header = () => {
                       </svg>
                     </a>
                     <a
-                      href={SOCIAL_LINKS.find((s) => s.label === "LinkedIn")?.href || "https://www.linkedin.com/company/layaresourcecenter/posts/?feedView=all"}
+                      href={SOCIAL_LINKS.find((s) => s.label === "LinkedIn")?.href || "https://www.linkedin.com/company/layaresourcecenter"}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="LinkedIn"
@@ -163,7 +163,7 @@ const Header = () => {
                       <Linkedin className="w-4 h-4 fill-current" />
                     </a>
                     <a
-                      href="https://facebook.com"
+                      href={SOCIAL_LINKS.find((s) => s.label === "Facebook")?.href || "https://www.facebook.com/Laya.org.in"}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Facebook"

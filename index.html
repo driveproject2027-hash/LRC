@@ -110,9 +110,9 @@
         email, telephone, areaServed, knowsAbout.
 
       Deliberately NOT included: numberOfEmployees, funding amounts, awards,
-      member counts, and `sameAs` social profiles — none are verified, and
-      inventing structured data is worse than omitting it, because search
-      engines read it as fact.
+      member counts — none are verified, and inventing structured data is
+      worse than omitting it, because search engines read it as fact.
+      `sameAs` lists LAYA's official social profiles (supplied by LAYA, Dec 2026).
     -->
     <script type="application/ld+json">
       {
@@ -133,6 +133,11 @@
         },
         "email": "info@laya.org.in",
         "telephone": "+91-891-2737662",
+        "sameAs": [
+          "https://www.facebook.com/Laya.org.in",
+          "https://www.youtube.com/user/layarc/feed",
+          "https://www.linkedin.com/company/layaresourcecenter"
+        ],
         "areaServed": {
           "@type": "Place",
           "name": "Eastern Ghats, Andhra Pradesh"
