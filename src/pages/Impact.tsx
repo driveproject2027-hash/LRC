@@ -203,7 +203,7 @@ const Impact = () => {
                         {rec.programmeTitle}
                       </h3>
 
-                      <p className="text-sm text-neutral-700 mt-2 leading-relaxed">
+                      <p className="text-sm text-neutral-700 mt-2 leading-relaxed" data-mclamp>
                         {rec.leadParagraph}
                       </p>
 
@@ -232,8 +232,8 @@ const Impact = () => {
                         ))}
                       </div>
 
-                      {/* Structural outcomes bullet points */}
-                      <div className="mt-4 pt-3 border-t border-border-subtle">
+                      {/* Structural outcomes bullet points (fold away on phones) */}
+                      <div className="mt-4 pt-3 border-t border-border-subtle" data-mcollapse="Show key milestones">
                         <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-600 mb-2">
                           Key Structural Milestones:
                         </h4>

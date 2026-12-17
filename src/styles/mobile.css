@@ -141,7 +141,8 @@
   @media (max-width: 767px) {
     .health-stories-grid,
     .health-resources-grid,
-    .related-grid {
+    .related-grid,
+    .impact-stories-grid {
       display: grid;
       grid-template-columns: none;
       grid-auto-flow: column;
@@ -156,7 +157,8 @@
 
     .health-stories-grid > *,
     .health-resources-grid > *,
-    .related-grid > * {
+    .related-grid > *,
+    .impact-stories-grid > * {
       scroll-snap-align: start;
       min-width: 0;
     }
