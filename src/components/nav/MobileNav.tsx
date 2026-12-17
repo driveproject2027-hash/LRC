@@ -390,7 +390,7 @@ export const MobileNav = ({ open, onClose }: MobileNavProps) => {
             </span>
             <div className="flex items-center gap-3 text-neutral-600">
               <a
-                href="https://www.youtube.com/@layarc"
+                href={SOCIAL_LINKS.find((s) => s.label === "YouTube")?.href || "https://www.youtube.com/user/layarc/feed"}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube"
@@ -411,7 +411,7 @@ export const MobileNav = ({ open, onClose }: MobileNavProps) => {
               <a
                 href={
                   SOCIAL_LINKS.find((s) => s.label === "LinkedIn")?.href ||
-                  "https://www.linkedin.com/company/layaresourcecenter/posts/?feedView=all"
+                  "https://www.linkedin.com/company/layaresourcecenter"
                 }
                 target="_blank"
                 rel="noopener noreferrer"
@@ -421,7 +421,7 @@ export const MobileNav = ({ open, onClose }: MobileNavProps) => {
                 <Linkedin className="w-4 h-4 fill-current" />
               </a>
               <a
-                href="https://facebook.com"
+                href={SOCIAL_LINKS.find((s) => s.label === "Facebook")?.href || "https://www.facebook.com/Laya.org.in"}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"

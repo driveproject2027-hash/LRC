@@ -171,13 +171,13 @@ export const HealthProgramme = ({ programme }: HealthProgrammeProps) => {
                 </p>
               </header>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 my-8 items-stretch reveal">
-                <div className="lg:col-span-6 bg-white p-6 sm:p-8 border border-[#e7e4e9] shadow-sm flex flex-col justify-between">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 my-8 max-md:gap-4 max-md:my-5 items-stretch reveal">
+                <div className="lg:col-span-6 bg-white p-6 max-md:p-4 sm:p-8 border border-[#e7e4e9] shadow-sm flex flex-col justify-between">
                   <div>
                     <h3 className="text-xs font-bold uppercase tracking-wider text-[#7664B5] mb-4 font-sans">
                       Key Strategic Initiatives
                     </h3>
-                    <ul className="space-y-3 text-sm text-neutral-800">
+                    <ul className="space-y-3 text-sm text-neutral-800" data-mclamp-list>
                       {programme.annualReport2026.keyInitiatives.map((init) => (
                         <li key={init} className="flex items-start gap-2.5 leading-snug">
                           <span
@@ -195,12 +195,12 @@ export const HealthProgramme = ({ programme }: HealthProgrammeProps) => {
                 </div>
 
                 {programme.annualReport2026.fieldQuote && (
-                  <div className="lg:col-span-6 bg-[#f7f5fa] p-6 sm:p-8 border-l-4 border-[#7664B5] shadow-sm flex flex-col justify-between">
+                  <div className="lg:col-span-6 bg-[#f7f5fa] p-6 max-md:p-4 sm:p-8 border-l-4 border-[#7664B5] shadow-sm flex flex-col justify-between">
                     <div>
                       <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-4 font-sans">
                         Voice from the Community
                       </h3>
-                      <blockquote className="text-base sm:text-lg italic font-serif text-neutral-900 leading-relaxed">
+                      <blockquote data-mclamp className="text-base sm:text-lg italic font-serif text-neutral-900 leading-relaxed">
                         &ldquo;{programme.annualReport2026.fieldQuote.quote}&rdquo;
                       </blockquote>
                     </div>
@@ -216,7 +216,7 @@ export const HealthProgramme = ({ programme }: HealthProgrammeProps) => {
 
               {programme.annualReport2026.metrics &&
                 programme.annualReport2026.metrics.length > 0 && (
-                  <div className="mt-8 reveal">
+                  <div className="mt-8 max-md:mt-5 reveal">
                     <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-600 mb-4 font-sans">
                       Annual Highlights ({programme.annualReport2026.reportingYear})
                     </h3>

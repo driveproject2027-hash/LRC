@@ -39,17 +39,11 @@ export const CONTACT_HEADING = {
 } as const;
 
 /**
- * ⚠  SOCIAL LINKS — INTENTIONALLY EMPTY
+ * SOCIAL LINKS — official LAYA accounts, supplied by LAYA (December 2026).
  *
- * A full repository search found NO social media account URLs for LAYA. The
- * only related reference is an unverified `twitter:site` meta tag in
- * index.html (@layaorg), flagged as possibly broken in the Phase 1 audit.
- *
- * Adding guessed profile URLs would create broken links to accounts that may
- * not belong to LAYA. None are rendered.
- *
- * This typed array is the seam: add verified accounts here and both the
- * Contact page and the Footer will render them without a template change.
+ * This typed array is the seam: the Contact page, the Footer, the desktop
+ * utility bar and the mobile menu all read from it, so a link changes in one
+ * place.
  */
 export interface SocialLink {
   label: string;
@@ -57,7 +51,9 @@ export interface SocialLink {
 }
 
 export const SOCIAL_LINKS: SocialLink[] = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/layaresourcecenter/posts/?feedView=all" },
+  { label: "Facebook", href: "https://www.facebook.com/Laya.org.in" },
+  { label: "YouTube", href: "https://www.youtube.com/user/layarc/feed" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/layaresourcecenter" },
   { label: "WhatsApp", href: "https://wa.me/919949731307" },
 ];
 

@@ -203,7 +203,7 @@ const Impact = () => {
                         {rec.programmeTitle}
                       </h3>
 
-                      <p className="text-sm text-neutral-700 mt-2 leading-relaxed">
+                      <p className="text-sm text-neutral-700 mt-2 leading-relaxed" data-mclamp>
                         {rec.leadParagraph}
                       </p>
 
@@ -232,8 +232,8 @@ const Impact = () => {
                         ))}
                       </div>
 
-                      {/* Structural outcomes bullet points */}
-                      <div className="mt-4 pt-3 border-t border-border-subtle">
+                      {/* Structural outcomes bullet points (fold away on phones) */}
+                      <div className="mt-4 pt-3 border-t border-border-subtle" data-mcollapse="Show key milestones">
                         <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-600 mb-2">
                           Key Structural Milestones:
                         </h4>
@@ -267,7 +267,7 @@ const Impact = () => {
                     {/* Right: Authentic Photograph with Captions */}
                     <div className="space-y-2">
                       <figure className="border border-border-subtle bg-white p-2 shadow-sm">
-                        <div className="aspect-[4/3] overflow-hidden bg-neutral-100">
+                        <div className="aspect-[4/3] max-md:aspect-[16/9] overflow-hidden bg-neutral-100">
                           <img
                             src={rec.photograph.src}
                             alt={rec.photograph.alt}

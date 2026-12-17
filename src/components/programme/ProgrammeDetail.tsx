@@ -202,13 +202,13 @@ export const ProgrammeDetail = ({ programme }: ProgrammeDetailProps) => {
                 </p>
               </header>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 my-8 items-stretch reveal">
-                <div className="lg:col-span-6 bg-white p-6 sm:p-8 border border-[#e7e4e9] shadow-sm flex flex-col justify-between">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 my-8 max-md:gap-4 max-md:my-5 items-stretch reveal">
+                <div className="lg:col-span-6 bg-white p-6 max-md:p-4 sm:p-8 border border-[#e7e4e9] shadow-sm flex flex-col justify-between">
                   <div>
                     <h3 className="text-xs font-bold uppercase tracking-wider text-[#7664B5] mb-4 font-sans">
                       Key Strategic Initiatives
                     </h3>
-                    <ul className="space-y-3 text-sm text-neutral-800">
+                    <ul className="space-y-3 text-sm text-neutral-800" data-mclamp-list>
                       {programme.annualReport2026.keyInitiatives.map((init) => (
                         <li key={init} className="flex items-start gap-2.5 leading-snug">
                           <span
@@ -226,12 +226,12 @@ export const ProgrammeDetail = ({ programme }: ProgrammeDetailProps) => {
                 </div>
 
                 {programme.annualReport2026.fieldQuote && (
-                  <div className="lg:col-span-6 bg-[#f7f5fa] p-6 sm:p-8 border-l-4 border-[#7664B5] shadow-sm flex flex-col justify-between">
+                  <div className="lg:col-span-6 bg-[#f7f5fa] p-6 max-md:p-4 sm:p-8 border-l-4 border-[#7664B5] shadow-sm flex flex-col justify-between">
                     <div>
                       <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-4 font-sans">
                         Voice from the Community
                       </h3>
-                      <blockquote className="text-base sm:text-lg italic font-serif text-neutral-900 leading-relaxed">
+                      <blockquote data-mclamp className="text-base sm:text-lg italic font-serif text-neutral-900 leading-relaxed">
                         &ldquo;{programme.annualReport2026.fieldQuote.quote}&rdquo;
                       </blockquote>
                     </div>
@@ -247,7 +247,7 @@ export const ProgrammeDetail = ({ programme }: ProgrammeDetailProps) => {
 
               {programme.annualReport2026.metrics &&
                 programme.annualReport2026.metrics.length > 0 && (
-                  <div className="mt-8 reveal">
+                  <div className="mt-8 max-md:mt-5 reveal">
                     <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-600 mb-4 font-sans">
                       Annual Highlights ({programme.annualReport2026.reportingYear})
                     </h3>
@@ -279,7 +279,7 @@ export const ProgrammeDetail = ({ programme }: ProgrammeDetailProps) => {
               {/* Detailed Sub-Themes Exploration */}
               {programme.annualReport2026.subThemes &&
                 programme.annualReport2026.subThemes.length > 0 && (
-                  <div className="mt-12 pt-8 border-t border-[#e2dcec] reveal">
+                  <div className="mt-12 pt-8 max-md:mt-8 max-md:pt-6 border-t border-[#e2dcec] reveal">
                     <div className="mb-6">
                       <span className="text-xs font-bold uppercase tracking-wider text-[#7664B5] font-sans block mb-1">
                         5 Divisions · Annual Report 2025–2026
@@ -287,14 +287,14 @@ export const ProgrammeDetail = ({ programme }: ProgrammeDetailProps) => {
                       <h3 className="text-xl sm:text-2xl font-serif font-bold text-neutral-900">
                         5 Divisions Under Climate Crisis and Sustainable Development
                       </h3>
-                      <p className="text-sm text-neutral-600 mt-1 max-w-2xl">
+                      <p className="text-sm text-neutral-600 mt-1 max-w-2xl" data-mclamp>
                         Explore the dedicated field interventions, key initiatives, community voices, and verified metrics documented across all five divisions in LAYA&apos;s official Annual Report.
                       </p>
                     </div>
 
                     {/* Filter / Selector Tabs */}
                     <div
-                      className="flex flex-wrap gap-2 mb-8"
+                      className="flex flex-wrap gap-2 mb-8 max-md:flex-nowrap max-md:overflow-x-auto max-md:pb-2 max-md:mb-5 max-md:snap-x"
                       role="tablist"
                       aria-label="Divisions under Climate Crisis and Sustainable Development"
                     >
@@ -303,7 +303,7 @@ export const ProgrammeDetail = ({ programme }: ProgrammeDetailProps) => {
                         role="tab"
                         aria-selected={selectedSubThemeId === "all"}
                         onClick={() => setSelectedSubThemeId("all")}
-                        className={`px-3.5 py-1.5 text-xs font-semibold tracking-wide transition-colors ${
+                        className={`px-3.5 py-1.5 max-md:py-2 max-md:shrink-0 max-md:whitespace-nowrap max-md:snap-start text-xs font-semibold tracking-wide transition-colors ${
                           selectedSubThemeId === "all"
                             ? "bg-[#1e3a5f] text-white shadow-xs"
                             : "bg-white text-neutral-700 hover:bg-neutral-100 border border-[#e7e4e9]"
@@ -318,7 +318,7 @@ export const ProgrammeDetail = ({ programme }: ProgrammeDetailProps) => {
                           role="tab"
                           aria-selected={selectedSubThemeId === st.id}
                           onClick={() => setSelectedSubThemeId(st.id)}
-                          className={`px-3.5 py-1.5 text-xs font-semibold tracking-wide transition-colors ${
+                          className={`px-3.5 py-1.5 max-md:py-2 max-md:shrink-0 max-md:whitespace-nowrap max-md:snap-start text-xs font-semibold tracking-wide transition-colors ${
                             selectedSubThemeId === st.id
                               ? "bg-[#7664B5] text-white shadow-xs"
                               : "bg-white text-neutral-700 hover:bg-neutral-100 border border-[#e7e4e9]"
@@ -330,7 +330,7 @@ export const ProgrammeDetail = ({ programme }: ProgrammeDetailProps) => {
                     </div>
 
                     {/* Cards for each subtheme */}
-                    <div className="space-y-8">
+                    <div className="space-y-8 max-md:space-y-5">
                       {programme.annualReport2026.subThemes
                         .filter(
                           (st) =>
@@ -341,7 +341,7 @@ export const ProgrammeDetail = ({ programme }: ProgrammeDetailProps) => {
                           <article
                             key={st.id}
                             id={`subtheme-${st.id}`}
-                            className="bg-white border border-[#e7e4e9] p-6 sm:p-8 shadow-xs"
+                            className="bg-white border border-[#e7e4e9] p-6 max-md:p-4 sm:p-8 shadow-xs"
                           >
                             <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-neutral-100">
                               <span className="text-[11px] font-bold uppercase tracking-wider text-[#7664B5] bg-[#f4f2f8] px-2.5 py-1 font-sans">
@@ -362,17 +362,19 @@ export const ProgrammeDetail = ({ programme }: ProgrammeDetailProps) => {
                             <p className="text-xs font-semibold text-[#554388] mb-3 font-sans">
                               {st.subtitle}
                             </p>
-                            <p className="text-sm text-neutral-700 leading-relaxed mb-6">
+                            <p className="text-sm text-neutral-700 leading-relaxed mb-6 max-md:mb-4" data-mclamp>
                               {st.description}
                             </p>
 
-                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-6">
+                            {/* Phones: initiatives, quote and metrics fold behind a toggle. */}
+                            <div data-mcollapse="Show initiatives, voices & metrics">
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 max-md:gap-3 items-stretch mb-6 max-md:mb-4">
                               {/* Key Initiatives */}
-                              <div className="lg:col-span-7 bg-[#faf9fc] p-5 border border-[#ede9f2]">
+                              <div className="lg:col-span-7 bg-[#faf9fc] p-5 max-md:p-4 border border-[#ede9f2]">
                                 <h5 className="text-[11px] font-bold uppercase tracking-wider text-[#554388] mb-3 font-sans">
                                   Field Interventions &amp; Initiatives
                                 </h5>
-                                <ul className="space-y-2.5 text-xs text-neutral-800 leading-relaxed">
+                                <ul className="space-y-2.5 text-xs text-neutral-800 leading-relaxed" data-mclamp-list>
                                   {st.keyInitiatives.map((init) => (
                                     <li
                                       key={init}
@@ -390,12 +392,12 @@ export const ProgrammeDetail = ({ programme }: ProgrammeDetailProps) => {
 
                               {/* Field Quote */}
                               {st.fieldQuote && (
-                                <div className="lg:col-span-5 bg-[#fbfbf8] p-5 border-l-4 border-[#c29b38] flex flex-col justify-between">
+                                <div className="lg:col-span-5 bg-[#fbfbf8] p-5 max-md:p-4 border-l-4 border-[#c29b38] flex flex-col justify-between">
                                   <div>
                                     <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500 block mb-2 font-sans">
                                       Voice from the Field
                                     </span>
-                                    <blockquote className="text-xs sm:text-sm italic font-serif text-neutral-800 leading-relaxed">
+                                    <blockquote data-mclamp className="text-xs sm:text-sm italic font-serif text-neutral-800 leading-relaxed">
                                       &ldquo;{st.fieldQuote.quote}&rdquo;
                                     </blockquote>
                                   </div>
@@ -437,6 +439,7 @@ export const ProgrammeDetail = ({ programme }: ProgrammeDetailProps) => {
                                 </div>
                               </div>
                             )}
+                            </div>
 
                             {/* Direct link to dedicated division page */}
                             <div className="mt-6 pt-4 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-2">
