@@ -70,17 +70,25 @@ describe("Phase 5 — Code Quality & Architecture Verifications", () => {
     );
 
     // Verify Board of Management members have their full designation populated in both BoM and General Body
-    expect(screen.getAllByText("Prof B Devi Prasad").length).toBeGreaterThanOrEqual(2);
-    expect(screen.getAllByText("Dr. Ritesh P Khunyakari").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText("Dr. B. Devi Prasad").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText("Prof. Ritesh Khunyakari").length).toBeGreaterThanOrEqual(2);
     expect(
       screen.getAllByText(
-        /Retd\. Professor, Centre for Equity for Women Children and Families/i,
+        /Retd\. Professor, Centre for Equity for Women, Children and Families/i,
       ).length,
     ).toBeGreaterThanOrEqual(2);
     expect(
-      screen.getAllByText(
-        /Associate Professor, Tata Institute of Social Sciences \(TISS\), Hyderabad/i,
-      ).length,
+      screen.getAllByText(/^Professor, Tata Institute of Social Sciences \(TISS\), Hyderabad/i)
+        .length,
     ).toBeGreaterThanOrEqual(2);
+
+    // Board office bearers come from the Board of Management, not the General Body.
+    expect(screen.getByText("President")).toBeInTheDocument();
+    expect(screen.getByText("Secretary")).toBeInTheDocument();
+    expect(screen.getByText("Treasurer")).toBeInTheDocument();
+
+    // Members with a supplied photo get a portrait; the one without shows initials.
+    expect(screen.getAllByAltText("Portrait of Ms. Rama Nandanavanam").length).toBe(2);
+    expect(screen.queryByAltText("Portrait of Dr. Biswaranjan Tripura")).toBeNull();
   });
 });

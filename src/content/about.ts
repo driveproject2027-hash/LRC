@@ -254,11 +254,10 @@ export const wayWeWork = {
     {
       heading: "Management",
       paragraph:
-        "The management comprises the Executive Director, who takes overall direction and is responsible for resource generation for the organization. The Executive Director is assisted by an Associate Director, who, besides taking responsibility for project-direction-related tasks, also takes specific responsibility for Finance and Administration. The Directors are supported by a Program Policy Team comprising the unit facilitators and personnel in senior management roles.",
+        "The Board of Management advises the Secretariat through the Executive Director, who takes overall direction and is responsible for resource generation for the organization. A team of unit facilitators, constituting the Project Policy Team, assists the Executive Director.",
       bullets: [
         "Executive Director: Overall direction and resource generation",
-        "Associate Director: Project direction, Finance and Administration",
-        "Program Policy Team: Unit facilitators and senior management personnel",
+        "Project Policy Team: Unit facilitators assisting the Executive Director",
         "Unit approach: Decentralized systems for effective functioning",
         "Field collaboration: Adivasi representatives and community-based organisations (CBOs)",
         "Small core personnel with wider outreach through CBO and NGO networks",
@@ -377,12 +376,16 @@ export const whereWeWork = {
 
 /**
  * Annual Program Expenditure (2025–2026)
- * Sourced directly from LAYA Annual Report 2025–2026.
+ * Total: "Expenditure on Objects of Organization – Program Expenses",
+ * ₹5,85,32,434.86, from the audited Income & Expenditure account for the
+ * year ended 31 March 2026 (LAYA Annual Report 2025–2026, p. 54).
+ * The pillar percentages below are NOT in the final annual report; confirm
+ * them with LAYA's finance team.
  */
 export const programExpenditure = {
   title: "Program Expenditure (2025–2026)",
   subtitle: "Strategic resource allocation across the 3 Core Pillars",
-  totalExpenditure: "~ 3.4 CRORES",
+  totalExpenditure: "₹5.85 crore",
   reportingPeriod: "Financial Year 2025–2026",
   source: "LAYA Annual Report 2025–2026",
   pillars: [
@@ -656,95 +659,53 @@ export const governance = {
   title: "Governance",
   subtitle: "General Body and Board of Management",
   description:
-    "LAYA is governed by a General Body comprising 16 General Body Members from academic and development practice and a Board of Management (BoM) comprising 7 elected members. The BoM meets four times a year and the General Body of LAYA meets once a year.",
+    "LAYA is governed by a General Body comprising 13 General Body Members from academic and development practice and a Board of Management (BoM) comprising 7 elected members. The BoM meets four times a year and the General Body of LAYA meets once a year.",
   governanceProcesses: [
     "The BoM meeting is preceded as a general practice by a one-day substantive workshop comprising the members of the BoM as well as senior management and coordinators of LAYA.",
     "One of the meetings of the BoM, in a year, includes field exposure and critical reflection on programme activities.",
   ],
   /**
-   * ⚠  SOURCE INCONSISTENCY — DO NOT SILENTLY RECONCILE
-   *
-   * `description` above states the General Body comprises **16** members and the
-   * Board of Management **7** elected members. The arrays below contain **14**
-   * and **6** records respectively.
-   *
-   * These figures come from the existing LAYA source content and are preserved
-   * as-is. The listings may simply be incomplete (e.g. members who have since
-   * stepped down, or seats currently vacant), which is a plausible and normal
-   * state for a governance body.
-   *
-   * The page header therefore reports the ORGANISATION'S STATED figures (16 and
-   * 7) rather than counting the arrays, so the page never contradicts its own
-   * body text. The arrays list named members only.
-   *
-   * ACTION: confirm with LAYA whether the General Body currently has 16 members
-   * and whether the published listing is complete.
+   * General Body size: 13, per LAYA Annual Report 2025–2026 (Section IV.A,
+   * "a General Body of 13 members"), matching the 13 names listed below.
+   * The site previously said 16.
    */
-
   /** Stated composition, per the source description. */
   statedComposition: {
-    generalBodyCount: 16,
+    generalBodyCount: 13,
     boardOfManagementCount: 7,
   },
 
-  /** General Body — names and roles verbatim. */
+  /**
+   * General Body — names and roles verbatim from LAYA's December 2026 list.
+   * `photo` is a key into `GOVERNANCE_PHOTOS` (src/assets/governanceAssets.ts).
+   */
   generalBody: [
-    { name: "Ms. Nandini Narula", role: "Development Consultant, New Delhi" },
-    { name: "Mr. Sanjay Khatua", role: "Director, DHARA, Bhubaneswar" },
-    { name: "Dr. Lata Narayan", role: "Rtd Professor, Centre for Lifelong Learning, Tata Institute of Social Sciences, Mumbai" },
-    { name: "Ms. Mani Mistry Elavia", role: "Free Lancer, Facilitator, Child Empowerment, Mumbai" },
-    { name: "Dr. Ritesh P Khunyakari", role: "Associate Professor, Tata Institute of Social Sciences (TISS), Hyderabad" },
-    { name: "Ms. Rama Nandanavanam", role: "Senior Director, Operations, Sikshana Foundation(Bangalore), Hyderabad" },
-    { name: "Prof B Devi Prasad", role: "Retd. Professor, Centre for Equity for Women Children and Families, School of Social Work, Tata Institute of Social Sciences, Mumbai" },
-    { name: "Mr. Walter Mendoza", role: "Development Consultant, Pune" },
-    { name: "Dr. D.V.R. Murthy", role: "Professor, Department of Journalism and Mass Communication, Andhra University, Visakhapatnam" },
-    { name: "Ms. Maveen Soares Pereira", role: "Manager, Cotton Organisation: IDH" },
-    { name: "Ms Shabnam Patel", role: "Architect, Visakhapatnam" },
-    { name: "Dr. Biswaranjan Tripura", role: "Assistant Professor, Centre for Social Justice and Governance, School of Social Work, Tata Institute of Social Sciences (TISS), Mumbai" },
-    { name: "Ms Pallavi Chaman", role: "Director, Finance, Climate Collective Foundation" },
-    { name: "Ms Brinda Pancholi", role: "Freelancer, Bangalore" },
-  ],
-  /** Board of Management — 7 elected members per Annual Report 2025–2026. */
+    { name: "Ms. Rama Nandanavanam", role: "Senior Director, Operations, Sikshana Foundation (Bangalore), Hyderabad", nationality: "Indian", photo: "rama-nandanavanam" },
+    { name: "Ms. Nandini Narula", role: "Development Consultant, New Delhi", nationality: "Indian", photo: "nandini-narula" },
+    { name: "Dr. B. Devi Prasad", role: "Retd. Professor, Centre for Equity for Women, Children and Families, School of Social Work, Tata Institute of Social Sciences, Mumbai", nationality: "Indian", photo: "devi-prasad" },
+    { name: "Dr. Lata Narayan", role: "Rtd Professor, Centre for Lifelong Learning, Tata Institute of Social Sciences, Mumbai", nationality: "Indian", photo: "lata-narayan" },
+    { name: "Ms. Mani Mistry Elavia", role: "Free Lancer, Facilitator, Child Empowerment, Mumbai", nationality: "Indian", photo: "mani-mistry-elavia" },
+    { name: "Prof. Ritesh Khunyakari", role: "Professor, Tata Institute of Social Sciences (TISS), Hyderabad", nationality: "Indian", photo: "ritesh-khunyakari" },
+    { name: "Ms. Pallavi Chaman", role: "Director, Finance, Climate Collective Foundation", nationality: "Indian", photo: "pallavi-chaman" },
+    { name: "Mr. Sanjay Khatua", role: "Freelance Consultant / Facilitator, Research and Communication concerning Climate - Inclusive Sustainable Development, Bhubaneswar", nationality: "Indian", photo: "sanjay-khatua" },
+    { name: "Mr. Walter Mendoza", role: "Development Consultant, Pune", nationality: "Indian", photo: "walter-mendoza" },
+    { name: "Dr. D.V.R. Murthy", role: "Vice-Chancellor, Andhra Kesari University, Ongole", nationality: "Indian", photo: "dvr-murthy" },
+    { name: "Ms. Shabnam Patel", role: "Architect, Visakhapatnam", nationality: "Indian", photo: "shabnam-patel" },
+    { name: "Dr. Biswaranjan Tripura", role: "Assistant Professor, Centre for Social Justice and Governance, School of Social Work, Tata Institute of Social Sciences (TISS), Mumbai", nationality: "Indian" },
+    { name: "Ms. Brinda Pancholi", role: "Freelancer, Bangalore", nationality: "Indian", photo: "brinda-pancholi" },
+  ] as { name: string; role: string; nationality?: string; photo?: string }[],
+  /**
+   * Board of Management — 7 elected members, per LAYA's December 2026 list.
+   * Names match `generalBody` exactly so the page can find each photo.
+   */
   boardOfManagement: [
-    {
-      name: "Ms. Nandini Narula",
-      role: "President",
-      designation: "Development Consultant, New Delhi",
-    },
-    {
-      name: "Prof B Devi Prasad",
-      role: "Secretary",
-      designation:
-        "Retd. Professor, Centre for Equity for Women Children and Families, School of Social Work, Tata Institute of Social Sciences, Mumbai",
-    },
-    {
-      name: "Mr. Sanjay Khatua",
-      role: "Treasurer",
-      designation: "Director, DHARA, Bhubaneswar",
-    },
-    {
-      name: "Ms. Mani Mistry Elavia",
-      role: "Member",
-      designation: "Free Lancer, Facilitator, Child Empowerment, Mumbai",
-    },
-    {
-      name: "Dr. Lata Narayan",
-      role: "Member",
-      designation:
-        "Rtd Professor, Centre for Lifelong Learning, Tata Institute of Social Sciences, Mumbai",
-    },
-    {
-      name: "Dr. Ritesh P Khunyakari",
-      role: "Member",
-      designation:
-        "Associate Professor, Tata Institute of Social Sciences (TISS), Hyderabad",
-    },
-    {
-      name: "Ms. Rama Nandanavanam",
-      role: "Member",
-      designation:
-        "Senior Director, Operations, Sikshana Foundation(Bangalore), Hyderabad",
-    },
+    { name: "Ms. Rama Nandanavanam", role: "President", designation: "Senior Director, Operations, Sikshana Foundation (Bangalore), Hyderabad" },
+    { name: "Dr. B. Devi Prasad", role: "Secretary", designation: "Retd. Professor, Centre for Equity for Women, Children and Families, School of Social Work, Tata Institute of Social Sciences, Mumbai" },
+    { name: "Ms. Nandini Narula", role: "Treasurer", designation: "Development Consultant, New Delhi" },
+    { name: "Dr. Lata Narayan", role: "Member", designation: "Rtd Professor, Centre for Lifelong Learning, Tata Institute of Social Sciences, Mumbai" },
+    { name: "Ms. Mani Mistry Elavia", role: "Member", designation: "Free Lancer, Facilitator, Child Empowerment, Mumbai" },
+    { name: "Prof. Ritesh Khunyakari", role: "Member", designation: "Professor, Tata Institute of Social Sciences (TISS), Hyderabad" },
+    { name: "Ms. Pallavi Chaman", role: "Member", designation: "Director, Finance, Climate Collective Foundation" },
   ],
 } as const;
 

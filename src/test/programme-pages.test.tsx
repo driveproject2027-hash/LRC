@@ -398,7 +398,7 @@ describe("Our Work & Programme Pages Editorial Design", () => {
       expect(
         screen.getByText(/Division 03/i),
       ).toBeInTheDocument();
-      expect(screen.getAllByText("22,714+").length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText("26,700+").length).toBeGreaterThanOrEqual(1);
       expect(screen.getAllByText("4,000").length).toBeGreaterThanOrEqual(1);
       expect(screen.getAllByText("530").length).toBeGreaterThanOrEqual(1);
       expect(screen.getAllByText("270 HH").length).toBeGreaterThanOrEqual(1);

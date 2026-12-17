@@ -26,6 +26,7 @@ import {
 } from "@/content/about";
 import { WhereWeWorkMap } from "@/components/map/WhereWeWorkMap";
 import { useWebsiteContent } from "@/context/ContentContext";
+import { GOVERNANCE_PHOTOS } from "@/assets/governanceAssets";
 import EditableText from "@/components/admin/EditableText";
 
 const SectionHeading = ({
@@ -831,6 +832,36 @@ export const FcraInformation = () => {
 /* ==========================================================================
    GOVERNANCE  →  /organisation/governance
    ========================================================================== */
+/** Looks up a governance member's portrait by name (see governanceAssets.ts). */
+const photoForMember = (name: string): string | undefined => {
+  const key = governance.generalBody.find((g) => g.name === name)?.photo;
+  return key ? GOVERNANCE_PHOTOS[key] : undefined;
+};
+
+/** Nationality line under a member's card, taken from the General Body list. */
+const MemberNationality = ({ name }: { name: string }) => {
+  const nationality = governance.generalBody.find((g) => g.name === name)?.nationality;
+  return nationality ? (
+    <p className="team-member__nationality">Nationality: {nationality}</p>
+  ) : null;
+};
+
+/** 1:1 portrait frame: the member's photo, or their initials when none exists. */
+const MemberPortrait = ({ name }: { name: string }) => {
+  const src = photoForMember(name);
+  return (
+    <div className="team-member__portrait">
+      {src ? (
+        <img src={src} alt={`Portrait of ${name}`} loading="lazy" width={480} height={480} />
+      ) : (
+        <span className="team-member__monogram" aria-hidden="true">
+          {initialsOf(name)}
+        </span>
+      )}
+    </div>
+  );
+};
+
 export const Governance = () => {
   useRevealOnScroll();
   const { pathname } = useLocation();
@@ -898,26 +929,28 @@ export const Governance = () => {
               title="Elected office bearers"
               intro={`LAYA's Board of Management comprises ${boardMembers.length} elected members. The BoM meets four times a year, and one meeting each year includes field exposure and critical reflection on programme activities.`}
             />
-            <div className="roster reveal">
-              {boardMembers.map((member) => (
-                <div key={member.name} className="roster__row">
-                  <span className="roster__name">
-                    {member.name}
+            <div className="team-grid team-grid--board reveal">
+              {boardMembers.map((member) => {
+                const designation =
+                  "bio" in member && member.bio
+                    ? member.bio
+                    : "designation" in member && (member as any).designation
+                    ? (member as any).designation
+                    : (governance.generalBody.find((g) => g.name === member.name)?.role ?? "");
+                return (
+                  <article key={member.name} className="team-member">
+                    <MemberPortrait name={member.name} />
+                    <h3 className="team-member__name">{member.name}</h3>
                     {member.role &&
                       member.role.length <= 24 &&
                       member.role.toLowerCase() !== "member" && (
-                        <span className="roster__office">{member.role}</span>
+                        <p className="team-member__role">{member.role}</p>
                       )}
-                  </span>
-                  <span className="roster__role">
-                    {"bio" in member && member.bio
-                      ? member.bio
-                      : "designation" in member && (member as any).designation
-                      ? (member as any).designation
-                      : (governance.generalBody.find((g) => g.name === member.name)?.role ?? "")}
-                  </span>
-                </div>
-              ))}
+                    {designation && <p className="team-member__bio">{designation}</p>}
+                    <MemberNationality name={member.name} />
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -929,12 +962,14 @@ export const Governance = () => {
               title="General Body members"
               intro={`LAYA's General Body comprises ${statedCount} members from academic and development practice. The General Body meets once a year.`}
             />
-            <div className="roster reveal">
+            <div className="team-grid team-grid--compact reveal">
               {governance.generalBody.map((member) => (
-                <div key={member.name} className="roster__row">
-                  <span className="roster__name">{member.name}</span>
-                  <span className="roster__role">{member.role}</span>
-                </div>
+                <article key={member.name} className="team-member">
+                  <MemberPortrait name={member.name} />
+                  <h3 className="team-member__name">{member.name}</h3>
+                  <p className="team-member__bio">{member.role}</p>
+                  <MemberNationality name={member.name} />
+                </article>
               ))}
             </div>
 
