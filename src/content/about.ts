@@ -664,21 +664,12 @@ export const governance = {
   /**
    * ⚠  SOURCE INCONSISTENCY — DO NOT SILENTLY RECONCILE
    *
-   * `description` above states the General Body comprises **16** members and the
-   * Board of Management **7** elected members. The arrays below contain **14**
-   * and **6** records respectively.
+   * `description` above states the General Body comprises **16** members. The
+   * current member list supplied by LAYA ("Info for website – Governance",
+   * December 2026) names **13**. The page header reports the organisation's
+   * stated figure and the roster shows a note while the two differ.
    *
-   * These figures come from the existing LAYA source content and are preserved
-   * as-is. The listings may simply be incomplete (e.g. members who have since
-   * stepped down, or seats currently vacant), which is a plausible and normal
-   * state for a governance body.
-   *
-   * The page header therefore reports the ORGANISATION'S STATED figures (16 and
-   * 7) rather than counting the arrays, so the page never contradicts its own
-   * body text. The arrays list named members only.
-   *
-   * ACTION: confirm with LAYA whether the General Body currently has 16 members
-   * and whether the published listing is complete.
+   * ACTION: confirm with LAYA whether the General Body currently has 16 members.
    */
 
   /** Stated composition, per the source description. */
@@ -687,64 +678,37 @@ export const governance = {
     boardOfManagementCount: 7,
   },
 
-  /** General Body — names and roles verbatim. */
+  /**
+   * General Body — names and roles verbatim from LAYA's December 2026 list.
+   * `photo` is a key into `GOVERNANCE_PHOTOS` (src/assets/governanceAssets.ts).
+   */
   generalBody: [
-    { name: "Ms. Nandini Narula", role: "Development Consultant, New Delhi" },
-    { name: "Mr. Sanjay Khatua", role: "Director, DHARA, Bhubaneswar" },
-    { name: "Dr. Lata Narayan", role: "Rtd Professor, Centre for Lifelong Learning, Tata Institute of Social Sciences, Mumbai" },
-    { name: "Ms. Mani Mistry Elavia", role: "Free Lancer, Facilitator, Child Empowerment, Mumbai" },
-    { name: "Dr. Ritesh P Khunyakari", role: "Associate Professor, Tata Institute of Social Sciences (TISS), Hyderabad" },
-    { name: "Ms. Rama Nandanavanam", role: "Senior Director, Operations, Sikshana Foundation(Bangalore), Hyderabad" },
-    { name: "Prof B Devi Prasad", role: "Retd. Professor, Centre for Equity for Women Children and Families, School of Social Work, Tata Institute of Social Sciences, Mumbai" },
-    { name: "Mr. Walter Mendoza", role: "Development Consultant, Pune" },
-    { name: "Dr. D.V.R. Murthy", role: "Professor, Department of Journalism and Mass Communication, Andhra University, Visakhapatnam" },
-    { name: "Ms. Maveen Soares Pereira", role: "Manager, Cotton Organisation: IDH" },
-    { name: "Ms Shabnam Patel", role: "Architect, Visakhapatnam" },
-    { name: "Dr. Biswaranjan Tripura", role: "Assistant Professor, Centre for Social Justice and Governance, School of Social Work, Tata Institute of Social Sciences (TISS), Mumbai" },
-    { name: "Ms Pallavi Chaman", role: "Director, Finance, Climate Collective Foundation" },
-    { name: "Ms Brinda Pancholi", role: "Freelancer, Bangalore" },
-  ],
-  /** Board of Management — 7 elected members per Annual Report 2025–2026. */
+    { name: "Ms. Rama Nandanavanam", role: "Senior Director, Operations, Sikshana Foundation (Bangalore), Hyderabad", nationality: "Indian", photo: "rama-nandanavanam" },
+    { name: "Ms. Nandini Narula", role: "Development Consultant, New Delhi", nationality: "Indian", photo: "nandini-narula" },
+    { name: "Dr. B. Devi Prasad", role: "Retd. Professor, Centre for Equity for Women, Children and Families, School of Social Work, Tata Institute of Social Sciences, Mumbai", nationality: "Indian", photo: "devi-prasad" },
+    { name: "Dr. Lata Narayan", role: "Rtd Professor, Centre for Lifelong Learning, Tata Institute of Social Sciences, Mumbai", nationality: "Indian", photo: "lata-narayan" },
+    { name: "Ms. Mani Mistry Elavia", role: "Free Lancer, Facilitator, Child Empowerment, Mumbai", nationality: "Indian", photo: "mani-mistry-elavia" },
+    { name: "Prof. Ritesh Khunyakari", role: "Professor, Tata Institute of Social Sciences (TISS), Hyderabad", nationality: "Indian", photo: "ritesh-khunyakari" },
+    { name: "Ms. Pallavi Chaman", role: "Director, Finance, Climate Collective Foundation", nationality: "Indian", photo: "pallavi-chaman" },
+    { name: "Mr. Sanjay Khatua", role: "Freelance Consultant / Facilitator, Research and Communication concerning Climate - Inclusive Sustainable Development, Bhubaneswar", nationality: "Indian", photo: "sanjay-khatua" },
+    { name: "Mr. Walter Mendoza", role: "Development Consultant, Pune", nationality: "Indian", photo: "walter-mendoza" },
+    { name: "Dr. D.V.R. Murthy", role: "Vice-Chancellor, Andhra Kesari University, Ongole", nationality: "Indian", photo: "dvr-murthy" },
+    { name: "Ms. Shabnam Patel", role: "Architect, Visakhapatnam", nationality: "Indian", photo: "shabnam-patel" },
+    { name: "Dr. Biswaranjan Tripura", role: "Assistant Professor, Centre for Social Justice and Governance, School of Social Work, Tata Institute of Social Sciences (TISS), Mumbai", nationality: "Indian" },
+    { name: "Ms. Brinda Pancholi", role: "Freelancer, Bangalore", nationality: "Indian", photo: "brinda-pancholi" },
+  ] as { name: string; role: string; nationality?: string; photo?: string }[],
+  /**
+   * Board of Management — 7 elected members, per LAYA's December 2026 list.
+   * Names match `generalBody` exactly so the page can find each photo.
+   */
   boardOfManagement: [
-    {
-      name: "Ms. Nandini Narula",
-      role: "President",
-      designation: "Development Consultant, New Delhi",
-    },
-    {
-      name: "Prof B Devi Prasad",
-      role: "Secretary",
-      designation:
-        "Retd. Professor, Centre for Equity for Women Children and Families, School of Social Work, Tata Institute of Social Sciences, Mumbai",
-    },
-    {
-      name: "Mr. Sanjay Khatua",
-      role: "Treasurer",
-      designation: "Director, DHARA, Bhubaneswar",
-    },
-    {
-      name: "Ms. Mani Mistry Elavia",
-      role: "Member",
-      designation: "Free Lancer, Facilitator, Child Empowerment, Mumbai",
-    },
-    {
-      name: "Dr. Lata Narayan",
-      role: "Member",
-      designation:
-        "Rtd Professor, Centre for Lifelong Learning, Tata Institute of Social Sciences, Mumbai",
-    },
-    {
-      name: "Dr. Ritesh P Khunyakari",
-      role: "Member",
-      designation:
-        "Associate Professor, Tata Institute of Social Sciences (TISS), Hyderabad",
-    },
-    {
-      name: "Ms. Rama Nandanavanam",
-      role: "Member",
-      designation:
-        "Senior Director, Operations, Sikshana Foundation(Bangalore), Hyderabad",
-    },
+    { name: "Ms. Rama Nandanavanam", role: "President", designation: "Senior Director, Operations, Sikshana Foundation (Bangalore), Hyderabad" },
+    { name: "Dr. B. Devi Prasad", role: "Secretary", designation: "Retd. Professor, Centre for Equity for Women, Children and Families, School of Social Work, Tata Institute of Social Sciences, Mumbai" },
+    { name: "Ms. Nandini Narula", role: "Treasurer", designation: "Development Consultant, New Delhi" },
+    { name: "Dr. Lata Narayan", role: "Member", designation: "Rtd Professor, Centre for Lifelong Learning, Tata Institute of Social Sciences, Mumbai" },
+    { name: "Ms. Mani Mistry Elavia", role: "Member", designation: "Free Lancer, Facilitator, Child Empowerment, Mumbai" },
+    { name: "Prof. Ritesh Khunyakari", role: "Member", designation: "Professor, Tata Institute of Social Sciences (TISS), Hyderabad" },
+    { name: "Ms. Pallavi Chaman", role: "Member", designation: "Director, Finance, Climate Collective Foundation" },
   ],
 } as const;
 

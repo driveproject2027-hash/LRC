@@ -324,7 +324,7 @@ export interface WebsiteContentState {
  */
 export function getDefaultContent(): WebsiteContentState {
   return {
-    version: 6,
+    version: 7,
     lastUpdated: new Date().toISOString(),
     home: {
       hero: {
@@ -805,6 +805,21 @@ export function getLiveContent(): WebsiteContentState {
       };
       fix(merged);
       merged.version = 6;
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      } catch (_) {}
+    }
+
+    // Migrate v6 or older: Board of Management and General Body were updated
+    // to LAYA's December 2026 member list (new office bearers and
+    // designations). Saved copies of the old Board are replaced.
+    if (merged.version < 7) {
+      if (merged.about?.governance) {
+        merged.about.governance.members = defaults.about.governance.members.map(
+          (m) => ({ ...m }),
+        );
+      }
+      merged.version = 7;
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
       } catch (_) {}
